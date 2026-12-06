@@ -1,0 +1,39 @@
+// Portstress deep-copy variant — repair (b)'s cost, emulated at
+// source level. Identical to portstress.nz except every byval read
+// is followed by an explicit String.make clone (the instance-#3 fix
+// class: a per-site deep copy) and the checksum reads the clone, so
+// each read pays one allocation + one copy — exactly what repair (b)
+// does per byval read in the compiler.
+from std.collections import List
+from std.string import String
+
+extern fn printf(format as cstr, ...) as i32
+extern fn strlen(s as cstr) as usize
+
+const N as i64 = 2048
+const R as i64 = 400
+
+
+fn churn(lp as ptr[List[String]]) as i64:
+    var total as i64 = 0 to i64
+    var r as i64 = 0 to i64
+    while r < R:
+        var i as i64 = 0 to i64
+        while i < N:
+            let s as String = (deref lp)[i]
+            // Repair (b)'s per-site cost: clone the buffer.
+            let c as String = String.make(s.data to cstr)
+            total = total + (strlen(c.data to cstr) to i64)
+            i = i + 1 to i64
+        r = r + 1 to i64
+    return total
+
+
+fn main():
+    var l as List[String] = List[String]()
+    var i as i64 = 0 to i64
+    while i < N:
+        (ref l).append(String.make("payload-string" to cstr))
+        i = i + 1 to i64
+    let total as i64 = churn(ref l)
+    let _done as i32 = printf("total=%lld\n" to cstr, total)

@@ -1,0 +1,6 @@
+config,binary_bytes,text_bytes,time_best_ns,runs,ver,commit
+# ver=Nizam Self-Hosting Compiler v0.2.0 commit=07ef273 bin=/home/red-x/.local/share/nizam-tools/nizam-new runs=7 2026-12-06T22:58:06+01:00
+leak,130168,81911,8580575,7,Nizam Self-Hosting Compiler v0.2.0,07ef273
+rf,130904,82567,8717335,7,Nizam Self-Hosting Compiler v0.2.0,07ef273
+leak_deep,130360,82023,62077310,7,Nizam Self-Hosting Compiler v0.2.0,07ef273
+rf_deep,131112,82695,30367199,7,Nizam Self-Hosting Compiler v0.2.0,07ef273

@@ -97,11 +97,35 @@ heuristic, exactly as Theorem 2's complement predicts.
 
 #heading(level: 2)[Remaining cost columns]
 
-The runtime/code-size deltas of repairs (a)–(c) on the portstress and
-std workloads are the open columns of Table 2. The leak-mode and (d)
-columns are measured by the matrix above; (b) is partially measured —
-the p4 fix is a per-site deep copy and its probe now pays one
-allocation per literal.
+The runtime/code-size deltas are measured on a portstress workload
+(`code/portstress/`: 2,048-element `List[String]` build, then 400
+rounds of byval element reads — the p1 shape — with a strlen
+checksum; best of 7 runs; ver `Nizam Self-Hosting Compiler v0.2.0`,
+commit `07ef273`, promoted toolchain):
+
+#figure(
+  table(
+    columns: 5,
+    align: left,
+    [*Config*], [*Runtime*], [*Δ runtime*], [*Binary*], [*Δ .text*],
+    [leak-mode (shipped)], [8.58 ms], [—], [130,168 B], [—],
+    [real-free (fixes active)], [8.72 ms], [+1.6%], [130,904 B], [+656 B],
+    [leak-mode + repair (b)], [62.08 ms], [*7.2×*], [130,360 B], [+112 B],
+    [real-free + repair (b)], [30.37 ms], [*3.5×*], [131,112 B], [+128 B],
+  ),
+  caption: [Portstress cost (best of 7). Repair (b)'s per-site deep copy is the dominant term: 3.5× runtime in the honest allocator — and 7.2× in leak-mode, where the unreclaimed clones compound (819,200 leaked String buffers drive allocator pressure). Code size is noise: the cost of (b) is runtime, not code.],
+) <portstress-table>
+
+The leak-mode amplification is Theorem 2's price measured: the
+degenerate regime that masks the family also amplifies repair (b)'s
+allocation cost by unbounded leak growth — soundness-by-leak is not
+even free at runtime. Repairs (a) and (c) are not measurable at this
+pin: (a) was implemented broadly and rejected by the suite (26 of 53
+tests fail to compile — a language revision, not a fix); (c) needs
+fat slots (a runtime ABI change). Their columns remain open in
+Table 2; (d)'s cost is measured by the matrix above (suppressed
+drops leak) and (b)'s compiler-level form is the p4 fix — one
+allocation per literal, which its probe now pays.
 
 #heading(level: 2)[Threats to validity of the numbers]
 

@@ -1,0 +1,13 @@
+// TU-level real-free override — prepended to a workload source to
+// produce the real-free configuration. Overrides std.mem's leak-mode
+// mantiq_free with the C runtime's documented semantics (NULL-safe,
+// arena-aware, free otherwise) — the allocator regime the six
+// documented instances crashed under.
+fn mantiq_free(ptr_val as ptr):
+    extern fn mantiq_is_arena_ptr(p as ptr) as i32
+    extern fn free(p as ptr)
+    if ptr_val == None to ptr:
+        return
+    if mantiq_is_arena_ptr(ptr_val) != 0 to i32:
+        return
+    free(ptr_val)
