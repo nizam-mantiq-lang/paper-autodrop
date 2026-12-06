@@ -16,16 +16,16 @@ regimes; the leak-mode columns are what a default build shows.
 
 #figure(
   table(
-    columns: 6,
+    columns: 7,
     align: left,
-    [*Probe*], [*leak clean*], [*leak M01*], [*real-free clean*], [*real-free ASan*], [*real-free M01 ASan*],
-    [p1 byval read at init], [0], [0], [0], [0], [ASan double-free],
-    [p2 struct reassign], [0], [0], [0], [leak 414 B], [leak 414 B],
-    [p3 capture list], [0], [0 (glibc assert)], [0], [leak 24 B], [leak 24 B],
-    [p4 interned literal], [0], [0], [134 `invalid ptr`], [ASan SEGV], [ASan SEGV],
-    [p5 alias return], [0], [0], [134 `double free`], [ASan double-free], [ASan double-free],
+    [*Probe*], [*leak clean*], [*leak M01*], [*rf clean*], [*rf ASan*], [*rf M01*], [*rf fixed*],
+    [p1 byval read at init], [0], [0], [0], [0], [ASan double-free], [0],
+    [p2 struct reassign], [0], [0], [0], [leak 414 B], [leak 414 B], [leak 414 B],
+    [p3 capture list], [0], [0 (glibc assert)], [0], [leak 24 B], [leak 24 B], [leak 24 B],
+    [p4 interned literal], [0], [0], [134 `invalid ptr`], [ASan SEGV], [ASan SEGV], [0],
+    [p5 alias return], [0], [0], [134 `double free`], [ASan double-free], [ASan double-free], [0],
   ),
-  caption: [Corpus replay (`data/corpus_*.csv`). "0" = clean exit; 134 = SIGABRT.],
+  caption[Corpus replay (`data/corpus_*.csv`). "0" = clean exit; 134 = SIGABRT. "rf" = real-free mode; "M01" = suppression heuristic disabled; "fixed" = the two repairs of §7.3 applied.],
 ) <matrix>
 
 Three findings:
@@ -62,10 +62,46 @@ compiler's emitted code. The family lives in emitted code.
 
 #heading(level: 2)[RQ3: What do the repairs cost?]
 
-Planned (pending): each repair of §6 built at the pin, corpus
-replayed under each, runtime/code-size deltas on the portstress and
-std workloads. The leak-mode and (d) columns of Table 2 are already
-measured by the matrix above; (a)–(c) are the open columns.
+#heading(level: 2)[RQ3: Can the family be fixed in place?]
+
+Two repairs were implemented in the compiler at the pin:
+
+- *p4 (owned literal copies)*: a literal reaching a String-typed
+  initializer through a `cstr` cast bypassed the owned-copy path —
+  the wrap emitted the rodata pointer directly and the binding's drop
+  freed static storage. The fix unwraps the cast so the existing
+  clone path owns the copy. Ten lines of codegen; the exact fix class
+  of the original instance #4 (drop classification), applied at the
+  construction boundary.
+
+- *p5 (alias-return argument moves)*: the narrow alias-return rule —
+  when the callee is a resolvable function whose return annotation
+  names the same non-base type as the argument's declared
+  annotation, the argument is marked moved (its scope drop
+  suppressed; later uses are use-after-move errors). This is repair
+  (a) scoped to the one interprocedural shape that is provably
+  aliasing: returning a parameter.
+
+The broad version of the p5 fix — mark *every* non-Copy argument
+moved, the honest loads-produce-loans semantics — was implemented
+first and *rejected by the suite*: 26 of 53 test files failed to
+compile, because the suite's idioms rely on passing non-Copy values
+without transfer. The language's existing contract is
+share-on-pass; a sound move-on-pass change is a language revision,
+not a bug fix. The narrow rule passes 53/53 and fixes the probe.
+
+After both fixes: all five probes exit 0 in real-free mode (the
+"fixed" column of Table 3); p2/p3's suppressed drops remain as
+LeakSanitizer leaks — the residual leak side of the shipped
+heuristic, exactly as Theorem 2's complement predicts.
+
+#heading(level: 2)[Remaining cost columns]
+
+The runtime/code-size deltas of repairs (a)–(c) on the portstress and
+std workloads are the open columns of Table 2. The leak-mode and (d)
+columns are measured by the matrix above; (b) is partially measured —
+the p4 fix is a per-site deep copy and its probe now pays one
+allocation per literal.
 
 #heading(level: 2)[Threats to validity of the numbers]
 

@@ -8,9 +8,8 @@
     [1], [helper returned the input alias (`strip_generic_base`)], [typecheck.nz], [drop glue freed the input's buffers], [codegen repair], [n/a (internal)],
     [2], [helper returned the input alias (`drop_type_base`)], [codegen.nz:2731], [memcpy from freed memory], [codegen repair], [n/a (internal)],
     [3], [byval List read at init: `let s = (deref p)[i]`], [main.nz link loop], [next iteration reads freed buffer; `double free` on every suite test], [source deep copy + drop-suppression heuristic], [no — §7 proves the heuristic load-bearing],
-    [4], [drop of interned string literal (shared, unowned storage)], [compiler String handling], [drop frees an interned string referenced elsewhere], [drop classification], [*yes* — `free(): invalid pointer`],
-    [5], [struct-ctor shallow copy on reassignment], [borrowck.nz:343], [reassignment drops old list; surviving records dangle; next hash SEGVs], [diagnosed; fix pending at pin], [n/a (internal)],
-    [6], [capture-list copy in closure lowering], [symbols.nz `add_captured_var`], [element array freed mid-call; names read as garbage; IR undefined values], [codegen repair], [no — holds under mutation],
+    [4], [drop of interned string literal (shared, unowned storage)], [compiler String handling], [drop frees an interned string referenced elsewhere], [drop classification], [live at pin; fixed §7.3],
+    [5], [struct-ctor shallow copy on reassignment], [borrowck.nz:343], [reassignment drops old list; surviving records dangle; next hash SEGVs], [diagnosed; fix pending at pin], [n/a (internal)],    [6], [capture-list copy in closure lowering], [symbols.nz `add_captured_var`], [element array freed mid-call; names read as garbage; IR undefined values], [codegen repair], [no — holds under mutation],
   ),
   caption: [The corpus: six documented instances of the aliasing-drop family. "Live at pin" is the real-free-mode replay result (§7).],
 ) <corpus-table>

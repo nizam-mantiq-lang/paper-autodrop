@@ -1,0 +1,7 @@
+probe,exit,mode,ver,commit
+# mode=rf_fixed_base ver=Nizam Self-Hosting Compiler v0.2.0 commit=bcc4b6b bin=/home/red-x/.local/share/nizam-tools/nizam-new 2026-12-06T15:53:46+01:00
+p1_byval_read_init,0,rf_fixed_base,Nizam Self-Hosting Compiler v0.2.0,bcc4b6b
+p2_struct_reassign,0,rf_fixed_base,Nizam Self-Hosting Compiler v0.2.0,bcc4b6b
+p3_capture_list,0,rf_fixed_base,Nizam Self-Hosting Compiler v0.2.0,bcc4b6b
+p4_interned_literal,0,rf_fixed_base,Nizam Self-Hosting Compiler v0.2.0,bcc4b6b
+p5_alias_return,0,rf_fixed_base,Nizam Self-Hosting Compiler v0.2.0,bcc4b6b

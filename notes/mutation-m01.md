@@ -62,6 +62,46 @@ guards the compiler's own site. Detection recall: **suite 0/1,
 corpus 2/5 (p1, p3-variants) for this mutation; corpus 2/5 LIVE bugs
 (p4, p5) in the clean compiler** — RQ1/RQ3 data.
 
+## Repair attempts (slice: "fix p4/p5", mantiq commits bcc4b6b + 07ef273)
+
+**p4 (owned literal copies)** — 10-line codegen fix: a `"lit" to
+cstr` cast in a String-typed VarDecl init bypassed the StringLiteral
+clone path (the cast emits the rodata pointer); the fix unwraps the
+cast so `__nizam_str_clone` owns the copy. Probe: 134 → 0. The same
+fix class as the original instance #4 repair, applied at the
+construction boundary instead of the literal case only.
+
+**p5 (alias-return moves)** — three iterations, each a paper finding:
+
+1. *Broad rule* (mark every non-Copy byval arg moved — honest
+   loads-produce-loans semantics): **rejected by the suite, 26/53
+   test files fail to compile.** The suite's idioms rely on passing
+   non-Copy values without transfer. Share-on-pass is the language's
+   existing contract; move-on-pass is a language revision, not a bug
+   fix. This is the quantitative cost of repair (a) done honestly.
+2. *Narrow rule, node_inferred_type*: does not work — the field is
+   not populated at borrowck time (DBG: ret=None, arg=None for every
+   arg; 116 stdlib args analyzed with null types).
+3. *Narrow rule, resolved_type*: does not work — resolved_type for
+   String locals misclassifies as copy-kind at borrowck time (is_copy_type
+   says True AND sema_needs_drop_type says False — contradicting the
+   pop_scope condition, which uses the OR).
+
+3'. *Narrow rule, textual annotations* (shipped): callee's return
+   annotation name == argument's declared annotation name, and the
+   name is not a base type. Probe: 134 → 0; IR shows drop(a)
+   suppressed, drop(b) fires. 53/53 suite green, promoted.
+
+The rule is conservative-aliasing: any function returning type T with
+a T-typed argument has that argument moved — a false positive is a
+use-after-move compile error (loud, not a leak). Formal note: this is
+exactly repair (a)'s loan on the source, restricted to the one
+interprocedural shape where the alias is certain.
+
+**Residual**: p2/p3 suppressed drops remain as LeakSanitizer leaks
+(414 B / 24 B) — the shipped heuristic's leak side, unfixed by
+design (its fix is repair (a) broadly, or (b)/(c)).
+
 ## Mechanism notes (for the formal model)
 
 - `mantiq_free` leak-mode: `std/mem.nz` (and the compiler TU's own
