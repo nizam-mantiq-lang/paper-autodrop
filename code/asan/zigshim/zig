@@ -1,0 +1,12 @@
+#!/bin/sh
+# ASan-injecting zig shim: appends -fsanitize=address -g to every
+# `zig cc` link so corpus probe binaries are ASan-instrumented (the
+# bug under study lives in the probe's drop glue, so the compiler
+# itself need not be instrumented). Put this dir first in PATH only
+# for PROBE builds — never for compiler builds.
+REAL="${ZIG_REAL:-/usr/bin/zig}"
+if [ "$1" = "cc" ]; then
+  shift
+  exec "$REAL" cc -fsanitize=address -g "$@"
+fi
+exec "$REAL" "$@"

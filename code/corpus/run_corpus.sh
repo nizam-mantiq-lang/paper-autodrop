@@ -32,6 +32,10 @@ MANTIQ="${MANTIQ:-$REPO_ROOT/../mantiq}"
 # Import resolution: the distribution fallback probes NIZAM_STD_PATH
 # (sema.nz load_imported_module), then the compiler's baked-in lib dir.
 export NIZAM_STD_PATH="${NIZAM_STD_PATH:-$MANTIQ}"
+# The link step compiles tree_sitter_helper.c, which includes
+# tree_sitter/api.h from the lib dir's vendor tree (zig cc honors
+# CPATH).
+export CPATH="${MANTIQ}/vendor:${MANTIQ}:${CPATH:-}"
 
 echo "probe,exit,mode,ver,commit" > "$OUT"
 VER="$("$NIZAM_BIN" version 2>/dev/null | head -1)"

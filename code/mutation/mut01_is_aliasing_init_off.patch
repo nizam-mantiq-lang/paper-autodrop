@@ -1,0 +1,22 @@
+diff --git a/src/borrowck.nz b/src/borrowck.nz
+index d899184..429db93 100644
+--- a/src/borrowck.nz
++++ b/src/borrowck.nz
+@@ -252,11 +252,15 @@ struct BorrowChecker:
+             return False
+         let ik as NodeType = node_kind(init)
+         if ik == NodeType.IndexExpr:
+-            return True
++            // MUTATION (paper-autodrop corpus study): heuristic
++            // disabled — aliasing inits get auto-dropped.
++            return False
+         if ik == NodeType.UnaryExpr:
+             let op as String = node_op(init)
+             if op.data != None to ptr[u8] and strcmp(op.data to cstr, "deref" to cstr) == 0:
+-                return True
++                // MUTATION (paper-autodrop corpus study): heuristic
++                // disabled — aliasing inits get auto-dropped.
++                return False
+         return False
+ 
+     public fn pop_scope(self as ptr[BorrowChecker], node as ptr[Node]):
