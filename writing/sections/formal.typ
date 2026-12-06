@@ -1,7 +1,8 @@
 = A Calculus for Move + Shallow Read + Scope-Exit Drop
 
-This section states the formal object; the mechanization is
-in-progress and its proof obligations are listed explicitly.
+This section states the formal object; the mechanization (Lean 4,
+`code/formal/Calculus.lean`) compiles with zero errors and no axioms
+beyond Lean's three standard ones.
 
 #heading(level: 2)[Syntax]
 
@@ -68,16 +69,27 @@ shallow-copy UAF class") and prices it: soundness is recovered by
 making every drop a leak. The corpus replay confirms both theorems'
 empirical content (§7).
 
-#heading(level: 2)[Mechanization plan and obligations]
+#heading(level: 2)[Mechanization status and remaining obligations]
 
-Target: Coq or Lean, ~2–3k LOC. Obligations: (i) operational
-semantics with the owner-set heap; (ii) Theorem 1 by the p1 witness
-(construction, not a subtle proof — that is the point); (iii)
-Theorem 2 by induction on executions with A3′; (iv) soundness of each
-repair of §6 by strengthening exactly one axiom (loads-produce-loans
-weakens A2 to record the loan; deep constructors make A2 allocate
-fresh buffers; refcounting makes A3 conditional on the owner set;
-suppression makes A3 skip non-fresh reads — each must be shown to
-close the p1/p4/p5 witnesses without opening a leak-or-crash
-elsewhere). Open scope question: how much of the recursive
-classification the model absorbs before it stops being "small."
+Obligations (i)–(iii) are mechanized in Lean 4.36 (plain core, no
+Mathlib; `code/formal/Calculus.lean`, ~450 lines): (i) a big-step
+operational semantics over a heap of buffers with per-address storage
+class (heap vs. interned) and per-binding ownership; (ii) Theorem 1 by
+the p1 and p4 witnesses plus the A1 control — each proved by
+computation (`decide`), since the witnesses are concrete machines: the
+p1 witness reduces to `doubleFree(1)`, the p4 witness to
+`freeStatic(2)`, and the variable-move control to a clean final state
+whose freed set is exactly `[1]`; (iii) Theorem 2 by induction on
+statements with the stronger invariant that the leak regime never
+modifies memory at all — no violation is even reachable. Every
+theorem is checked axiom-free (`#print axioms`: only `propext`,
+`Classical.choice`, `Quot.sound`).
+
+Remaining obligation: (iv) soundness of each repair of §6 by
+strengthening exactly one axiom (loads-produce-loans weakens A2 to
+record the loan; deep constructors make A2 allocate fresh buffers;
+refcounting makes A3 conditional on the owner set; suppression makes
+A3 skip non-fresh reads — each must be shown to close the p1/p4/p5
+witnesses without opening a leak-or-crash elsewhere). Open scope
+question: how much of the recursive classification the model absorbs
+before it stops being "small."

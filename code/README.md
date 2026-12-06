@@ -9,8 +9,8 @@ Every number in the copy must trace to a script here and an output in
 - `asan/` — the before/after ASan harness (build → run → parse report
   → CSV in ../data/).
 - `mutation/` — revert-each-fix harness: does the suite catch it?
-- `formal/` — the Coq/Lean mechanization (or a pointer to its own
-  repo if it outgrows this one).
+- `formal/` — the Lean 4 mechanization of §5 (plain core, no
+  Mathlib; compiles clean, axiom-free — see `formal/README.md`).
 
 The mantiq binary used for any measurement is pinned: record its
 `nizam version` output and the mantiq commit hash alongside every
