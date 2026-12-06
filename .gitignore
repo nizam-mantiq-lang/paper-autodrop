@@ -1,0 +1,7 @@
+# Build outputs
+writing/main.pdf
+*.aux
+
+# Scratch
+*.log
+*.csv.bak

@@ -1,0 +1,60 @@
+# References — seed entries for the related-work section.
+# Fill in exact venues/pages when the related-work section is drafted.
+
+jung-rustbelt:
+  type: Misc
+  title: "RustBelt: Securing the Foundations of the Rust Programming Language"
+  author:
+    - "Jung, Ralf"
+    - "Jourdan, Jacques-Henri"
+    - "Krebbers, Robbert"
+    - "Dreyer, Derek"
+  date: 2018
+  url: "https://plv.mpi-sws.org/rustbelt/popl18/"
+  note: "POPL 2018 — semantic soundness of Rust's type system and borrow checker"
+
+polonius:
+  type: Misc
+  title: "Polonius: A Dataflow-Based Borrow Checker"
+  author:
+    - "Vella, Niko"
+    - "Klabnik, Steve"
+    - "Vilhelm,"
+    - "others"
+  date: 2020
+  url: "https://rustc-dev-guide.rust-lang.org/borrow_check.html"
+  note: "OOPSLA 2020 'Lifecycle of a Loan' line of work; Datalog formulation of NLL"
+
+hylo-value-semantics:
+  type: Misc
+  title: "Mutable Value Semantics (Hylo, formerly Val)"
+  author:
+    - "Slaviero, Matthew"
+    - "others (Hylo language group)"
+  date: 2023
+  url: "https://www.hylo-lang.org/"
+  note: "Deep-copy copy constructors — the closest prior design to compare against"
+
+swift-moveonly:
+  type: Misc
+  title: "Swift move-only classes and ownership"
+  author: "Apple Swift team"
+  date: 2024
+  url: "https://github.com/swiftlang/swift-evolution"
+  note: "Move-only types; exclusion-based enforcement"
+
+thompson-trusting-trust:
+  type: Misc
+  title: "Reflections on Trusting Trust"
+  author: "Thompson, Ken"
+  date: 1984
+  url: "https://dl.acm.org/doi/10.1145/358198.358210"
+  note: "Bootstrap trust — only needed if the self-hosting angle enters the framing"
+
+nll-guide:
+  type: Misc
+  title: "The Rustc Dev Guide: Borrow Checking (NLL)"
+  author: "Rust compiler contributors"
+  date: 2024
+  url: "https://rustc-dev-guide.rust-lang.org/borrow_check.html"
+  note: "Reference for what 'NLL' conventionally means (CFG points, loan liveness)"
