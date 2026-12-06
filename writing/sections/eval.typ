@@ -25,7 +25,7 @@ regimes; the leak-mode columns are what a default build shows.
     [p4 interned literal], [0], [0], [134 `invalid ptr`], [ASan SEGV], [ASan SEGV], [0],
     [p5 alias return], [0], [0], [134 `double free`], [ASan double-free], [ASan double-free], [0],
   ),
-  caption[Corpus replay (`data/corpus_*.csv`). "0" = clean exit; 134 = SIGABRT. "rf" = real-free mode; "M01" = suppression heuristic disabled; "fixed" = the two repairs of §7.3 applied.],
+  caption: [Corpus replay (`data/corpus_*.csv`). "0" = clean exit; 134 = SIGABRT. "rf" = real-free mode; "M01" = suppression heuristic disabled; "fixed" = the two repairs of §7.3 applied.],
 ) <matrix>
 
 Three findings:
