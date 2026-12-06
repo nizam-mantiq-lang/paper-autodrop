@@ -1,0 +1,22 @@
+// Corpus probe P4 — class 4: drop of shared/interned storage.
+// Instance #4 (compiler-internal: auto-drop freed an interned string
+// literal still referenced elsewhere). User-program analog: one
+// literal reachable through two bindings; if BOTH bindings get
+// auto-drops of the same (unowned/interned) buffer, the second drop
+// double-frees.
+//
+// EXPECTED (fixes active): clean — literals are either static or
+// classified non-owned.
+// EXPECTED (hole present): ASan double-free at scope exit.
+from std.string import String
+
+extern fn printf(format as cstr, ...) as i32
+
+
+fn main():
+    let a as String = "shared-literal" to cstr
+    let b as String = a
+    let _p as i32 = printf("a=%s b=%s\n" to cstr, a.data to cstr, b.data to cstr)
+    let _done as i32 = printf("done\n" to cstr)
+    // Scope exit: drop glue for a and b (and the literal, if the
+    // classification says owned).

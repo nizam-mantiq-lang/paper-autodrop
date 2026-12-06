@@ -1,0 +1,45 @@
+// Corpus probe P2 — class 2: struct-ctor shallow copy on reassignment.
+// Shape of instance #5 (BorrowRecord reassignment:
+// `(deref self).active_borrows = updated_list` where updated_list's
+// records came from byval reads).
+//
+// Mechanism: struct constructor shallow-copies the String fields —
+// the destination's drop glue frees buffers still owned by the
+// source's records. After reassignment (or after the temporary's
+// scope), reading a surviving record returns freed memory.
+//
+// EXPECTED (fixes active): clean or leak.
+// EXPECTED (hole present): ASan heap-use-after-free reading r2's
+// strings after the reassignment dropped the old list's buffers.
+from std.collections import List
+from std.string import String
+
+extern fn printf(format as cstr, ...) as i32
+
+
+struct Rec:
+    var tag as String
+    var owner as String
+
+
+fn build() as List[Rec]:
+    var l as List[Rec] = List[Rec]()
+    (ref l).append(Rec(tag = String.make("t1" to cstr), owner = String.make("old" to cstr)))
+    (ref l).append(Rec(tag = String.make("t2" to cstr), owner = String.make("old2" to cstr)))
+    return l
+
+
+fn main():
+    var updated as List[Rec] = build()
+    // Byval reads build fresh records SHARING the string buffers:
+    var i as i64 = 0 to i64
+    while i < 2:
+        let r as Rec = (deref updated)[i]
+        let _p as i32 = printf("copy i=%lld tag=%s\n" to cstr, i, r.tag.data to cstr)
+        i = i + 1 to i64
+    // Reassignment: the old value's drop glue runs (shallow frees):
+    updated = build()
+    // Surviving records' strings are now dangling if the drop was shallow:
+    let cnt as i64 = (deref updated).length()
+    let _q as i32 = printf("after reassign count=%lld\n" to cstr, cnt)
+    let _done as i32 = printf("done\n" to cstr)

@@ -1,0 +1,39 @@
+// Corpus probe P1 — class 1: byval aggregate read at init.
+// Shape of instance #3 (mantiq notes: `let lt_name as String =
+// (deref sema).link_targets[lti]` in the Phase-7 link loop).
+//
+// Mechanism: `s` is initialized from a byval read of the list's
+// element — the String struct is copied, but the char buffer is
+// SHARED with the element the list still owns. If the borrow checker
+// marks `s` Owned and injects an auto-drop at iteration scope exit,
+// iteration 2's strcmp reads freed memory (and the list's later drop
+// double-frees).
+//
+// EXPECTED (fixes active — `is_aliasing_init` suppresses the drop):
+// runs clean, exits 0 (the suppressed drop is a leak; ASan's leak
+// detector will see it — record as LEAK, not error).
+// EXPECTED (fix reverted / hole present): ASan heap-use-after-free on
+// iteration 2, then double-free at the list's drop.
+from std.collections import List
+from std.string import String
+
+extern fn printf(format as cstr, ...) as i32
+
+
+fn iterate(lp as ptr[List[String]]):
+    var i as i64 = 0 to i64
+    while i < 2:
+        // The aliasing init under test (instance #3's exact shape —
+        // sema is a ptr, so is `(deref sema).link_targets[lti]`):
+        let s as String = (deref lp)[i]
+        let _p as i32 = printf("i=%lld s=%s\n" to cstr, i, s.data to cstr)
+        i = i + 1 to i64
+
+
+fn main():
+    var l as List[String] = List[String]()
+    (ref l).append(String.make("alpha" to cstr))
+    (ref l).append(String.make("beta" to cstr))
+    iterate(ref l)
+    // List l still alive here; its drop glue runs at scope exit.
+    let _done as i32 = printf("done\n" to cstr)

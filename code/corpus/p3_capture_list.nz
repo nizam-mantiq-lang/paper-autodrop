@@ -1,0 +1,33 @@
+// Corpus probe P3 — class 3: capture-list copy in closure lowering.
+// User-program analog of instance #6 (compiler-internal:
+// `add_captured_var` copied `(deref d).captured_vars` byval, sharing
+// element buffers, then per-call drops corrupted the capture list).
+//
+// Mechanism at user level: a closure capturing several Strings from
+// surrounding scope; the capture list's copies share buffers with the
+// originals. If lowering copies the list byval and per-call drops
+// free the shared buffers, the second invocation reads garbage (the
+// documented "cap[0]=main instead of factor" symptom).
+//
+// EXPECTED (fixes active): both calls print correctly, exit 0.
+// EXPECTED (hole present): second call prints corrupted capture
+// values / IR undefined-value errors at build time.
+from std.string import String
+
+extern fn printf(format as cstr, ...) as i32
+
+
+fn main():
+    let a as String = String.make("factor" to cstr)
+    let b as String = String.make("offset" to cstr)
+    let c as String = String.make("threshold" to cstr)
+    // Multi-capture closure (single capture worked by accident —
+    // instance #6's dup-check loop never ran at count==0):
+    let show = fn() as i32:
+        let _p as i32 = printf("caps: %s %s %s\n" to cstr, a.data to cstr, b.data to cstr, c.data to cstr)
+        return 0
+    let _r1 as i32 = show()
+    let _r2 as i32 = show()
+    // Keep the originals alive past the calls:
+    let _q as i32 = printf("orig: %s\n" to cstr, a.data to cstr)
+    let _done as i32 = printf("done\n" to cstr)

@@ -1,0 +1,26 @@
+// Corpus probe P5 — class 1b: fn returning the input alias.
+// Shape of instances #1/#2 (strip_generic_base / drop_type_base
+// returned the INPUT alias; drop glue then freed the input's buffers).
+// User-program analog: a byval String parameter returned as-is —
+// caller and callee both drop the same buffer if param passing aliases
+// and the return doesn't transfer ownership.
+//
+// EXPECTED (fixes active): clean or leak.
+// EXPECTED (hole present): ASan double-free (caller's drop after the
+// return), or garbage read after the callee's drop.
+from std.string import String
+
+extern fn printf(format as cstr, ...) as i32
+
+
+fn passthrough(s as String) as String:
+    let _p as i32 = printf("inside: %s\n" to cstr, s.data to cstr)
+    return s
+
+
+fn main():
+    let a as String = String.make("passthrough-me" to cstr)
+    let b as String = passthrough(a)
+    let _q as i32 = printf("after: %s\n" to cstr, b.data to cstr)
+    // Scope exit: drops for a and b (same buffer if aliased).
+    let _done as i32 = printf("done\n" to cstr)

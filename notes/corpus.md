@@ -35,6 +35,19 @@ the *alias-producing operation*, not the symptom.
   *inputs* are user programs. Decide the population rule before any
   frequency claim.
 
+## Incidental findings from probe authoring (2026-12-06, commit 91a43d2)
+
+- `(ref l).append("beta" to cstr)` — a `to cstr` conversion in a
+  List-append element position emits the raw cstr pointer where the
+  element struct `{ptr,i64,i64}` is expected → IR verifier error
+  (`'%t.N' defined with type 'ptr' but expected '{ ptr, i64, i64 }'`).
+  Same construct through `String.make(...)` is fine. Candidate corpus
+  entry (implicit-coercion-in-generic-element-position class) — NOT
+  part of the aliasing family; do not count it in the six.
+- Base-mode replay (fixes active): ALL five probes exit 0 — the
+  shipped fixes hold; expected leaks are visible only under ASan
+  (mode=asan, pending).
+
 ## What the corpus supports
 
 - Six instances across four distinct alias-producing operations
