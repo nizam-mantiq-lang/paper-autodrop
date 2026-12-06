@@ -1,20 +1,83 @@
-= A Core Calculus for Move + Auto-Drop
+= A Calculus for Move + Shallow Read + Scope-Exit Drop
 
-// TODO (outline §5; methodology step 1).
-//
-// Scope: types = base (Copy) / aggregate (classification recursive on
-// fields); programs = let bindings with by-value reads, struct
-// construction, scope exit. Operational semantics with an explicit
-// heap and per-binding ownership state.
-//
-// Theorem 1 (unsoundness, draft): in the calculus of §5.1–5.3 (no
-// borrower-aware loads), there exist well-typed programs whose
-// execution performs a double free / use-after-free. Witnesses: the
-// corpus instances, minimised.
-//
-// Mechanization target: Coq or Lean, ~2–3k LOC (outline open question:
-// how much of the recursive Copy classification fits before the model
-// stops being small).
-//
-// Key modeling question: what the struct constructor does — "shallow
-// copy of representation, transfer of nothing" — is the entire bug.
+This section states the formal object; the mechanization is
+in-progress and its proof obligations are listed explicitly.
+
+#heading(level: 2)[Syntax]
+
+Types: base types `int`, `ptr` (Copy); aggregate `S{f:T,...}`;
+classification `copy(T)` defined recursively (base types Copy;
+`copy(S{...})` = conjunction over fields). A heap of buffers `H`,
+each with an owner set `O(h)` (a multiset of bindings, possibly
+including `static` for interned storage and `shared` for interned
+aggregates). Bindings map names to values (representations) with an
+ownership state `owned`, `moved`, `dropped`.
+
+Programs: `let x = e` (with `e` a variable read, an aggregate
+read `e[f]`, a field read, a constructor `S{...}`, or a call);
+sequencing; blocks (scopes); and at scope exit, for every binding
+still `owned` with non-Copy type, the injected `drop(x)`.
+
+#heading(level: 2)[The axioms that produce the family]
+
+- A1 (move): reading a Move-typed variable `y` into `x` sets `y` to
+  `moved` and `x` to `owned`.
+- A2 (shallow read): reading an aggregate `e[f]` or a struct
+  constructor copies the *representation*; heap buffers reachable
+  from the representation are shared, not transferred: the owner set
+  gains `x` but the buffer is not duplicated.
+- A3 (scope drop): at scope exit, for each `owned` non-Copy `x`,
+  execute `free(b)` for every buffer `b` reachable from `x`'s
+  representation, and mark `x` `dropped`.
+- A4 (classification): `copy(T)` is decided by the type alone;
+  nothing at read time records whether the representation was
+  freshly constructed or read out of another aggregate.
+
+#heading(level: 3)[Theorem 1 (unsoundness of A1–A4)]
+
+*There is a well-typed program under A1–A4 whose execution performs
+`free` twice on one buffer, or `free` on storage never allocated
+(static), or a read of freed storage.*
+
+Witness (p1's shape): with `l : List[String]` a live binding,
+
+```
+let s = l[0];        // A2: O(buf(s.data)) += s, representation shared
+// scope exit of the iteration: A3 frees buf(s.data)
+use l[0];            // reads freed storage
+// l's scope exit: A3 frees buf(s.data) again — double free
+```
+
+Well-typedness holds because `s`'s type is Move and its read is an
+aggregate read (permitted; only variable moves are tracked), and
+`s`'s drop is justified because `s` is `owned` (per A2, the owner set
+gained `s`). The failure is exactly the corpus instances #3, #5
+(reassignment variant), #6 (lowering-internal variant). The static
+witness (p4) instantiates A3 with a buffer whose owner set contains
+`static` — the system has no rule that excludes it from scope drops.
+
+#heading(level: 3)[Theorem 2 (leak-mode masking)]
+
+*Under the degenerate axiom A3′ (drop executes but `free` is
+skipped), A1–A4 is memory-safe: no double-free, no use-after-free —
+every violation becomes a leak.*
+
+This is the shipped regime (§2.5). Theorem 2 formalizes what the
+compiler's own comment claims ("neutering free extinguishes the whole
+shallow-copy UAF class") and prices it: soundness is recovered by
+making every drop a leak. The corpus replay confirms both theorems'
+empirical content (§7).
+
+#heading(level: 2)[Mechanization plan and obligations]
+
+Target: Coq or Lean, ~2–3k LOC. Obligations: (i) operational
+semantics with the owner-set heap; (ii) Theorem 1 by the p1 witness
+(construction, not a subtle proof — that is the point); (iii)
+Theorem 2 by induction on executions with A3′; (iv) soundness of each
+repair of §6 by strengthening exactly one axiom (loads-produce-loans
+weakens A2 to record the loan; deep constructors make A2 allocate
+fresh buffers; refcounting makes A3 conditional on the owner set;
+suppression makes A3 skip non-fresh reads — each must be shown to
+close the p1/p4/p5 witnesses without opening a leak-or-crash
+elsewhere). Open scope question: how much of the recursive
+classification the model absorbs before it stops being "small."
