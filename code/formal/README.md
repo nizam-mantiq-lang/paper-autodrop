@@ -57,9 +57,32 @@ Verified with Lean 4.36.0. Note for future Lean versions: the
 `lemma` keyword no longer exists (use `theorem`), and core Lean has
 no `DecidableEq (Except α β)` instance (this file supplies one).
 
+## The repairs (§6 obligation (iv), witness level)
+
+Each repair is a one-rule variant of `exec` (`execD`, `execA`,
+`execB`, `execC`), and each of the three witnesses plus the A1
+control is **decided** under it — every cell of the matrix below is
+a computation:
+
+| Strategy | p1 (byval read) | p4 (interned) | p5 (alias return) | A1 control |
+|---|---|---|---|---|
+| (d) suppression (`execD`) | closed | **open** | **open** | no regression |
+| (a) loans (`execA`) | closed | **open** | closed | no regression |
+| (b) deep constructors (`execB`) | closed | closed | closed | no regression |
+| (c) refcounting (`execC`) | closed | closed | closed | no regression |
+
+The openness cells are findings, matching the corpus history:
+(d)'s syntactic rule only suppresses IndexExpr initializers (p5's
+call-shaped init and p4's var-move are invisible to it), and (a)
+leaves variable moves untouched (p4's move of an interned buffer).
+Only (b) and (c) close all three; (b) is what the shipped fixes
+actually implement. (c) encodes interned storage as a permanent
+interning-table reference (owner count floors at 1). Theorem names:
+`thm{D,A,B,C}_{p1,p4,p5,ctrl}`.
+
 ## Not mechanized (future work)
 
-§5's obligation (iv): soundness of each repair of §6 by strengthening
-exactly one axiom (loads-produce-loans, deep constructors,
-refcounting, suppression), each shown to close the p1/p4/p5 witnesses
-without opening a leak-or-crash elsewhere.
+The general (all-programs) safety theorem per repair; separating
+(a)'s static loan-liveness from (c)'s runtime refcount accounting
+(they coincide in this scope-disciplined fragment); absorbing more
+of the recursive classification into the model.

@@ -70,3 +70,36 @@ claim at borrowck cost; (b) and (c) move the cost to runtime, where
 it is measurable by the §7 probes. The formal obligations are in
 §5.4: each strategy strengthens one axiom and must close the
 p1/p4/p5 witnesses without opening a new violation.
+
+#heading(level: 2)[The mechanized obligation]
+
+Each repair is mechanized as a one-rule variant of the semantics
+(`code/formal/Calculus.lean`) and the witnesses are decided under
+it — every cell below is a computation, not a proof sketch:
+
+#figure(
+  table(
+    columns: 5,
+    align: left,
+    [*Strategy*], [*p1 (byval read)*], [*p4 (interned)*], [*p5 (alias ret.)*], [*A1 control*],
+    [(d) suppression], [closed], [*open* — call-shaped init], [*open* — var-move init], [no regression],
+    [(a) loans], [closed], [*open* — moves unaffected], [closed — alias reads borrow], [no regression],
+    [(b) deep constructors], [closed], [closed — literals clone], [closed — byval clones], [no regression],
+    [(c) refcounting], [closed], [closed — count floors at 1], [closed], [no regression],
+  ),
+  caption: [Mechanized witness matrix (decided, axiom-free). "Open" means the witness still reaches its violation under the repair: (d)'s syntactic rule only sees IndexExpr initializers, and (a) leaves variable moves — including p4's move of an interned buffer — untouched.],
+) <mechanized-matrix>
+
+The matrix is the paper's argument in miniature: (d) — the shipped
+heuristic — closes only the shape it was written for, which is
+exactly the corpus history (p4 and p5 each needed a dedicated fix:
+the codegen clone and the narrow alias-return rule). (a) closes the
+alias return too — an alias return is a byval read — but leaves
+p4's move-of-interned open. Only (b) and (c) close all three, and
+(b) is the repair the shipped fixes actually implement. The (c)
+model encodes interned storage as a permanent interning-table
+reference (count floors at 1, never freed) — the guard the probe
+builds' arena stub lacked. In this scope-disciplined fragment,
+(a)'s loan-liveness and (c)'s refcount accounting coincide: the
+loan's scope always exits first, so the source's drop still fires
+exactly once.

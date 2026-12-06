@@ -72,24 +72,25 @@ empirical content (§7).
 #heading(level: 2)[Mechanization status and remaining obligations]
 
 Obligations (i)–(iii) are mechanized in Lean 4.36 (plain core, no
-Mathlib; `code/formal/Calculus.lean`, ~450 lines): (i) a big-step
-operational semantics over a heap of buffers with per-address storage
-class (heap vs. interned) and per-binding ownership; (ii) Theorem 1 by
-the p1 and p4 witnesses plus the A1 control — each proved by
-computation (`decide`), since the witnesses are concrete machines: the
-p1 witness reduces to `doubleFree(1)`, the p4 witness to
+Mathlib; `code/formal/Calculus.lean`): (i) a big-step operational
+semantics over a heap of buffers with per-address storage class (heap
+vs. interned) and per-binding ownership; (ii) Theorem 1 by the p1, p4
+and p5 witnesses plus the A1 control — each proved by computation
+(`decide`), since the witnesses are concrete machines: the p1 and p5
+witnesses reduce to `doubleFree(1)`, the p4 witness to
 `freeStatic(2)`, and the variable-move control to a clean final state
 whose freed set is exactly `[1]`; (iii) Theorem 2 by induction on
 statements with the stronger invariant that the leak regime never
-modifies memory at all — no violation is even reachable. Every
-theorem is checked axiom-free (`#print axioms`: only `propext`,
-`Classical.choice`, `Quot.sound`).
+modifies memory at all — no violation is even reachable.
 
-Remaining obligation: (iv) soundness of each repair of §6 by
-strengthening exactly one axiom (loads-produce-loans weakens A2 to
-record the loan; deep constructors make A2 allocate fresh buffers;
-refcounting makes A3 conditional on the owner set; suppression makes
-A3 skip non-fresh reads — each must be shown to close the p1/p4/p5
-witnesses without opening a leak-or-crash elsewhere). Open scope
-question: how much of the recursive classification the model absorbs
-before it stops being "small."
+Obligation (iv) is mechanized at witness level: each §6 repair is a
+variant of `exec` with exactly one rule changed, and each of the
+three witnesses plus the A1 control is decided under it (§6.8). Every
+theorem in the file is checked axiom-free (`#print axioms`: only
+`propext`, `Classical.choice`, `Quot.sound`).
+
+What remains open: the general (all-programs) safety theorem per
+repair — (a)'s loan-liveness and (c)'s refcount accounting coincide
+in this scope-disciplined fragment, and separating them (or proving
+safety beyond the witnesses) is future work, as is absorbing more of
+the recursive classification before the model stops being "small."

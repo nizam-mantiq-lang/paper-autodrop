@@ -69,12 +69,16 @@ abbrev Var := String
 abbrev Addr := Nat
 
 /-- Expressions: a variable read (A1 territory), an aggregate
-element read `l[i]` (A2 territory — the family's origin), and a
-literal (fresh storage; the only genuinely owned origin). -/
+element read `l[i]` (A2 territory — the family's origin), a literal
+(fresh storage; the only genuinely owned origin), and an alias
+return: a call returning its byval parameter as-is (p5's shape —
+the callee's internal move is not propagated to the caller, so the
+caller's binding owns a buffer someone else still owns). -/
 inductive Exp where
   | var : Var → Exp
   | idx : Var → Exp
   | lit : Addr → Exp
+  | alias : Var → Exp
 
 /-- Statements. -/
 inductive Stmt where
@@ -94,12 +98,19 @@ inductive Storage where
   | static : Storage
   deriving BEq, Repr
 
-/-- Ownership state of a binding. -/
+/-- Ownership state of a binding. `held` marks the (d) repair's
+suppressed drop (the syntactic heuristic bound the buffer as a
+non-fresh read and skipped its auto-drop); `loan` marks the (a)
+repair's loan (an aggregate or alias read borrowed the buffer
+instead of owning it). Both are skipped by the sweep — that is
+precisely the leak column of the repair table. -/
 inductive Own where
   | owned : Own
   | moved : Own
   | dropped : Own
-  deriving BEq, Repr
+  | held : Own
+  | loan : Own
+  deriving BEq, Repr, DecidableEq
 
 /-- Memory: storage class per address and the freed set. The
 storage table is an assoc list (unlisted addresses default to
@@ -123,6 +134,10 @@ abbrev Binds := List (Var × Ty × Addr × Own)
 structure State where
   binds : Binds
   mem : Mem
+  -- Allocation supply (next fresh address) and refcount table,
+  -- carried for the §6 repairs; the base semantics ignores them.
+  fresh : Nat
+  rc : List (Addr × Nat)
 
 def lookupOwn (b : Binds) (v : Var) : Own :=
   match b.lookup v with
@@ -155,7 +170,7 @@ inductive Viol where
 
 -- Machine states are pure data, so witness executions below are
 -- decidable by direct computation.
-deriving instance DecidableEq for Ty, Storage, Own, Mem, State
+deriving instance DecidableEq for Ty, Storage, Mem, State
 
 -- Core Lean has no DecidableEq for Except; `decide` on witness
 -- executions needs it.
@@ -202,6 +217,7 @@ def readExp (s : State) (e : Exp) : Except Viol Addr :=
     | .idx v => s.addrOf v   -- A2: the element's representation is
                              -- the shared buffer, not a copy
     | .lit a => a
+    | .alias v => s.addrOf v -- p5: the call returns the param's buffer
   if s.mem.isFreed a then throw (.useFreed a) else pure a
 
 /-- Binding `x : t = e` with resolved address `a`:
@@ -228,7 +244,8 @@ def sweep (r : Regime) (s : State) : List Var → Run
         match r s.mem a with
         | .error e => .error e
         | .ok m => sweep r ({ s with mem := m } |>.setOwn v .dropped) rest
-      else sweep r s rest
+      else sweep r s rest  -- moved/dropped/held/loan: no drop fires
+                           -- (held/loan ARE the leak column)
     | none => sweep r s rest
 
 /- ## Big-step execution -/
@@ -275,6 +292,7 @@ borrow, no loan, no provenance. This permission is the hole. -/
 def expOk (γ : List (Var × Ty)) : Exp → Bool
   | .var v => γ.any (fun g => g.1 == v)
   | .idx v => γ.any (fun g => g.1 == v && g.2 == .lst)
+  | .alias v => γ.any (fun g => g.1 == v && g.2.isDrop)
   | .lit _ => true
 
 /-- Type checking: thread the context, accept aggregate reads.
@@ -298,7 +316,7 @@ empty. -/
 def mem0 : Mem :=
   { storage := [(1, .heap)], freed := [] }
 
-def state0 : State := { binds := [], mem := mem0 }
+def state0 : State := { binds := [], mem := mem0, fresh := 3, rc := [] }
 
 /- ## The witnesses (corpus probes as programs) -/
 
@@ -314,6 +332,15 @@ into `b` (A1 — which works), and `b`'s scope drop frees the static
 buffer. -/
 def P4 : Stmt :=
   .scope (.letE "a" .str (.lit 2) ;; .letE "b" .str (.var "a"))
+
+/-- p5's shape: `let a = <heap buffer>`; `let b = passthrough(a)` —
+a call returning the byval parameter as-is. The callee's internal
+move is not propagated across the call boundary (A4: no provenance),
+so `b` binds the shared buffer as owned while `a` stays owned; both
+drops fire. The corpus probe's ASan report shows both frees in
+main. -/
+def P5 : Stmt :=
+  .scope (.letE "a" .str (.lit 1) ;; .letE "b" .str (.alias "a"))
 
 /-- The A1 control: the same shape as P4 but with HEAP storage —
 memory-safe, proving the hole is A2 (+static storage), not A1 or
@@ -337,6 +364,14 @@ theorem thm1b :
     wellTyped P4 = true ∧ exec freeReal state0 P4 = .error (.freeStatic 2) := by
   constructor <;> decide
 
+/-- Theorem 1d (p5 witness): the alias-return shape is well-typed AND
+its execution ends in a double free of buffer 1 — `b`'s drop frees
+it, then `a`'s drop frees it again. Both frees are in main, matching
+the corpus probe's ASan report. -/
+theorem thm1d :
+    wellTyped P5 = true ∧ exec freeReal state0 P5 = .error (.doubleFree 1) := by
+  constructor <;> decide
+
 /-- Theorem 1c (A1 control): the same program shape over HEAP
 storage through a variable move is memory-safe. A1 and A3 are
 innocent; the hole is A2 (shallow reads) plus the missing static
@@ -345,7 +380,8 @@ ownership class. The witness is PC's actual final machine state:
 freed set exactly [1] — no violation raised. -/
 theorem thm1c : exec freeReal state0 PC =
     .ok { binds := [("b", .str, 1, .dropped), ("a", .str, 1, .moved)],
-          mem := { storage := [(1, .heap)], freed := [1] } } := by
+          mem := { storage := [(1, .heap)], freed := [1] },
+          fresh := 3, rc := [] } := by
   decide
 
 /-- freeLeak never throws and never modifies memory: the drop site
@@ -399,6 +435,7 @@ theorem readExp_leak_ok (s : State) (hf : s.mem.freed = []) (e : Exp) :
   | var v => simp [readExp, hf']; exact ⟨s.addrOf v, rfl⟩
   | idx v => simp [readExp, hf']; exact ⟨s.addrOf v, rfl⟩
   | lit a => simp [readExp, hf']; exact ⟨a, rfl⟩
+  | alias v => simp [readExp, hf']; exact ⟨s.addrOf v, rfl⟩
 
 /-- Theorem 2 (leak-mode masking): under the leak regime, ANY
 statement sequence starting from a clean freed-set executes without
@@ -463,5 +500,295 @@ theorem thm2 : ∀ (P : Stmt) (s : State), s.mem.freed = [] →
   fun P s hf =>
     let ⟨s', h1, h2⟩ := exec_leak_safe P s hf
     ⟨s', h1, by rw [h2]⟩
+
+/- ## §6 repairs — one axiom strengthened per strategy
+
+Each repair is a variant of `exec` with exactly one rule changed.
+The witnesses decide, so each closure/openness claim below is a
+computation over the concrete machine. -/
+
+/-- A run is memory-safe if it completes without any violation. -/
+def safeRun : Run → Bool
+  | .ok _ => true
+  | .error _ => false
+
+/-- (d) drop suppression — the shipped heuristic. The syntactic rule
+suppresses the auto-drop exactly when the initializer is an
+IndexExpr (or deref) — p1's shape. Call-shaped initializers (p5's
+alias return) and variable moves (p4) are NOT suppressed: the rule
+cannot see them. A held binding is skipped by the sweep — the
+shared buffer now relies entirely on the surviving owner's drop. -/
+def bindSup (s : State) (x : Var) (t : Ty) (e : Exp) (a : Addr) : State :=
+  match e with
+  | .var v => (s.bind x t a).setOwn v .moved
+  | .idx _ => (s.bind x t a).setOwn x .held
+  | _ => s.bind x t a
+
+def execD (r : Regime) (s : State) : Stmt → Run
+  | .skip => pure s
+  | .seq a b => do
+      let s1 ← execD r s a
+      execD r s1 b
+  | .letE x t e => do
+      let a ← readExp s e
+      pure (bindSup s x t e a)
+  | .assign x e => do
+      match s.binds.lookup x with
+      | some (t, a, o) =>
+        if o == .owned && t.isDrop then
+          let m ← r s.mem a
+          let a' ← readExp { s with mem := m } e
+          pure (bindSup { s with mem := m } x t e a')
+        else
+          let a' ← readExp s e
+          pure (bindSup s x t e a')
+      | none =>
+          let a' ← readExp s e
+          pure (bindSup s x .i64 e a')
+  | .dropS x => do
+      let m ← r s.mem (s.addrOf x)
+      pure ({ s with mem := m } |>.setOwn x .dropped)
+  | .scope b => do
+      let pre := (s.binds.map (·.1))
+      let s1 ← execD r s b
+      let inner := (s1.binds.filter (fun e => !(pre.contains e.1))).map (·.1)
+      sweep r s1 inner
+
+/-- (d) closes the p1 witness: `s`'s drop is suppressed (held), the
+list frees the buffer once. -/
+theorem thmD_p1 : safeRun (execD freeReal state0 P1) = true := by decide
+
+/-- (d) leaves the p5 witness OPEN: the alias-return's initializer is
+a call, not an IndexExpr — no suppression, both drops fire. This
+matches the corpus: p5 crashed under the shipped heuristic alone and
+required the separate narrow alias-return rule. -/
+theorem thmD_p5 : execD freeReal state0 P5 = .error (.doubleFree 1) := by decide
+
+/-- (d) leaves the p4 witness OPEN: a variable move is not an
+IndexExpr — `b` owns the interned buffer and frees it. Matches the
+corpus: p4 required the codegen clone fix, not the heuristic. -/
+theorem thmD_p4 : execD freeReal state0 P4 = .error (.freeStatic 2) := by decide
+
+/-- (d) does not regress the A1 control: the move still works, the
+buffer frees exactly once. -/
+theorem thmD_ctrl : safeRun (execD freeReal state0 PC) = true := by decide
+
+/-- (a) loads produce loans — the NLL position. A byval aggregate
+read (or an alias return: the callee received the buffer byval)
+creates a LOAN on the source instead of an owned binding; the sweep
+skips loans. The loan dies at the last use of the destination; drop
+of the source is suppressed while the loan lives — in this
+scope-disciplined fragment the loan's scope exits first, so the
+source's own drop still fires (and only once). -/
+def bindLoan (s : State) (x : Var) (t : Ty) (e : Exp) (a : Addr) : State :=
+  match e with
+  | .var v => (s.bind x t a).setOwn v .moved
+  | .idx _ => (s.bind x t a).setOwn x .loan
+  | .alias _ => (s.bind x t a).setOwn x .loan
+  | _ => s.bind x t a
+
+def execA (r : Regime) (s : State) : Stmt → Run
+  | .skip => pure s
+  | .seq a b => do
+      let s1 ← execA r s a
+      execA r s1 b
+  | .letE x t e => do
+      let a ← readExp s e
+      pure (bindLoan s x t e a)
+  | .assign x e => do
+      match s.binds.lookup x with
+      | some (t, a, o) =>
+        if o == .owned && t.isDrop then
+          let m ← r s.mem a
+          let a' ← readExp { s with mem := m } e
+          pure (bindLoan { s with mem := m } x t e a')
+        else
+          let a' ← readExp s e
+          pure (bindLoan s x t e a')
+      | none =>
+          let a' ← readExp s e
+          pure (bindLoan s x .i64 e a')
+  | .dropS x => do
+      let m ← r s.mem (s.addrOf x)
+      pure ({ s with mem := m } |>.setOwn x .dropped)
+  | .scope b => do
+      let pre := (s.binds.map (·.1))
+      let s1 ← execA r s b
+      let inner := (s1.binds.filter (fun e => !(pre.contains e.1))).map (·.1)
+      sweep r s1 inner
+
+/-- (a) closes the p1 witness: `s` borrows, the list frees once. -/
+theorem thmA_p1 : safeRun (execA freeReal state0 P1) = true := by decide
+
+/-- (a) closes the p5 witness: the alias return borrows, `a` frees
+once at its own scope exit. (In the shipped compiler this shape was
+closed instead by the narrow alias-return rule marking the source
+moved — the borrowck sibling of the loan.) -/
+theorem thmA_p5 : safeRun (execA freeReal state0 P5) = true := by decide
+
+/-- (a) leaves the p4 witness OPEN: a variable MOVE of an interned
+buffer is unaffected by loans — `b` owns and frees the static
+storage. Literal construction must clone (the (b) rule or the
+shipped codegen fix) to close p4. -/
+theorem thmA_p4 : execA freeReal state0 P4 = .error (.freeStatic 2) := by decide
+
+/-- (a) does not regress the A1 control. -/
+theorem thmA_ctrl : safeRun (execA freeReal state0 PC) = true := by decide
+
+/-- (b) deep-by-construction constructors — the Hylo/Val position.
+By-value reads of aggregates ALLOCATE: the binding gets a fresh heap
+buffer instead of the shared representation. Literal construction
+clones too — this is what closes p4 (and is exactly the shipped
+codegen fix: the VarDecl clone via `__nizam_str_clone`). The
+allocation supply (`State.fresh`) hands out addresses; each is
+registered as heap storage. -/
+def allocHeap (s : State) : Addr × State :=
+  let a := s.fresh
+  (a, { s with fresh := s.fresh + 1,
+               mem := { s.mem with storage := (a, .heap) :: s.mem.storage } })
+
+def bindDeep (s : State) (x : Var) (t : Ty) (e : Exp) (a : Addr) : State :=
+  match e with
+  | .var v => (s.bind x t a).setOwn v .moved  -- move: no copy
+  | _ => (allocHeap s).2.bind x t (allocHeap s).1  -- construct: clone
+
+def execB (r : Regime) (s : State) : Stmt → Run
+  | .skip => pure s
+  | .seq a b => do
+      let s1 ← execB r s a
+      execB r s1 b
+  | .letE x t e => do
+      let a ← readExp s e
+      pure (bindDeep s x t e a)
+  | .assign x e => do
+      match s.binds.lookup x with
+      | some (t, a, o) =>
+        if o == .owned && t.isDrop then
+          let m ← r s.mem a
+          let a' ← readExp { s with mem := m } e
+          pure (bindDeep { s with mem := m } x t e a')
+        else
+          let a' ← readExp s e
+          pure (bindDeep s x t e a')
+      | none =>
+          let a' ← readExp s e
+          pure (bindDeep s x .i64 e a')
+  | .dropS x => do
+      let m ← r s.mem (s.addrOf x)
+      pure ({ s with mem := m } |>.setOwn x .dropped)
+  | .scope b => do
+      let pre := (s.binds.map (·.1))
+      let s1 ← execB r s b
+      let inner := (s1.binds.filter (fun e => !(pre.contains e.1))).map (·.1)
+      sweep r s1 inner
+
+/-- (b) closes the p1 witness: `s`'s buffer is a fresh clone, `l`
+frees its own. -/
+theorem thmB_p1 : safeRun (execB freeReal state0 P1) = true := by decide
+
+/-- (b) closes the p5 witness: byval passing clones at the call
+boundary — `a` and `b` never share. -/
+theorem thmB_p5 : safeRun (execB freeReal state0 P5) = true := by decide
+
+/-- (b) closes the p4 witness: literal construction clones out of
+interned storage — no static buffer is ever bound, none is ever
+freed. This is the shipped p4 fix (the VarDecl clone), mechanized. -/
+theorem thmB_p4 : safeRun (execB freeReal state0 P4) = true := by decide
+
+/-- (b) does not regress the A1 control: moves do not copy, the
+buffer frees once. -/
+theorem thmB_ctrl : safeRun (execB freeReal state0 PC) = true := by decide
+
+/-- (c) field refcounting — fat slots. Every pointer-bearing buffer
+carries an owner count: construction (including byval reads and
+alias returns) increments, drop decrements, zero frees. The owner
+count starts at 0 for heap buffers and 1 for interned/static ones —
+the interning table holds a permanent reference, so interned
+storage never reaches zero and is never freed (immortal by design;
+this is the arena-guard the probe builds' stub lacked). -/
+def rcDefault (s : State) (a : Addr) : Nat :=
+  if s.mem.storageOf a == .heap then 0 else 1
+
+def rcOf (s : State) (a : Addr) : Nat :=
+  (s.rc.lookup a).getD (rcDefault s a)
+
+def State.setRC (s : State) (a : Addr) (n : Nat) : State :=
+  { s with rc := (a, n) :: s.rc }
+
+def State.incRC (s : State) (a : Addr) : State := s.setRC a (rcOf s a + 1)
+
+def bindRC (s : State) (x : Var) (t : Ty) (e : Exp) (a : Addr) : State :=
+  match e with
+  | .var v => (s.bind x t a).setOwn v .moved  -- move: transfer, no count
+  | _ => (s.bind x t a).incRC a               -- construct: new owner
+
+/-- The (c) sweep: drop of an owned binding decrements; the free
+fires only at zero. -/
+def sweepRC (r : Regime) (s : State) : List Var → Run
+  | [] => pure s
+  | v :: rest =>
+    match s.binds.lookup v with
+    | some (t, a, o) =>
+      if o == .owned && t.isDrop then
+        let n := rcOf s a
+        if n <= 1 then
+          match r s.mem a with
+          | .error e => .error e
+          | .ok m => sweepRC r (({ s with mem := m } |>.setRC a 0) |>.setOwn v .dropped) rest
+        else
+          sweepRC r (s.setRC a (n - 1) |>.setOwn v .dropped) rest
+      else
+        sweepRC r (setOwn' s v) rest
+    | none => sweepRC r s rest
+where
+  -- non-owned bindings are marked dead (their claim released) but
+  -- free nothing
+  setOwn' : State → Var → State := fun s v => s.setOwn v .dropped
+
+def execC (r : Regime) (s : State) : Stmt → Run
+  | .skip => pure s
+  | .seq a b => do
+      let s1 ← execC r s a
+      execC r s1 b
+  | .letE x t e => do
+      let a ← readExp s e
+      pure (bindRC s x t e a)
+  | .assign x e => do
+      match s.binds.lookup x with
+      | some (t, a, o) =>
+        if o == .owned && t.isDrop then
+          let m ← r s.mem a
+          let a' ← readExp { s with mem := m } e
+          pure (bindRC { s with mem := m } x t e a')
+        else
+          let a' ← readExp s e
+          pure (bindRC s x t e a')
+      | none =>
+          let a' ← readExp s e
+          pure (bindRC s x .i64 e a')
+  | .dropS x => do
+      let m ← r s.mem (s.addrOf x)
+      pure ({ s with mem := m } |>.setOwn x .dropped)
+  | .scope b => do
+      let pre := (s.binds.map (·.1))
+      let s1 ← execC r s b
+      let inner := (s1.binds.filter (fun e => !(pre.contains e.1))).map (·.1)
+      sweepRC r s1 inner
+
+/-- (c) closes the p1 witness: two owners, two decrements, one free. -/
+theorem thmC_p1 : safeRun (execC freeReal state0 P1) = true := by decide
+
+/-- (c) closes the p5 witness: the alias return increments, both
+drops decrement, one free. -/
+theorem thmC_p5 : safeRun (execC freeReal state0 P5) = true := by decide
+
+/-- (c) closes the p4 witness: the interned buffer's count floors at
+1 (the interning table's permanent reference) and never reaches
+zero — interned storage is never freed. -/
+theorem thmC_p4 : safeRun (execC freeReal state0 P4) = true := by decide
+
+/-- (c) does not regress the A1 control: the move transfers the
+reference, one free. -/
+theorem thmC_ctrl : safeRun (execC freeReal state0 PC) = true := by decide
 
 end AutoDrop
