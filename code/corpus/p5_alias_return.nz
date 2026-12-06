@@ -13,6 +13,17 @@ from std.string import String
 extern fn printf(format as cstr, ...) as i32
 
 
+// REAL-FREE MODE (paper corpus) — see p1_byval_read_init.nz.
+fn mantiq_free(ptr_val as ptr):
+    extern fn mantiq_is_arena_ptr(p as ptr) as i32
+    extern fn free(p as ptr)
+    if ptr_val == None to ptr:
+        return
+    if mantiq_is_arena_ptr(ptr_val) != 0 to i32:
+        return
+    free(ptr_val)
+
+
 fn passthrough(s as String) as String:
     let _p as i32 = printf("inside: %s\n" to cstr, s.data to cstr)
     return s

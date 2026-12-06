@@ -20,6 +20,22 @@ from std.string import String
 extern fn printf(format as cstr, ...) as i32
 
 
+// REAL-FREE MODE (paper corpus): override std.mem's leak-mode
+// mantiq_free with the C runtime's documented semantics — NULL-safe,
+// arena-aware, free otherwise. This is the allocator regime the six
+// documented instances crashed under; default probe builds run the
+// neutered leak-mode free, which structurally masks the family
+// (notes/mutation-m01.md).
+fn mantiq_free(ptr_val as ptr):
+    extern fn mantiq_is_arena_ptr(p as ptr) as i32
+    extern fn free(p as ptr)
+    if ptr_val == None to ptr:
+        return
+    if mantiq_is_arena_ptr(ptr_val) != 0 to i32:
+        return
+    free(ptr_val)
+
+
 fn iterate(lp as ptr[List[String]]):
     var i as i64 = 0 to i64
     while i < 2:

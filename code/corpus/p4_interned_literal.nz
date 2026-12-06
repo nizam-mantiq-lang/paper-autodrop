@@ -13,6 +13,19 @@ from std.string import String
 extern fn printf(format as cstr, ...) as i32
 
 
+// REAL-FREE MODE (paper corpus) — see p1_byval_read_init.nz. NOTE: in
+// this regime the literal drop itself becomes hazardous (instance #4's
+// territory — static/interned storage must not be freed).
+fn mantiq_free(ptr_val as ptr):
+    extern fn mantiq_is_arena_ptr(p as ptr) as i32
+    extern fn free(p as ptr)
+    if ptr_val == None to ptr:
+        return
+    if mantiq_is_arena_ptr(ptr_val) != 0 to i32:
+        return
+    free(ptr_val)
+
+
 fn main():
     let a as String = "shared-literal" to cstr
     let b as String = a

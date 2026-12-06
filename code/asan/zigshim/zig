@@ -1,12 +1,8 @@
 #!/bin/sh
-# ASan-injecting zig shim: appends -fsanitize=address -g to every
-# `zig cc` link so corpus probe binaries are ASan-instrumented (the
-# bug under study lives in the probe's drop glue, so the compiler
-# itself need not be instrumented). Put this dir first in PATH only
-# for PROBE builds — never for compiler builds.
-REAL="${ZIG_REAL:-/usr/bin/zig}"
-if [ "$1" = "cc" ]; then
-  shift
-  exec "$REAL" cc -fsanitize=address -g "$@"
-fi
-exec "$REAL" "$@"
+# Probe-mode zig shim: zig 0.17's bundled ASan runtime fails to link
+# (-fsanitize=address leaves __asan_unregister_elf_globals undefined),
+# so the compiler's link chain (zig cc || gcc || clang) must be steered
+# to CLANG, which is shimmed separately (clangshim/clang) to inject
+# ASan. This shim makes zig fail so the chain reaches the clang shim.
+echo "zigshim: zig disabled in probe-ASan mode (use clangshim)" >&2
+exit 1

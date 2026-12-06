@@ -46,7 +46,7 @@ for p in "$HERE"/p*.nz; do
     name="$(basename "$p" .nz)"
     bin="/tmp/opencode/corpus_${name}_${MODE}"
     rm -f "$bin"
-    if ! "$NIZAM_BIN" build "$p" -o "$bin" --lib-dir "$MANTIQ" > "/tmp/opencode/corpus_${name}_${MODE}.log" 2>&1; then
+    if ! "$NIZAM_BIN" build "$p" -o "$bin" --no-cache --lib-dir "$MANTIQ" > "/tmp/opencode/corpus_${name}_${MODE}.log" 2>&1; then
         echo "$name,BUILD-FAIL,$MODE,$VER,$COMMIT" >> "$OUT"
         continue
     fi

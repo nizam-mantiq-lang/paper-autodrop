@@ -1,0 +1,7 @@
+#!/bin/sh
+# Probe-mode clang shim: appends -fsanitize=address -g to every clang
+# invocation. The compiler's link chain is `zig cc ... || gcc ... ||
+# clang ...`; with zigshim/zig failing and gcc unable to read .ll, the
+# clang shim is what actually links the probe — ASan-instrumented.
+REAL="${CLANG_REAL:-/usr/bin/clang}"
+exec "$REAL" -fsanitize=address -g "$@"

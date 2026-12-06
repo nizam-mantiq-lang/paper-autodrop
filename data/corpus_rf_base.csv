@@ -1,0 +1,7 @@
+probe,exit,mode,ver,commit
+# mode=rf_base ver=Nizam Self-Hosting Compiler v0.2.0 commit=91a43d2 bin=/home/red-x/.local/share/nizam-tools/nizam-new 2026-12-06T13:08:15+01:00
+p1_byval_read_init,0,rf_base,Nizam Self-Hosting Compiler v0.2.0,91a43d2
+p2_struct_reassign,0,rf_base,Nizam Self-Hosting Compiler v0.2.0,91a43d2
+p3_capture_list,0,rf_base,Nizam Self-Hosting Compiler v0.2.0,91a43d2
+p4_interned_literal,134,rf_base,Nizam Self-Hosting Compiler v0.2.0,91a43d2
+p5_alias_return,134,rf_base,Nizam Self-Hosting Compiler v0.2.0,91a43d2
