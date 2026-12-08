@@ -2,10 +2,9 @@
 
 `Calculus.lean` mechanizes the calculus of §5 ("A Calculus for Move +
 Shallow Read + Scope-Exit Drop") of the paper in plain Lean 4 core
-(no Mathlib). It compiles with zero errors and no axioms beyond Lean's
-three standard ones (`propext`, `Classical.choice`, `Quot.sound`).
-One obligation is still `sorry`-marked: the scope case of Theorem 3
-(see the table).
+(no Mathlib). It compiles with zero errors, no `sorry`, and no axioms beyond
+Lean's three standard ones (`propext`, `Classical.choice`,
+`Quot.sound`).
 
 ## What is mechanized
 
@@ -42,7 +41,11 @@ One obligation is still `sorry`-marked: the scope case of Theorem 3
 | `inv_sgl` | Per-name type uniqueness: two context entries for one name agree on the type | induction |
 | `inv_drop_core` | Dropping a name preserves the consumption invariant `CtxInv`, given per-entry freed-set bookkeeping | structured intro |
 | `inv_assign_move_free` / `_nofree` / `inv_assign_var_share` / `inv_assign_clone` | The invariant transfer for each assign shape (drop-glue fires / consumed source / share / clone) — the §5 glue of #5 | structured intro |
-| `execB_preserves` (**Theorem 3**) | Every NLL-well-typed program (`tcheck2`) runs under repair (b) to a state satisfying `CtxInv` — i.e. **no well-typed program double-frees** | induction; all cases proved except `scope` (`sorry`, needs the A3-sweep invariant `sweep_inv`) |
+| `sweep_inv` | The A3 block-exit sweep preserves `CtxInv` on every unswept name: freed-set geometry, address disjointness, and per-entry liveness all survive | induction on the sweep list |
+| `sweep_binds_names` | The sweep only rewrites ownership: every binding of the swept state comes from the original one | induction |
+| `tcheck2_sgl` / `tcheck2_mem_type` / `tcheck2_type_stable` | The checker preserves single-entry typing, entry survival, and per-name type stability | induction on statements |
+| `execB_preserves_scope` | Theorem 3's `scope` case: the checker maps the context through the block's consumption flags; the sweep touches only block-local names, so outer entries' invariant clauses survive verbatim | `sweep_inv` + checker-survival lemmas |
+| `execB_preserves` (**Theorem 3**) | Every NLL-well-typed program (`tcheck2`) runs under repair (b) to a state satisfying `CtxInv` — i.e. **no well-typed program double-frees** | induction; **all cases proved, no `sorry`** |
 
 `thm1a`/`thm1b` are proved by computation over the concrete machine —
 that is the point: the witnesses are small enough that the double-free

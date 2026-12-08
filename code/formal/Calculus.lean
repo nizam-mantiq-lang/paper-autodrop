@@ -3572,6 +3572,251 @@ theorem ctxKill_alive_ne (γ : Ctx2) (v x : Var) (t : Ty) (c : Bool)
   rw [hc] at hd
   exact absurd hd (by simp)
 
+/- ### Theorem 3, Batch F: the scope case
+
+The scope statement runs the block, sweeps the block-local names
+(the A3 auto-drops), and pops them. The checker's scope rule maps
+the context through `γ1`'s consumption flags: outer entries keep
+their type, their consumption follows the block's verdict. The
+preservation proof combines the induction hypothesis for `b` with
+the sweep invariant (`sweep_inv`): the sweep only touches block-local
+names, so every outer entry's invariant clause survives verbatim. -/
+
+theorem lookup_some_of_mem (γ : Ctx2) (v : Var) (t : Ty) (c : Bool)
+    (h : (v, t, c) ∈ γ) : γ.lookup v ≠ none := by
+  induction γ with
+  | nil => exact absurd h (by simp)
+  | cons g tl ih =>
+      rw [List.mem_cons] at h
+      rcases h with hge | htl
+      · have hg : g = (v, t, c) := hge.symm
+        subst hg
+        simp only [List.lookup, beq_refl_var v]
+        exact fun hc => by cases hc
+      · simp only [List.lookup]
+        cases hbe : v == g.1 with
+        | true => exact fun hc => by cases hc
+        | false => exact ih htl
+
+theorem contains_of_lookup (l : Binds) (v : Var)
+    (h : l.lookup v ≠ none) : (l.map (·.1)).contains v = true := by
+  induction l with
+  | nil => rw [List.lookup_nil] at h; exact absurd h (by simp)
+  | cons b tl ih =>
+      simp only [List.map_cons, List.lookup, List.contains_cons] at h ⊢
+      cases hbe : v == b.1 with
+      | true => simp only [hbe, Bool.true_or]
+      | false =>
+          simp only [hbe, Bool.false_or] at h ⊢
+          exact ih h
+
+theorem contains_mem_of (l : Binds) (v : Var)
+    (h : (l.map (·.1)).contains v = true) : ∃ b, b ∈ l ∧ b.1 = v := by
+  rw [List.contains_iff_exists_mem_beq] at h
+  obtain ⟨x, hx, hbe⟩ := h
+  have hvx : v = x := beq_iff_eq.mp hbe
+  rw [List.mem_map] at hx
+  obtain ⟨b, hb, hbx⟩ := hx
+  exact ⟨b, hb, hbx.trans hvx.symm⟩
+
+theorem execB_scope_eq (r : Regime) (s : State) (b : Stmt) :
+    execB r s (.scope b) =
+      (execB r s b).bind (fun s1 =>
+        (sweep r s1
+          (List.map (fun (w : Var × Ty × Addr × Own) => w.1) (s1.binds.filter
+            (fun (e : Var × Ty × Addr × Own) =>
+              !((s.binds.map (fun (w : Var × Ty × Addr × Own) => w.1)).contains e.1))))).bind
+        (fun s2 =>
+          pure { s2 with binds :=
+            s2.binds.filter (fun e => (s.binds.map (fun w => w.1)).contains e.1) })) := by
+  rfl
+
+theorem sgl_of_ctxInv (γ : Ctx2) (s : State) (hinv : CtxInv γ s) : SglEntry γ := by
+  obtain ⟨hA, -, -, -, -, -⟩ := hinv
+  intro v t1 c1 t2 c2 h1 h2
+  have e1 := hA v t1 c1 h1
+  have e2 := hA v t2 c2 h2
+  cases hl : s.binds.lookup v with
+  | none => simp only [hl] at e1
+  | some q =>
+      obtain ⟨t1', a1, o1⟩ := q
+      simp only [hl] at e1 e2
+      exact e1.1.symm.trans e2.1
+
+theorem execB_preserves_scope (γ γ'' : Ctx2) (s : State) (b : Stmt)
+    (h : tcheck2 γ (.scope b) = some γ'') (hinv : CtxInv γ s)
+    (ih : ∀ (γ' γ2 : Ctx2) (s' : State), tcheck2 γ' b = some γ2 → CtxInv γ' s' →
+      ∃ s'', execB freeReal s' b = .ok s'' ∧ CtxInv γ2 s'') :
+    ∃ s', execB freeReal s (.scope b) = .ok s' ∧ CtxInv γ'' s' := by
+  obtain ⟨hA, hB, hC, hD, hE, hF⟩ := hinv
+  have hsgγ : SglEntry γ := sgl_of_ctxInv γ s ⟨hA, hB, hC, hD, hE, hF⟩
+  simp only [tcheck2] at h
+  split at h
+  · exact absurd h (by simp)
+  · rename_i γ1 ht
+    injection h with hγ''
+    subst hγ''
+    have hsg1 : SglEntry γ1 := tcheck2_sgl b γ γ1 ht hsgγ
+    obtain ⟨s1, hr1, hinv1⟩ := ih γ γ1 s ht ⟨hA, hB, hC, hD, hE, hF⟩
+    obtain ⟨hA1, hB1, hC1, hD1, hE1, hF1⟩ := hinv1
+    -- the scope map preserves names and types
+    have hf : ∀ g : Var × Ty × Bool,
+        ((fun (g : Var × Ty × Bool) => match γ1.lookup g.1 with
+            | some (_, c') => (g.1, g.2.1, c')
+            | none => g) g).1 = g.1 ∧
+        ((fun (g : Var × Ty × Bool) => match γ1.lookup g.1 with
+            | some (_, c') => (g.1, g.2.1, c')
+            | none => g) g).2.1 = g.2.1 := by
+      intro g
+      show ((match γ1.lookup g.1 with
+          | some (_, c') => (g.1, g.2.1, c')
+          | none => g) : Var × Ty × Bool).1 = g.1 ∧
+        ((match γ1.lookup g.1 with
+          | some (_, c') => (g.1, g.2.1, c')
+          | none => g) : Var × Ty × Bool).2.1 = g.2.1
+      cases hl : γ1.lookup g.1 with
+      | none => exact ⟨rfl, rfl⟩
+      | some q => obtain ⟨_, _⟩ := q; exact ⟨rfl, rfl⟩
+    -- every γ''-entry is a γ1-entry (checker survival + flag propagation)
+    have hmem1 : ∀ v t c, (v, t, c) ∈ γ.map
+        (fun (g : Var × Ty × Bool) => match γ1.lookup g.1 with
+          | some (_, c') => (g.1, g.2.1, c') | none => g) → (v, t, c) ∈ γ1 := by
+      intro v t c hm
+      obtain ⟨c₀, hγ⟩ := ctxMap_mem γ
+        (fun (g : Var × Ty × Bool) => match γ1.lookup g.1 with
+          | some (_, c') => (g.1, g.2.1, c') | none => g) hf v t c hm
+      obtain ⟨c₁, h1⟩ := tcheck2_mem_type b γ γ1 ht hsgγ v t c₀ hγ
+      have hne : γ1.lookup v ≠ none := lookup_some_of_mem γ1 v t c₁ h1
+      cases hl : γ1.lookup v with
+      | none => exact absurd hl hne
+      | some q =>
+          obtain ⟨tL, cL⟩ := q
+          have hmL : (v, tL, cL) ∈ γ1 := ctxLookup_mem' γ1 v tL cL hl
+          have htL : tL = t := hsg1 v tL cL t c₁ hmL h1
+          rw [htL] at hl hmL
+          rw [List.mem_map] at hm
+          obtain ⟨g, hg, hfab⟩ := hm
+          have hg1 : g.1 = v := (hf g).1.symm.trans (congrArg Prod.fst hfab)
+          have hg2 : g.2.1 = t :=
+            (hf g).2.symm.trans (congrArg Prod.fst (congrArg Prod.snd hfab))
+          have hfg : (match γ1.lookup g.1 with
+              | some (_, c') => ((g.1, g.2.1, c') : Var × Ty × Bool)
+              | none => g) = (v, t, cL) := by
+            rw [show g.1 = v from hg1, show g.2.1 = t from hg2, hl]
+          have heq : (v, t, cL) = (v, t, c) := hfg.symm.trans hfab
+          rw [heq] at hmL
+          exact hmL
+    -- the sweep list and the pop filter
+    have hninner : ∀ v : Var,
+        ((s.binds.map (fun (w : Var × Ty × Addr × Own) => w.1)).contains v) = true →
+        v ∉ List.map (fun (w : Var × Ty × Addr × Own) => w.1)
+            (s1.binds.filter (fun (e : Var × Ty × Addr × Own) =>
+              !((s.binds.map (fun (w : Var × Ty × Addr × Own) => w.1)).contains e.1))) := by
+      intro v hc hmem
+      rw [List.mem_map] at hmem
+      obtain ⟨e, h2, h3⟩ := hmem
+      rw [List.mem_filter] at h2
+      obtain ⟨-, hpf⟩ := h2
+      have hev : e.1 = v := h3
+      rw [hev] at hpf
+      rw [hc] at hpf
+      exact absurd hpf (by simp)
+    have hsw0 : ∀ w : Var, w ∈ ([] : List Var) →
+        match s1.binds.lookup w with
+        | some (_, _, o) => o = .dropped
+        | none => True := by
+      intro w hw; cases hw
+    obtain ⟨s2, hr2, hfresh2, hA2, hB2, hC2, hD2⟩ :=
+      sweep_inv
+        (List.map (fun (w : Var × Ty × Addr × Own) => w.1)
+          (s1.binds.filter (fun (e : Var × Ty × Addr × Own) =>
+            !((s.binds.map (fun (w : Var × Ty × Addr × Own) => w.1)).contains e.1))))
+        [] γ1 s1
+        (fun v t c hm _ => hA1 v t c hm) hB1 hC1 hD1 hsw0
+        (fun e he => hE1 e he)
+    refine ⟨{ s2 with binds := s2.binds.filter (fun e => (s.binds.map (fun w => w.1)).contains e.1) }, ?_, ?_⟩
+    · rw [execB_scope_eq, hr1]
+      show (sweep freeReal s1
+          (List.map (fun (w : Var × Ty × Addr × Own) => w.1)
+            (s1.binds.filter (fun (e : Var × Ty × Addr × Own) =>
+              !((s.binds.map (fun (w : Var × Ty × Addr × Own) => w.1)).contains e.1))))).bind
+        (fun s2 => pure { s2 with binds := s2.binds.filter (fun e => (s.binds.map (fun (w : Var × Ty × Addr × Own) => w.1)).contains e.1) }) =
+        Except.ok { s2 with binds := s2.binds.filter (fun e => (s.binds.map (fun (w : Var × Ty × Addr × Own) => w.1)).contains e.1) }
+      rw [hr2]
+      rfl
+    · -- the pop filter keeps every γ-tracked name
+      have hkeep : ∀ v : Var, ((s.binds.map (fun (w : Var × Ty × Addr × Own) => w.1)).contains v) = true →
+          ({ s2 with binds := s2.binds.filter (fun e => (s.binds.map (fun (w : Var × Ty × Addr × Own) => w.1)).contains e.1) }).binds.lookup v = s2.binds.lookup v := by
+        intro v hc
+        exact filter_contains_lookup s2.binds
+          (s.binds.map (fun (w : Var × Ty × Addr × Own) => w.1)) v hc
+      have haddr : ∀ v : Var, ((s.binds.map (fun (w : Var × Ty × Addr × Own) => w.1)).contains v) = true →
+          ({ s2 with binds := s2.binds.filter (fun e => (s.binds.map (fun (w : Var × Ty × Addr × Own) => w.1)).contains e.1) }).addrOf v = s2.addrOf v := by
+        intro v hc
+        unfold State.addrOf lookupAddr
+        rw [hkeep v hc]
+      have hpre_of : ∀ v t c, (v, t, c) ∈ γ →
+          (s.binds.map (fun (w : Var × Ty × Addr × Own) => w.1)).contains v = true := by
+        intro v t c hm
+        have hf0 := hA v t c hm
+        have hne : s.binds.lookup v ≠ none := by
+          cases hl : s.binds.lookup v with
+          | none => rw [hl] at hf0; exact fun _ => hf0
+          | some q => exact fun hc => by cases hc
+        exact contains_of_lookup s.binds v hne
+      refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+      · -- (A): per-name facts transfer from s2 through the filter
+        intro v t c hm
+        have hm1 := hmem1 v t c hm
+        obtain ⟨c₀, hγ⟩ := ctxMap_mem γ
+          (fun (g : Var × Ty × Bool) => match γ1.lookup g.1 with
+            | some (_, c') => (g.1, g.2.1, c') | none => g) hf v t c hm
+        have hpre := hpre_of v t c₀ hγ
+        have hfacts := hA2 v t c hm1 (fun h => absurd h (by simp)) (hninner v hpre)
+        rw [hkeep v hpre]
+        exact hfacts
+      · -- (B): distinct live names stay at distinct addresses
+        intro v1 t1 c1 v2 t2 c2 hm1 hm2 hvne hdrop hc1 hc2
+        have ha1 := hmem1 v1 t1 c1 hm1
+        have ha2 := hmem1 v2 t2 c2 hm2
+        have hne := hB2 v1 t1 c1 v2 t2 c2 ha1 ha2 hvne hdrop hc1 hc2
+        obtain ⟨c₀, hγ⟩ := ctxMap_mem γ
+          (fun (g : Var × Ty × Bool) => match γ1.lookup g.1 with
+            | some (_, c') => (g.1, g.2.1, c') | none => g) hf v1 t1 c1 hm1
+        have hp1 := hpre_of v1 t1 c₀ hγ
+        obtain ⟨c₀', hγ'⟩ := ctxMap_mem γ
+          (fun (g : Var × Ty × Bool) => match γ1.lookup g.1 with
+            | some (_, c') => (g.1, g.2.1, c') | none => g) hf v2 t2 c2 hm2
+        have hp2 := hpre_of v2 t2 c₀' hγ'
+        intro hcon
+        apply hne
+        rw [← haddr v1 hp1, ← haddr v2 hp2]
+        exact hcon
+      · -- (C): bindings geometry is untouched by the filter
+        intro e he
+        rw [List.mem_filter] at he
+        obtain ⟨he2, -⟩ := he
+        exact hC2 e he2
+      · -- (D): freed-set geometry is untouched by the filter
+        intro a ha
+        exact hD2 a ha
+      · -- (E): every surviving binding has a γ''-entry
+        intro e he
+        rw [List.mem_filter] at he
+        obtain ⟨he2, hcp⟩ := he
+        have hcp' : (s.binds.map (fun w => w.1)).contains e.1 = true := hcp
+        obtain ⟨w, hw, hw1⟩ := contains_mem_of s.binds e.1 hcp'
+        obtain ⟨t, c, hgc⟩ := hE w hw
+        rw [hw1] at hgc
+        obtain ⟨c₀, hc₀⟩ := ctxMap_covers γ
+          (fun (g : Var × Ty × Bool) => match γ1.lookup g.1 with
+            | some (_, c') => (g.1, g.2.1, c') | none => g) hf e.1 t c hgc
+        exact ⟨t, c₀, hc₀⟩
+      · -- (F): the allocation supply never decreases
+        show 3 ≤ s2.fresh
+        rw [hfresh2]
+        exact hF1
+
 theorem execB_preserves : ∀ (P : Stmt) (γ γ'' : Ctx2) (s : State),
     tcheck2 γ P = some γ'' → CtxInv γ s →
     ∃ s', execB freeReal s P = .ok s' ∧ CtxInv γ'' s' := by
@@ -4195,6 +4440,8 @@ theorem execB_preserves : ∀ (P : Stmt) (γ γ'' : Ctx2) (s : State),
               exact ⟨h31, h32, h33⟩
       · -- checker contradiction: dropS of a name absent from γ cannot type-check
         exact absurd h (by simp)
-  | scope b => sorry
+  | scope b ih =>
+      intro γ γ'' s h hinv
+      exact execB_preserves_scope γ γ'' s b h hinv ih
 
 end AutoDrop

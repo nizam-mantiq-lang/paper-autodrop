@@ -114,10 +114,16 @@ glue fires *before* the right-hand side is read (#5), so the
 invariant transfer splits on whether the free fires — and the
 no-free branch must still re-establish liveness for every *other*
 entry the read touches (`inv_assign_move_free`, `_nofree`,
-`inv_assign_var_share`, `inv_assign_clone`). All cases are proved
-except `scope`, which needs the A3-sweep invariant (a `sweep_inv`
-lemma mirroring `CtxInv` under the block-exit sweep); it is the one
-`sorry` in the file and is the remaining obligation.
+`inv_assign_var_share`, `inv_assign_clone`). The `scope` case is the other
+substantive one: the checker maps the context through the block's
+consumption flags (moves survive scope exit, inner names vanish), and
+the machine sweeps the block-local names (A3) before popping them.
+The proof combines the induction hypothesis with the A3-sweep
+invariant (`sweep_inv`) — the sweep touches only block-local names,
+so every outer entry's invariant clause survives verbatim — together
+with the checker's entry-survival and single-entry lemmas
+(`execB_preserves_scope`). All cases are proved; the file has no
+`sorry`.
 
 Theorem 3's empirical contract is the corpus: the five probes that
 double-freed or static-freed under the leak-blind checker (§7.3)
