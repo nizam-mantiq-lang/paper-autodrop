@@ -2,7 +2,8 @@
 
 This section states the formal object; the mechanization (Lean 4,
 `code/formal/Calculus.lean`) compiles with zero errors and no axioms
-beyond Lean's three standard ones.
+beyond Lean's three standard ones, with one obligation still open
+(the scope case of Theorem 3).
 
 #heading(level: 2)[Syntax]
 
@@ -88,6 +89,40 @@ variant of `exec` with exactly one rule changed, and each of the
 three witnesses plus the A1 control is decided under it (§6.8). Every
 theorem in the file is checked axiom-free (`#print axioms`: only
 `propext`, `Classical.choice`, `Quot.sound`).
+
+#heading(level: 2)[Theorem 3: repair (b) is safe for well-typed programs]
+
+The witness matrix shows repair (b) closes p1, p4 and p5; the
+stronger question is whether it closes *everything*. To state that,
+the mechanization adds a refinement checker `tcheck2` — a
+non-aliasing-lexicon discipline over contexts: assignment re-checks
+the right-hand side against the context with the target consumed
+(`ctxKill`), keeps one entry per name, and marks assigned bindings
+owned; `tAgree` rejects a read whose newest entry's type does not
+match the target's. Theorem 3 then says:
+
+*Every program well-typed under `tcheck2` executes under repair (b)
+to a state satisfying the consumption invariant `CtxInv` — in
+particular, it never double-frees.*
+
+The proof is an induction on statements with `CtxInv` as the
+invariant: a context/state agreement predicate (each entry's buffer
+is live exactly when its consumption state says so, per-name type
+uniqueness, and the freed-set bookkeeping that the drop glue
+maintains). The assign case is the substance: the old value's drop
+glue fires *before* the right-hand side is read (#5), so the
+invariant transfer splits on whether the free fires — and the
+no-free branch must still re-establish liveness for every *other*
+entry the read touches (`inv_assign_move_free`, `_nofree`,
+`inv_assign_var_share`, `inv_assign_clone`). All cases are proved
+except `scope`, which needs the A3-sweep invariant (a `sweep_inv`
+lemma mirroring `CtxInv` under the block-exit sweep); it is the one
+`sorry` in the file and is the remaining obligation.
+
+Theorem 3's empirical contract is the corpus: the five probes that
+double-freed or static-freed under the leak-blind checker (§7.3)
+are rejected or repaired under `tcheck2` + repair (b), and the
+control stays safe.
 
 What remains open: the general (all-programs) safety theorem per
 repair — (a)'s loan-liveness and (c)'s refcount accounting coincide

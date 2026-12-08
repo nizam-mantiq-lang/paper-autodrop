@@ -3,8 +3,9 @@
 `Calculus.lean` mechanizes the calculus of §5 ("A Calculus for Move +
 Shallow Read + Scope-Exit Drop") of the paper in plain Lean 4 core
 (no Mathlib). It compiles with zero errors and no axioms beyond Lean's
-three standard ones (`propext`, `Classical.choice`, `Quot.sound`) —
-no `sorry`, no postulates.
+three standard ones (`propext`, `Classical.choice`, `Quot.sound`).
+One obligation is still `sorry`-marked: the scope case of Theorem 3
+(see the table).
 
 ## What is mechanized
 
@@ -37,6 +38,11 @@ no `sorry`, no postulates.
 | `thm1b` | The p4 witness (interned literal through a variable move) is well-typed and ends in `freeStatic(2)` | `decide` |
 | `thm1c` | The A1 control — the same shape over heap storage — is memory-safe: `b` dropped, `a` moved, freed set exactly `[1]` | `decide` |
 | `thm2` | Under the leak regime, ANY statement sequence from a clean freed-set executes without any violation, and memory is never modified | induction |
+| `execB_assign` | The repair-(b) machine's assign step, as a closed-form `rfl` equation (drop glue, then read, then deep bind) | `rfl` |
+| `inv_sgl` | Per-name type uniqueness: two context entries for one name agree on the type | induction |
+| `inv_drop_core` | Dropping a name preserves the consumption invariant `CtxInv`, given per-entry freed-set bookkeeping | structured intro |
+| `inv_assign_move_free` / `_nofree` / `inv_assign_var_share` / `inv_assign_clone` | The invariant transfer for each assign shape (drop-glue fires / consumed source / share / clone) — the §5 glue of #5 | structured intro |
+| `execB_preserves` (**Theorem 3**) | Every NLL-well-typed program (`tcheck2`) runs under repair (b) to a state satisfying `CtxInv` — i.e. **no well-typed program double-frees** | induction; all cases proved except `scope` (`sorry`, needs the A3-sweep invariant `sweep_inv`) |
 
 `thm1a`/`thm1b` are proved by computation over the concrete machine —
 that is the point: the witnesses are small enough that the double-free
