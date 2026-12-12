@@ -1,0 +1,654 @@
+Cloning into '/tmp/opencode/autodrop-r3-selfcheck/paper-autodrop'...
+b63e88ca0f4154bf7000e5fff4f4e7698d8fb91c
+probe,exit,mode,allocator,instrumentation,ver,commit,variant,compiler_sha256,raw_output
+# recorded=2026-12-12T12:21:32+01:00 environment=data/environment_corpus_base.json compiler=/tmp/opencode/autodrop-r3-verification/worktrees/clean/bootstrap/nizam-linux-x86_64
+p1_byval_read_init,0,base,leak,plain,Nizam Self-Hosting Compiler v0.2.0,91a43d2,clean,5aaa80628b2ede2dbbc666b977c938c8c36f3e6b8272fae3703a3a8328f2fe35,data/raw/corpus/p1_byval_read_init_base.out.txt
+p2_struct_reassign,0,base,leak,plain,Nizam Self-Hosting Compiler v0.2.0,91a43d2,clean,5aaa80628b2ede2dbbc666b977c938c8c36f3e6b8272fae3703a3a8328f2fe35,data/raw/corpus/p2_struct_reassign_base.out.txt
+p3_capture_list,0,base,leak,plain,Nizam Self-Hosting Compiler v0.2.0,91a43d2,clean,5aaa80628b2ede2dbbc666b977c938c8c36f3e6b8272fae3703a3a8328f2fe35,data/raw/corpus/p3_capture_list_base.out.txt
+p4_interned_literal,0,base,leak,plain,Nizam Self-Hosting Compiler v0.2.0,91a43d2,clean,5aaa80628b2ede2dbbc666b977c938c8c36f3e6b8272fae3703a3a8328f2fe35,data/raw/corpus/p4_interned_literal_base.out.txt
+p5_alias_return,0,base,leak,plain,Nizam Self-Hosting Compiler v0.2.0,91a43d2,clean,5aaa80628b2ede2dbbc666b977c938c8c36f3e6b8272fae3703a3a8328f2fe35,data/raw/corpus/p5_alias_return_base.out.txt
+probe,exit,mode,allocator,instrumentation,ver,commit,variant,compiler_sha256,raw_output
+# recorded=2026-12-12T12:22:06+01:00 environment=data/environment_corpus_asan.json compiler=/tmp/opencode/autodrop-r3-verification/worktrees/clean/bootstrap/nizam-linux-x86_64
+p1_byval_read_init,1,asan,leak,asan-lsan,Nizam Self-Hosting Compiler v0.2.0,91a43d2,clean,5aaa80628b2ede2dbbc666b977c938c8c36f3e6b8272fae3703a3a8328f2fe35,data/raw/corpus/p1_byval_read_init_asan.out.txt
+p2_struct_reassign,1,asan,leak,asan-lsan,Nizam Self-Hosting Compiler v0.2.0,91a43d2,clean,5aaa80628b2ede2dbbc666b977c938c8c36f3e6b8272fae3703a3a8328f2fe35,data/raw/corpus/p2_struct_reassign_asan.out.txt
+p3_capture_list,0,asan,leak,asan-lsan,Nizam Self-Hosting Compiler v0.2.0,91a43d2,clean,5aaa80628b2ede2dbbc666b977c938c8c36f3e6b8272fae3703a3a8328f2fe35,data/raw/corpus/p3_capture_list_asan.out.txt
+p4_interned_literal,0,asan,leak,asan-lsan,Nizam Self-Hosting Compiler v0.2.0,91a43d2,clean,5aaa80628b2ede2dbbc666b977c938c8c36f3e6b8272fae3703a3a8328f2fe35,data/raw/corpus/p4_interned_literal_asan.out.txt
+p5_alias_return,1,asan,leak,asan-lsan,Nizam Self-Hosting Compiler v0.2.0,91a43d2,clean,5aaa80628b2ede2dbbc666b977c938c8c36f3e6b8272fae3703a3a8328f2fe35,data/raw/corpus/p5_alias_return_asan.out.txt
+/tmp/opencode/autodrop-r3-selfcheck/paper-autodrop/code/corpus/run_corpus.sh: line 59: 47808 Aborted                    timeout 60 "$bin" > "$run_log" 2>&1
+/tmp/opencode/autodrop-r3-selfcheck/paper-autodrop/code/corpus/run_corpus.sh: line 59: 47843 Aborted                    timeout 60 "$bin" > "$run_log" 2>&1
+probe,exit,mode,allocator,instrumentation,ver,commit,variant,compiler_sha256,raw_output
+# recorded=2026-12-12T12:22:54+01:00 environment=data/environment_corpus_rf_base.json compiler=/tmp/opencode/autodrop-r3-verification/worktrees/clean/bootstrap/nizam-linux-x86_64
+p1_byval_read_init,0,rf_base,real-free,plain,Nizam Self-Hosting Compiler v0.2.0,91a43d2,clean,5aaa80628b2ede2dbbc666b977c938c8c36f3e6b8272fae3703a3a8328f2fe35,data/raw/corpus/p1_byval_read_init_rf_base.out.txt
+p2_struct_reassign,0,rf_base,real-free,plain,Nizam Self-Hosting Compiler v0.2.0,91a43d2,clean,5aaa80628b2ede2dbbc666b977c938c8c36f3e6b8272fae3703a3a8328f2fe35,data/raw/corpus/p2_struct_reassign_rf_base.out.txt
+p3_capture_list,0,rf_base,real-free,plain,Nizam Self-Hosting Compiler v0.2.0,91a43d2,clean,5aaa80628b2ede2dbbc666b977c938c8c36f3e6b8272fae3703a3a8328f2fe35,data/raw/corpus/p3_capture_list_rf_base.out.txt
+p4_interned_literal,134,rf_base,real-free,plain,Nizam Self-Hosting Compiler v0.2.0,91a43d2,clean,5aaa80628b2ede2dbbc666b977c938c8c36f3e6b8272fae3703a3a8328f2fe35,data/raw/corpus/p4_interned_literal_rf_base.out.txt
+p5_alias_return,134,rf_base,real-free,plain,Nizam Self-Hosting Compiler v0.2.0,91a43d2,clean,5aaa80628b2ede2dbbc666b977c938c8c36f3e6b8272fae3703a3a8328f2fe35,data/raw/corpus/p5_alias_return_rf_base.out.txt
+probe,exit,mode,allocator,instrumentation,ver,commit,variant,compiler_sha256,raw_output
+# recorded=2026-12-12T12:23:51+01:00 environment=data/environment_corpus_rf_asan.json compiler=/tmp/opencode/autodrop-r3-verification/worktrees/clean/bootstrap/nizam-linux-x86_64
+p1_byval_read_init,0,rf_asan,real-free,asan-lsan,Nizam Self-Hosting Compiler v0.2.0,91a43d2,clean,5aaa80628b2ede2dbbc666b977c938c8c36f3e6b8272fae3703a3a8328f2fe35,data/raw/corpus/p1_byval_read_init_rf_asan.out.txt
+p2_struct_reassign,1,rf_asan,real-free,asan-lsan,Nizam Self-Hosting Compiler v0.2.0,91a43d2,clean,5aaa80628b2ede2dbbc666b977c938c8c36f3e6b8272fae3703a3a8328f2fe35,data/raw/corpus/p2_struct_reassign_rf_asan.out.txt
+p3_capture_list,1,rf_asan,real-free,asan-lsan,Nizam Self-Hosting Compiler v0.2.0,91a43d2,clean,5aaa80628b2ede2dbbc666b977c938c8c36f3e6b8272fae3703a3a8328f2fe35,data/raw/corpus/p3_capture_list_rf_asan.out.txt
+p4_interned_literal,1,rf_asan,real-free,asan-lsan,Nizam Self-Hosting Compiler v0.2.0,91a43d2,clean,5aaa80628b2ede2dbbc666b977c938c8c36f3e6b8272fae3703a3a8328f2fe35,data/raw/corpus/p4_interned_literal_rf_asan.out.txt
+p5_alias_return,1,rf_asan,real-free,asan-lsan,Nizam Self-Hosting Compiler v0.2.0,91a43d2,clean,5aaa80628b2ede2dbbc666b977c938c8c36f3e6b8272fae3703a3a8328f2fe35,data/raw/corpus/p5_alias_return_rf_asan.out.txt
+probe,exit,mode,allocator,instrumentation,ver,commit,variant,compiler_sha256,raw_output
+# recorded=2026-12-12T12:24:39+01:00 environment=data/environment_corpus_mut_base.json compiler=/tmp/opencode/autodrop-r3-verification/worktrees/m01/nizam-m01
+p1_byval_read_init,0,mut_base,leak,plain,Nizam Self-Hosting Compiler v0.2.0,91a43d2,M01,794232bffce5a61748ed3c6a237f61ceb18245de0dae78575a0c3f956c51ef7c,data/raw/corpus/p1_byval_read_init_mut_base.out.txt
+p2_struct_reassign,0,mut_base,leak,plain,Nizam Self-Hosting Compiler v0.2.0,91a43d2,M01,794232bffce5a61748ed3c6a237f61ceb18245de0dae78575a0c3f956c51ef7c,data/raw/corpus/p2_struct_reassign_mut_base.out.txt
+p3_capture_list,0,mut_base,leak,plain,Nizam Self-Hosting Compiler v0.2.0,91a43d2,M01,794232bffce5a61748ed3c6a237f61ceb18245de0dae78575a0c3f956c51ef7c,data/raw/corpus/p3_capture_list_mut_base.out.txt
+p4_interned_literal,0,mut_base,leak,plain,Nizam Self-Hosting Compiler v0.2.0,91a43d2,M01,794232bffce5a61748ed3c6a237f61ceb18245de0dae78575a0c3f956c51ef7c,data/raw/corpus/p4_interned_literal_mut_base.out.txt
+p5_alias_return,0,mut_base,leak,plain,Nizam Self-Hosting Compiler v0.2.0,91a43d2,M01,794232bffce5a61748ed3c6a237f61ceb18245de0dae78575a0c3f956c51ef7c,data/raw/corpus/p5_alias_return_mut_base.out.txt
+probe,exit,mode,allocator,instrumentation,ver,commit,variant,compiler_sha256,raw_output
+# recorded=2026-12-12T12:25:10+01:00 environment=data/environment_corpus_mut_asan.json compiler=/tmp/opencode/autodrop-r3-verification/worktrees/m01/nizam-m01
+p1_byval_read_init,1,mut_asan,leak,asan-lsan,Nizam Self-Hosting Compiler v0.2.0,91a43d2,M01,794232bffce5a61748ed3c6a237f61ceb18245de0dae78575a0c3f956c51ef7c,data/raw/corpus/p1_byval_read_init_mut_asan.out.txt
+p2_struct_reassign,1,mut_asan,leak,asan-lsan,Nizam Self-Hosting Compiler v0.2.0,91a43d2,M01,794232bffce5a61748ed3c6a237f61ceb18245de0dae78575a0c3f956c51ef7c,data/raw/corpus/p2_struct_reassign_mut_asan.out.txt
+p3_capture_list,0,mut_asan,leak,asan-lsan,Nizam Self-Hosting Compiler v0.2.0,91a43d2,M01,794232bffce5a61748ed3c6a237f61ceb18245de0dae78575a0c3f956c51ef7c,data/raw/corpus/p3_capture_list_mut_asan.out.txt
+p4_interned_literal,0,mut_asan,leak,asan-lsan,Nizam Self-Hosting Compiler v0.2.0,91a43d2,M01,794232bffce5a61748ed3c6a237f61ceb18245de0dae78575a0c3f956c51ef7c,data/raw/corpus/p4_interned_literal_mut_asan.out.txt
+p5_alias_return,1,mut_asan,leak,asan-lsan,Nizam Self-Hosting Compiler v0.2.0,91a43d2,M01,794232bffce5a61748ed3c6a237f61ceb18245de0dae78575a0c3f956c51ef7c,data/raw/corpus/p5_alias_return_mut_asan.out.txt
+/tmp/opencode/autodrop-r3-selfcheck/paper-autodrop/code/corpus/run_corpus.sh: line 59: 48403 Aborted                    timeout 60 "$bin" > "$run_log" 2>&1
+/tmp/opencode/autodrop-r3-selfcheck/paper-autodrop/code/corpus/run_corpus.sh: line 59: 48499 Aborted                    timeout 60 "$bin" > "$run_log" 2>&1
+/tmp/opencode/autodrop-r3-selfcheck/paper-autodrop/code/corpus/run_corpus.sh: line 59: 48534 Aborted                    timeout 60 "$bin" > "$run_log" 2>&1
+probe,exit,mode,allocator,instrumentation,ver,commit,variant,compiler_sha256,raw_output
+# recorded=2026-12-12T12:25:42+01:00 environment=data/environment_corpus_rf_mut_base.json compiler=/tmp/opencode/autodrop-r3-verification/worktrees/m01/nizam-m01
+p1_byval_read_init,134,rf_mut_base,real-free,plain,Nizam Self-Hosting Compiler v0.2.0,91a43d2,M01,794232bffce5a61748ed3c6a237f61ceb18245de0dae78575a0c3f956c51ef7c,data/raw/corpus/p1_byval_read_init_rf_mut_base.out.txt
+p2_struct_reassign,0,rf_mut_base,real-free,plain,Nizam Self-Hosting Compiler v0.2.0,91a43d2,M01,794232bffce5a61748ed3c6a237f61ceb18245de0dae78575a0c3f956c51ef7c,data/raw/corpus/p2_struct_reassign_rf_mut_base.out.txt
+p3_capture_list,0,rf_mut_base,real-free,plain,Nizam Self-Hosting Compiler v0.2.0,91a43d2,M01,794232bffce5a61748ed3c6a237f61ceb18245de0dae78575a0c3f956c51ef7c,data/raw/corpus/p3_capture_list_rf_mut_base.out.txt
+p4_interned_literal,134,rf_mut_base,real-free,plain,Nizam Self-Hosting Compiler v0.2.0,91a43d2,M01,794232bffce5a61748ed3c6a237f61ceb18245de0dae78575a0c3f956c51ef7c,data/raw/corpus/p4_interned_literal_rf_mut_base.out.txt
+p5_alias_return,134,rf_mut_base,real-free,plain,Nizam Self-Hosting Compiler v0.2.0,91a43d2,M01,794232bffce5a61748ed3c6a237f61ceb18245de0dae78575a0c3f956c51ef7c,data/raw/corpus/p5_alias_return_rf_mut_base.out.txt
+probe,exit,mode,allocator,instrumentation,ver,commit,variant,compiler_sha256,raw_output
+# recorded=2026-12-12T12:27:03+01:00 environment=data/environment_corpus_rf_mut_asan.json compiler=/tmp/opencode/autodrop-r3-verification/worktrees/m01/nizam-m01
+p1_byval_read_init,1,rf_mut_asan,real-free,asan-lsan,Nizam Self-Hosting Compiler v0.2.0,91a43d2,M01,794232bffce5a61748ed3c6a237f61ceb18245de0dae78575a0c3f956c51ef7c,data/raw/corpus/p1_byval_read_init_rf_mut_asan.out.txt
+p2_struct_reassign,1,rf_mut_asan,real-free,asan-lsan,Nizam Self-Hosting Compiler v0.2.0,91a43d2,M01,794232bffce5a61748ed3c6a237f61ceb18245de0dae78575a0c3f956c51ef7c,data/raw/corpus/p2_struct_reassign_rf_mut_asan.out.txt
+p3_capture_list,1,rf_mut_asan,real-free,asan-lsan,Nizam Self-Hosting Compiler v0.2.0,91a43d2,M01,794232bffce5a61748ed3c6a237f61ceb18245de0dae78575a0c3f956c51ef7c,data/raw/corpus/p3_capture_list_rf_mut_asan.out.txt
+p4_interned_literal,1,rf_mut_asan,real-free,asan-lsan,Nizam Self-Hosting Compiler v0.2.0,91a43d2,M01,794232bffce5a61748ed3c6a237f61ceb18245de0dae78575a0c3f956c51ef7c,data/raw/corpus/p4_interned_literal_rf_mut_asan.out.txt
+p5_alias_return,1,rf_mut_asan,real-free,asan-lsan,Nizam Self-Hosting Compiler v0.2.0,91a43d2,M01,794232bffce5a61748ed3c6a237f61ceb18245de0dae78575a0c3f956c51ef7c,data/raw/corpus/p5_alias_return_rf_mut_asan.out.txt
+probe,exit,mode,allocator,instrumentation,ver,commit,variant,compiler_sha256,raw_output
+# recorded=2026-12-12T12:27:48+01:00 environment=data/environment_corpus_rf_fixed_base.json compiler=/tmp/opencode/autodrop-r3-verification/worktrees/fixed/nizam-pin
+p1_byval_read_init,0,rf_fixed_base,real-free,plain,Nizam Self-Hosting Compiler v0.2.0,07ef273,p4-p5-fixes,68a443c5c8ec2086a641a682600a32bfb4f1e34b4b92e2c39d6020efbe115975,data/raw/corpus/p1_byval_read_init_rf_fixed_base.out.txt
+p2_struct_reassign,0,rf_fixed_base,real-free,plain,Nizam Self-Hosting Compiler v0.2.0,07ef273,p4-p5-fixes,68a443c5c8ec2086a641a682600a32bfb4f1e34b4b92e2c39d6020efbe115975,data/raw/corpus/p2_struct_reassign_rf_fixed_base.out.txt
+p3_capture_list,0,rf_fixed_base,real-free,plain,Nizam Self-Hosting Compiler v0.2.0,07ef273,p4-p5-fixes,68a443c5c8ec2086a641a682600a32bfb4f1e34b4b92e2c39d6020efbe115975,data/raw/corpus/p3_capture_list_rf_fixed_base.out.txt
+p4_interned_literal,0,rf_fixed_base,real-free,plain,Nizam Self-Hosting Compiler v0.2.0,07ef273,p4-p5-fixes,68a443c5c8ec2086a641a682600a32bfb4f1e34b4b92e2c39d6020efbe115975,data/raw/corpus/p4_interned_literal_rf_fixed_base.out.txt
+p5_alias_return,0,rf_fixed_base,real-free,plain,Nizam Self-Hosting Compiler v0.2.0,07ef273,p4-p5-fixes,68a443c5c8ec2086a641a682600a32bfb4f1e34b4b92e2c39d6020efbe115975,data/raw/corpus/p5_alias_return_rf_fixed_base.out.txt
+probe,exit,mode,allocator,instrumentation,ver,commit,variant,compiler_sha256,raw_output
+# recorded=2026-12-12T12:28:18+01:00 environment=data/environment_corpus_rf_fixed_asan.json compiler=/tmp/opencode/autodrop-r3-verification/worktrees/fixed/nizam-pin
+p1_byval_read_init,0,rf_fixed_asan,real-free,asan-lsan,Nizam Self-Hosting Compiler v0.2.0,07ef273,p4-p5-fixes,68a443c5c8ec2086a641a682600a32bfb4f1e34b4b92e2c39d6020efbe115975,data/raw/corpus/p1_byval_read_init_rf_fixed_asan.out.txt
+p2_struct_reassign,1,rf_fixed_asan,real-free,asan-lsan,Nizam Self-Hosting Compiler v0.2.0,07ef273,p4-p5-fixes,68a443c5c8ec2086a641a682600a32bfb4f1e34b4b92e2c39d6020efbe115975,data/raw/corpus/p2_struct_reassign_rf_fixed_asan.out.txt
+p3_capture_list,1,rf_fixed_asan,real-free,asan-lsan,Nizam Self-Hosting Compiler v0.2.0,07ef273,p4-p5-fixes,68a443c5c8ec2086a641a682600a32bfb4f1e34b4b92e2c39d6020efbe115975,data/raw/corpus/p3_capture_list_rf_fixed_asan.out.txt
+p4_interned_literal,0,rf_fixed_asan,real-free,asan-lsan,Nizam Self-Hosting Compiler v0.2.0,07ef273,p4-p5-fixes,68a443c5c8ec2086a641a682600a32bfb4f1e34b4b92e2c39d6020efbe115975,data/raw/corpus/p4_interned_literal_rf_fixed_asan.out.txt
+p5_alias_return,0,rf_fixed_asan,real-free,asan-lsan,Nizam Self-Hosting Compiler v0.2.0,07ef273,p4-p5-fixes,68a443c5c8ec2086a641a682600a32bfb4f1e34b4b92e2c39d6020efbe115975,data/raw/corpus/p5_alias_return_rf_fixed_asan.out.txt
+{
+  "group": "targeted",
+  "recorded_at": "2026-12-12T12:29:29.748561+01:00",
+  "compiler": "/tmp/opencode/autodrop-r3-verification/worktrees/m01/nizam-m01",
+  "source": "/tmp/opencode/autodrop-r3-verification/worktrees/m01",
+  "variant": "M01",
+  "total": 4,
+  "detected": 0,
+  "passed": 4,
+  "csv": "data/mutation_m01_targeted.csv"
+}
+{
+  "group": "self",
+  "recorded_at": "2026-12-12T12:31:46.582324+01:00",
+  "compiler": "/tmp/opencode/autodrop-r3-verification/worktrees/m01/nizam-m01",
+  "source": "/tmp/opencode/autodrop-r3-verification/worktrees/m01",
+  "variant": "M01",
+  "total": 2,
+  "detected": 0,
+  "passed": 2,
+  "csv": "data/mutation_m01_self.csv"
+}
+config,binary_bytes,text_bytes,time_median_ns,time_mean_ns,time_stdev_ns,time_min_ns,time_max_ns,runs,warmups,ver,commit,compiler_sha256,binary_sha256,stdout_sha256
+leak,138240,83192,7256226,7711008.333,917333.632,6842283,10103350,21,3,Nizam Self-Hosting Compiler v0.2.0,07ef273,68a443c5c8ec2086a641a682600a32bfb4f1e34b4b92e2c39d6020efbe115975,03cfe84073bc4838db0dc6628c5ba0deac9ed0dbeb7d95a2a99beefd593a7adb,39d1e7965555808beb44191756fef9a34be60f5fc874aa208f4ea49dee7d4f5c
+rf,140144,84968,6428594,6556334.143,936181.54,5320771,8568436,21,3,Nizam Self-Hosting Compiler v0.2.0,07ef273,68a443c5c8ec2086a641a682600a32bfb4f1e34b4b92e2c39d6020efbe115975,c03893b0cb1a762dc23bcacecc11c4faef4a8ec5a4b0282669823bf8e99f3872,39d1e7965555808beb44191756fef9a34be60f5fc874aa208f4ea49dee7d4f5c
+leak_deep,138416,83288,66077205,65938944.619,3390109.712,61301689,73041599,21,3,Nizam Self-Hosting Compiler v0.2.0,07ef273,68a443c5c8ec2086a641a682600a32bfb4f1e34b4b92e2c39d6020efbe115975,a9d9ccc52cbc9465961ad2084be4041d30cd18b146aab6296509819244465f85,39d1e7965555808beb44191756fef9a34be60f5fc874aa208f4ea49dee7d4f5c
+rf_deep,140416,85160,30501457,31792425.619,3486725.377,29343768,42206213,21,3,Nizam Self-Hosting Compiler v0.2.0,07ef273,68a443c5c8ec2086a641a682600a32bfb4f1e34b4b92e2c39d6020efbe115975,5cf72e4b4c6aa9910e918daac1988ce924adf98d0cee9828b4310509317634e1,39d1e7965555808beb44191756fef9a34be60f5fc874aa208f4ea49dee7d4f5c
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+source_sha256=4cb24ee8bfc81f2517f648189a158591c1fd0e7dab02b1d55ead65ecb3c4c3ac
+placeholder_count=0
+/tmp/opencode/autodrop-formal-check.lean:1098:34: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/tmp/opencode/autodrop-formal-check.lean:1104:34: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/tmp/opencode/autodrop-formal-check.lean:1104:34: warning: This simp argument is unused:
+  if_neg
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [List.lookup, h']
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/tmp/opencode/autodrop-formal-check.lean:1121:12: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/tmp/opencode/autodrop-formal-check.lean:1124:39: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/tmp/opencode/autodrop-formal-check.lean:1130:27: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/tmp/opencode/autodrop-formal-check.lean:1131:12: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/tmp/opencode/autodrop-formal-check.lean:1134:58: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/tmp/opencode/autodrop-formal-check.lean:1145:48: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/tmp/opencode/autodrop-formal-check.lean:1146:48: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/tmp/opencode/autodrop-formal-check.lean:1124:20: warning: This simp argument is unused:
+  beq_iff_eq.mpr hu
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [List.lookup, beq_iff_eq.mpr hu.symm, if_pos (show u = v from hu.symm.trans hv)]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/tmp/opencode/autodrop-formal-check.lean:1130:21: warning: This simp argument is unused:
+  huf'
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [if_neg hne, List.lookup, huf', ih]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/tmp/opencode/autodrop-formal-check.lean:1134:34: warning: This simp argument is unused:
+  beq_iff_eq.mpr hu.symm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [List.lookup, if_neg hne, List.lookup, beq_iff_eq.mpr hu.symm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/tmp/opencode/autodrop-formal-check.lean:1145:36: warning: This simp argument is unused:
+  huf2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [List.lookup, huf', if_pos huv, ih]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/tmp/opencode/autodrop-formal-check.lean:1146:36: warning: This simp argument is unused:
+  huf2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [List.lookup, huf', if_neg huv, ih]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/tmp/opencode/autodrop-formal-check.lean:1152:6: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/tmp/opencode/autodrop-formal-check.lean:1179:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/tmp/opencode/autodrop-formal-check.lean:1180:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/tmp/opencode/autodrop-formal-check.lean:1202:25: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/tmp/opencode/autodrop-formal-check.lean:1207:25: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/tmp/opencode/autodrop-formal-check.lean:1375:18: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/tmp/opencode/autodrop-formal-check.lean:1498:28: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/tmp/opencode/autodrop-formal-check.lean:1527:18: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/tmp/opencode/autodrop-formal-check.lean:1535:16: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/tmp/opencode/autodrop-formal-check.lean:1369:21: warning: This simp argument is unused:
+  hl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/tmp/opencode/autodrop-formal-check.lean:1553:34: warning: This simp argument is unused:
+  List.lookup
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [allocHeap, Mem.storageOf]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/tmp/opencode/autodrop-formal-check.lean:1621:14: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/tmp/opencode/autodrop-formal-check.lean:1627:14: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/tmp/opencode/autodrop-formal-check.lean:1648:38: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/tmp/opencode/autodrop-formal-check.lean:1651:38: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/tmp/opencode/autodrop-formal-check.lean:1744:14: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/tmp/opencode/autodrop-formal-check.lean:1788:18: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/tmp/opencode/autodrop-formal-check.lean:1789:18: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/tmp/opencode/autodrop-formal-check.lean:1748:26: warning: This simp argument is unused:
+  Bool.true_and
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hlk] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/tmp/opencode/autodrop-formal-check.lean:1816:56: warning: This simp argument is unused:
+  hl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/tmp/opencode/autodrop-formal-check.lean:1860:14: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/tmp/opencode/autodrop-formal-check.lean:1895:18: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/tmp/opencode/autodrop-formal-check.lean:1896:18: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/tmp/opencode/autodrop-formal-check.lean:1924:56: warning: This simp argument is unused:
+  hl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/tmp/opencode/autodrop-formal-check.lean:1941:14: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/tmp/opencode/autodrop-formal-check.lean:1972:16: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/tmp/opencode/autodrop-formal-check.lean:1981:16: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/tmp/opencode/autodrop-formal-check.lean:2109:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/tmp/opencode/autodrop-formal-check.lean:2112:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/tmp/opencode/autodrop-formal-check.lean:2124:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/tmp/opencode/autodrop-formal-check.lean:2127:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/tmp/opencode/autodrop-formal-check.lean:2138:6: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/tmp/opencode/autodrop-formal-check.lean:2182:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/tmp/opencode/autodrop-formal-check.lean:2186:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/tmp/opencode/autodrop-formal-check.lean:2278:14: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/tmp/opencode/autodrop-formal-check.lean:2279:14: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/tmp/opencode/autodrop-formal-check.lean:2341:6: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/tmp/opencode/autodrop-formal-check.lean:2515:12: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/tmp/opencode/autodrop-formal-check.lean:2531:63: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/tmp/opencode/autodrop-formal-check.lean:2544:58: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/tmp/opencode/autodrop-formal-check.lean:2481:5: warning: Variable name `hnd` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hnd
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/opencode/autodrop-formal-check.lean:2888:12: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/tmp/opencode/autodrop-formal-check.lean:2906:63: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/tmp/opencode/autodrop-formal-check.lean:2917:58: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/tmp/opencode/autodrop-formal-check.lean:2856:5: warning: Variable name `hnd` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hnd
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/opencode/autodrop-formal-check.lean:3093:12: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/tmp/opencode/autodrop-formal-check.lean:3113:49: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/tmp/opencode/autodrop-formal-check.lean:3128:44: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/tmp/opencode/autodrop-formal-check.lean:3620:27: warning: This simp argument is unused:
+  hbe
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Bool.true_or]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/tmp/opencode/autodrop-formal-check.lean:3983:16: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/tmp/opencode/autodrop-formal-check.lean:4013:18: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/tmp/opencode/autodrop-formal-check.lean:4204:18: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/tmp/opencode/autodrop-formal-check.lean:4317:16: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/tmp/opencode/autodrop-formal-check.lean:4364:18: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/tmp/opencode/autodrop-formal-check.lean:4421:16: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/tmp/opencode/autodrop-formal-check.lean:4427:48: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+case pos.refine_2.refine_2
+x : Var
+γ : Ctx2
+s : State
+hinv0 : CtxInv γ s
+hA :
+  ∀ (v : Var) (t : Ty) (c : Bool),
+    (v, t, c) ∈ γ →
+      match List.lookup v s.binds with
+      | none => False
+      | some (t', a, o) =>
+        t' = t ∧
+          3 ≤ a ∧
+            a < s.fresh ∧
+              s.mem.storageOf a = Storage.heap ∧
+                (c = true → o = Own.owned ∧ ¬s.mem.isFreed a = true) ∧ (c = false → o = Own.moved ∨ o = Own.dropped)
+hB :
+  ∀ (v1 : Var) (t1 : Ty) (c1 : Bool) (v2 : Var) (t2 : Ty) (c2 : Bool),
+    (v1, t1, c1) ∈ γ →
+      (v2, t2, c2) ∈ γ → v1 ≠ v2 → (t1.isDrop || t2.isDrop) = true → c1 = true → c2 = true → s.addrOf v1 ≠ s.addrOf v2
+hC :
+  ∀ (b : Var × Ty × Addr × Own),
+    b ∈ s.binds → 3 ≤ b.snd.snd.fst ∧ b.snd.snd.fst < s.fresh ∧ s.mem.storageOf b.snd.snd.fst = Storage.heap
+hD : ∀ (a : Addr), a ∈ s.mem.freed → 3 ≤ a ∧ a < s.fresh ∧ s.mem.storageOf a = Storage.heap
+hE : ∀ (b : Var × Ty × Addr × Own), b ∈ s.binds → ∃ t c, (b.fst, t, c) ∈ γ
+hF : 3 ≤ s.fresh
+hg : (List.any γ fun g => decide (g.fst = x) && g.snd.snd) = true
+tx : Ty
+hxm : (x, tx, true) ∈ γ
+a : Addr
+o : Own
+hlk : List.lookup x s.binds = some (tx, a, o)
+h3a : 3 ≤ a
+hlt : a < s.fresh
+hhp : s.mem.storageOf a = Storage.heap
+hlive : true = true → o = Own.owned ∧ ¬s.mem.isFreed a = true
+hdead : true = false → o = Own.moved ∨ o = Own.dropped
+hox : o = Own.owned
+hnf0 : ¬s.mem.isFreed a = true
+hnf : s.mem.isFreed a = false
+hax : s.addrOf x = a
+hd : (o == Own.owned && tx.isDrop) = true
+hoxd : o = Own.owned
+htd : tx.isDrop = true
+hm : freeReal s.mem a = Except.ok (s.mem.freeMark a)
+hfd2 : (s.mem.freeMark a).freed = a :: s.mem.freed
+hbd : { binds := s.binds, mem := s.mem.freeMark a, fresh := s.fresh, rc := s.rc }.binds = s.binds
+⊢ (if x = x then
+      match List.lookup x { binds := s.binds, mem := s.mem.freeMark a, fresh := s.fresh, rc := s.rc }.binds with
+      | some (t, a, snd) => some (t, a, Own.dropped)
+      | none => none
+    else List.lookup x { binds := s.binds, mem := s.mem.freeMark a, fresh := s.fresh, rc := s.rc }.binds) =
+    some (tx, a, Own.dropped)
+case pos.refine_2.refine_2
+x : Var
+γ : Ctx2
+s : State
+hinv0 : CtxInv γ s
+hA :
+  ∀ (v : Var) (t : Ty) (c : Bool),
+    (v, t, c) ∈ γ →
+      match List.lookup v s.binds with
+      | none => False
+      | some (t', a, o) =>
+        t' = t ∧
+          3 ≤ a ∧
+            a < s.fresh ∧
+              s.mem.storageOf a = Storage.heap ∧
+                (c = true → o = Own.owned ∧ ¬s.mem.isFreed a = true) ∧ (c = false → o = Own.moved ∨ o = Own.dropped)
+hB :
+  ∀ (v1 : Var) (t1 : Ty) (c1 : Bool) (v2 : Var) (t2 : Ty) (c2 : Bool),
+    (v1, t1, c1) ∈ γ →
+      (v2, t2, c2) ∈ γ → v1 ≠ v2 → (t1.isDrop || t2.isDrop) = true → c1 = true → c2 = true → s.addrOf v1 ≠ s.addrOf v2
+hC :
+  ∀ (b : Var × Ty × Addr × Own),
+    b ∈ s.binds → 3 ≤ b.snd.snd.fst ∧ b.snd.snd.fst < s.fresh ∧ s.mem.storageOf b.snd.snd.fst = Storage.heap
+hD : ∀ (a : Addr), a ∈ s.mem.freed → 3 ≤ a ∧ a < s.fresh ∧ s.mem.storageOf a = Storage.heap
+hE : ∀ (b : Var × Ty × Addr × Own), b ∈ s.binds → ∃ t c, (b.fst, t, c) ∈ γ
+hF : 3 ≤ s.fresh
+hg : (List.any γ fun g => decide (g.fst = x) && g.snd.snd) = true
+tx : Ty
+hxm : (x, tx, true) ∈ γ
+a : Addr
+o : Own
+hlk : List.lookup x s.binds = some (tx, a, o)
+h3a : 3 ≤ a
+hlt : a < s.fresh
+hhp : s.mem.storageOf a = Storage.heap
+hlive : true = true → o = Own.owned ∧ ¬s.mem.isFreed a = true
+hdead : true = false → o = Own.moved ∨ o = Own.dropped
+hox : o = Own.owned
+hnf0 : ¬s.mem.isFreed a = true
+hnf : s.mem.isFreed a = false
+hax : s.addrOf x = a
+hd : (o == Own.owned && tx.isDrop) = true
+hoxd : o = Own.owned
+htd : tx.isDrop = true
+hm : freeReal s.mem a = Except.ok (s.mem.freeMark a)
+hfd2 : (s.mem.freeMark a).freed = a :: s.mem.freed
+hbd : { binds := s.binds, mem := s.mem.freeMark a, fresh := s.fresh, rc := s.rc }.binds = s.binds
+⊢ (match List.lookup x { binds := s.binds, mem := s.mem.freeMark a, fresh := s.fresh, rc := s.rc }.binds with
+    | some (t, a, snd) => some (t, a, Own.dropped)
+    | none => none) =
+    some (tx, a, Own.dropped)
+case pos.refine_2.refine_2
+x : Var
+γ : Ctx2
+s : State
+hinv0 : CtxInv γ s
+hA :
+  ∀ (v : Var) (t : Ty) (c : Bool),
+    (v, t, c) ∈ γ →
+      match List.lookup v s.binds with
+      | none => False
+      | some (t', a, o) =>
+        t' = t ∧
+          3 ≤ a ∧
+            a < s.fresh ∧
+              s.mem.storageOf a = Storage.heap ∧
+                (c = true → o = Own.owned ∧ ¬s.mem.isFreed a = true) ∧ (c = false → o = Own.moved ∨ o = Own.dropped)
+hB :
+  ∀ (v1 : Var) (t1 : Ty) (c1 : Bool) (v2 : Var) (t2 : Ty) (c2 : Bool),
+    (v1, t1, c1) ∈ γ →
+      (v2, t2, c2) ∈ γ → v1 ≠ v2 → (t1.isDrop || t2.isDrop) = true → c1 = true → c2 = true → s.addrOf v1 ≠ s.addrOf v2
+hC :
+  ∀ (b : Var × Ty × Addr × Own),
+    b ∈ s.binds → 3 ≤ b.snd.snd.fst ∧ b.snd.snd.fst < s.fresh ∧ s.mem.storageOf b.snd.snd.fst = Storage.heap
+hD : ∀ (a : Addr), a ∈ s.mem.freed → 3 ≤ a ∧ a < s.fresh ∧ s.mem.storageOf a = Storage.heap
+hE : ∀ (b : Var × Ty × Addr × Own), b ∈ s.binds → ∃ t c, (b.fst, t, c) ∈ γ
+hF : 3 ≤ s.fresh
+hg : (List.any γ fun g => decide (g.fst = x) && g.snd.snd) = true
+tx : Ty
+hxm : (x, tx, true) ∈ γ
+a : Addr
+o : Own
+hlk : List.lookup x s.binds = some (tx, a, o)
+h3a : 3 ≤ a
+hlt : a < s.fresh
+hhp : s.mem.storageOf a = Storage.heap
+hlive : true = true → o = Own.owned ∧ ¬s.mem.isFreed a = true
+hdead : true = false → o = Own.moved ∨ o = Own.dropped
+hox : o = Own.owned
+hnf0 : ¬s.mem.isFreed a = true
+hnf : s.mem.isFreed a = false
+hax : s.addrOf x = a
+hd : (o == Own.owned && tx.isDrop) = true
+hoxd : o = Own.owned
+htd : tx.isDrop = true
+hm : freeReal s.mem a = Except.ok (s.mem.freeMark a)
+hfd2 : (s.mem.freeMark a).freed = a :: s.mem.freed
+hbd : { binds := s.binds, mem := s.mem.freeMark a, fresh := s.fresh, rc := s.rc }.binds = s.binds
+⊢ (match List.lookup x s.binds with
+    | some (t, a, snd) => some (t, a, Own.dropped)
+    | none => none) =
+    some (tx, a, Own.dropped)
+/tmp/opencode/autodrop-formal-check.lean:3900:38: warning: This simp argument is unused:
+  bindDeep
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ctxBind, htd]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/tmp/opencode/autodrop-formal-check.lean:3907:38: warning: This simp argument is unused:
+  bindDeep
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ctxBind, htd]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+AutoDrop.thm1a :
+  AutoDrop.wellTyped AutoDrop.P1 = true ∧
+    AutoDrop.exec AutoDrop.freeReal AutoDrop.state0 AutoDrop.P1 = Except.error (AutoDrop.Viol.doubleFree 1)
+AutoDrop.thm1b :
+  AutoDrop.wellTyped AutoDrop.P4 = true ∧
+    AutoDrop.exec AutoDrop.freeReal AutoDrop.state0 AutoDrop.P4 = Except.error (AutoDrop.Viol.freeStatic 2)
+AutoDrop.thm1d :
+  AutoDrop.wellTyped AutoDrop.P5 = true ∧
+    AutoDrop.exec AutoDrop.freeReal AutoDrop.state0 AutoDrop.P5 = Except.error (AutoDrop.Viol.doubleFree 1)
+AutoDrop.thm1c :
+  AutoDrop.exec AutoDrop.freeReal AutoDrop.state0 AutoDrop.PC =
+    Except.ok
+      { binds := [("b", AutoDrop.Ty.str, 1, AutoDrop.Own.dropped), ("a", AutoDrop.Ty.str, 1, AutoDrop.Own.moved)],
+        mem := { storage := [(1, AutoDrop.Storage.heap)], freed := [1] }, fresh := 3, rc := [] }
+AutoDrop.thm2 (P : AutoDrop.Stmt) (s : AutoDrop.State) :
+  s.mem.freed = [] → ∃ s', AutoDrop.exec AutoDrop.freeLeak s P = Except.ok s' ∧ s'.mem.freed = s.mem.freed
+AutoDrop.thmC_p1_two_owners :
+  AutoDrop.rcOf
+      (AutoDrop.bindRC (AutoDrop.bindRC AutoDrop.state0 "l" AutoDrop.Ty.lst (AutoDrop.Exp.lit 1) 1) "s" AutoDrop.Ty.str
+        (AutoDrop.Exp.idx "l") 1)
+      1 =
+    2
+AutoDrop.execB_preserves_scope (γ γ'' : AutoDrop.Ctx2) (s : AutoDrop.State) (b : AutoDrop.Stmt)
+  (h : AutoDrop.tcheck2 γ b.scope = some γ'') (hinv : AutoDrop.CtxInv γ s)
+  (ih :
+    ∀ (γ' γ2 : AutoDrop.Ctx2) (s' : AutoDrop.State),
+      AutoDrop.tcheck2 γ' b = some γ2 →
+        AutoDrop.CtxInv γ' s' → ∃ s'', AutoDrop.execB AutoDrop.freeReal s' b = Except.ok s'' ∧ AutoDrop.CtxInv γ2 s'') :
+  ∃ s', AutoDrop.execB AutoDrop.freeReal s b.scope = Except.ok s' ∧ AutoDrop.CtxInv γ'' s'
+AutoDrop.execB_preserves (P : AutoDrop.Stmt) (γ γ'' : AutoDrop.Ctx2) (s : AutoDrop.State) :
+  AutoDrop.tcheck2 γ P = some γ'' →
+    AutoDrop.CtxInv γ s → ∃ s', AutoDrop.execB AutoDrop.freeReal s P = Except.ok s' ∧ AutoDrop.CtxInv γ'' s'
+'AutoDrop.thm1a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoDrop.thm1b' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoDrop.thm1d' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoDrop.thm1c' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoDrop.thm2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoDrop.thmD_p1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoDrop.thmD_p4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoDrop.thmD_p5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoDrop.thmA_p1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoDrop.thmA_p4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoDrop.thmA_p5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoDrop.thmB_p1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoDrop.thmB_p4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoDrop.thmB_p5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoDrop.thmC_p1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoDrop.thmC_p4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoDrop.thmC_p5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoDrop.bindRC_idx_aliases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoDrop.thmC_p1_two_owners' depends on axioms: [propext]
+'AutoDrop.execB_preserves_scope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoDrop.execB_preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+artifact validation passed: corpus, detectors, timings, proofs, tables, and style

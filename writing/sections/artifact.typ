@@ -171,3 +171,14 @@ clean-clone reproduction check, not independent third-party replication
 or evidence from independent hardware. Independent execution by another
 researcher remains a submission-readiness check, not a result claimed
 here.
+
+A second fresh public clone then executed the complete r3 driver at commit
+`b63e88c`, using the compiler worktrees whose bootstrap had already been
+verified. That run completed all ten corpus configurations, regenerated
+the table from 96 trials, printed the exact Theorem 2 and Theorem 3
+statements with `#check`, and passed the complete artifact validator. Its
+#link("https://github.com/nizam-mantiq-lang/paper-autodrop/blob/master/data/reproduction_r3_selfcheck.json")[verification record]
+and
+#link("https://github.com/nizam-mantiq-lang/paper-autodrop/blob/master/data/reproduction_r3_selfcheck.log")[full r3 driver log]
+are public. This second run reused verified compilers rather than
+rebuilding them, and it has the same third-party and hardware limits.

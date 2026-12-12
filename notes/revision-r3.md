@@ -28,6 +28,12 @@ restructuring of the paper.
 - [x] Recorded the full clean-clone log, machine-readable comparison,
   rebuilt compiler identities, and reproduced portstress CSV in
   `data/reproduction_r3*`.
+- [x] Ran the complete r3 driver from a second fresh public clone at
+  `b63e88ca0f4154bf7000e5fff4f4e7698d8fb91c`. It completed all corpus
+  configurations, regenerated 96 timing rows and the table, printed the
+  exact Theorem 2 and Theorem 3 statements with `#check`, and passed the
+  complete artifact validator. Evidence: `data/reproduction_r3_selfcheck.*`.
+  This second run reused the already verified compiler worktrees.
 
 **Boundary:** this was an author-run clean-clone reproduction on the same
 host, not independent third-party replication or independent hardware.

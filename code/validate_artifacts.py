@@ -114,6 +114,21 @@ def main():
         for evidence in reproduction["evidence"].values():
             require((ROOT / evidence).is_file(), f"missing reproduction evidence: {evidence}")
 
+    selfcheck_path = DATA / "reproduction_r3_selfcheck.json"
+    if selfcheck_path.exists():
+        selfcheck = json.loads(selfcheck_path.read_text())
+        require(selfcheck["passed"] is True, "r3 driver verification did not pass")
+        require(selfcheck["third_party_replication"] is False,
+                "r3 driver verification must not be labeled third-party replication")
+        require(selfcheck["checks"]["timing_rows_regenerated"] == 96,
+                "r3 driver did not regenerate 96 timing rows")
+        require("AutoDrop.thm2" in selfcheck["checks"]["theorem_statements_printed_with_check"],
+                "r3 driver did not print Theorem 2 with #check")
+        require("AutoDrop.execB_preserves" in selfcheck["checks"]["theorem_statements_printed_with_check"],
+                "r3 driver did not print Theorem 3 with #check")
+        require((ROOT / selfcheck["evidence"]["full_log"]).is_file(),
+                "r3 driver verification log is missing")
+
     for path in (ROOT / "writing").rglob("*"):
         if path.suffix in (".typ", ".yml") and path.is_file():
             text = path.read_text()

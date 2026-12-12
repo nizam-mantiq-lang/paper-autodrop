@@ -5,6 +5,7 @@
 # Scratch
 *.log
 !data/reproduction_r3.log
+!data/reproduction_r3_selfcheck.log
 *.csv.bak
 __pycache__/
 *.py[cod]

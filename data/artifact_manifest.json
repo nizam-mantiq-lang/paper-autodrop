@@ -756,6 +756,16 @@
       "sha256": "4f0318b37bc1624262fb0041ebf02d092f99c2d0f06efbdd03f9f0a85e0b4b13"
     },
     {
+      "bytes": 1122,
+      "path": "data/reproduction_r3_selfcheck.json",
+      "sha256": "02da230e13b5f216a222edf03f89dab1b4573d5dfb53c11f72e12b2ce95c5290"
+    },
+    {
+      "bytes": 42523,
+      "path": "data/reproduction_r3_selfcheck.log",
+      "sha256": "f566a0cf1229a4d75c27f39a6288b8072eb2b450f87bf5336871ab31c39ea258"
+    },
+    {
       "bytes": 20732,
       "path": "data/result_summary.json",
       "sha256": "cb8f6e30dd0c1bd416c9df7e693f9042dd5141c3b61f614ad9b445fa04f7b26c"
@@ -886,9 +896,9 @@
       "sha256": "29efb09bf6bc729c6d9cb6475500d022d1952216e08610d34f00f7b26d8cf86f"
     },
     {
-      "bytes": 7580,
+      "bytes": 8561,
       "path": "code/validate_artifacts.py",
-      "sha256": "e7654149f449c72d4e31128d387f6937f9291513f6cfd1f57879aeeec275d016"
+      "sha256": "6773ec7b0a5cccc828ff120af2c085a9645660c322404e45e96d62c0c029af7c"
     },
     {
       "bytes": 1188,
@@ -906,9 +916,9 @@
       "sha256": "04a5b652877ff2363a284a98be7cf7a6f981a4d0a9d565c5a5db1e7cd0d7cd49"
     },
     {
-      "bytes": 373904,
+      "bytes": 376211,
       "path": "writing/main.pdf",
-      "sha256": "183a7014b581f28b6533d359b06c3eb0c3eb2646a702efb3da463230b3d29c95"
+      "sha256": "853d745c67e3da1a74c12f9f2871f66be6b693d5c1bb6d23a33a96e000f253e0"
     },
     {
       "bytes": 1405,
@@ -926,9 +936,9 @@
       "sha256": "7332f3d51ccb56b1e5225a1132613ef9b68a995af89c944921d856353372fed6"
     },
     {
-      "bytes": 10795,
+      "bytes": 11556,
       "path": "writing/sections/artifact.typ",
-      "sha256": "ea135319282263669bbecc3e087d34eb515888a5b82e3827ade8056c9f88a813"
+      "sha256": "5728cb41f4d11e76042de5b2f80f9dad522eaa1efc8600ece4bb60f42cf11858"
     },
     {
       "bytes": 4033,
@@ -1006,9 +1016,9 @@
       "sha256": "4bdaf70ccd03a341953a4553a140c7009a1aa4bdcd6f173b1c18fed1e981c3d0"
     },
     {
-      "bytes": 4384,
+      "bytes": 4811,
       "path": "notes/revision-r3.md",
-      "sha256": "8a72a5e2fac40947aec3fcb6f35d6ae0dee8e4ec18982e5de08909f2abfa92bc"
+      "sha256": "7a912abe2710b6419716e7b9ca74c55bc44f265e3ab8567277acafbcd48cbf8a"
     }
   ],
   "compilers": [
@@ -1054,6 +1064,6 @@
       "version": "Nizam Self-Hosting Compiler v0.2.0"
     }
   ],
-  "generated_at": "2026-12-12T12:18:46.818854+01:00",
+  "generated_at": "2026-12-12T12:49:06.244039+01:00",
   "schema_version": 1
 }

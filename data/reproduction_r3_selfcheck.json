@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "checked_at": "2026-12-12T12:35:15.578557+01:00",
+  "source": {
+    "repository": "https://github.com/nizam-mantiq-lang/paper-autodrop",
+    "commit": "b63e88ca0f4154bf7000e5fff4f4e7698d8fb91c"
+  },
+  "verification_type": "author-run fresh public clone of r3 using previously verified compiler worktrees",
+  "third_party_replication": false,
+  "passed": true,
+  "checks": {
+    "reproduction_driver": "passed",
+    "corpus_configurations": 10,
+    "timing_rows_regenerated": 96,
+    "table_regenerated": true,
+    "theorem_statements_printed_with_check": [
+      "AutoDrop.thm2",
+      "AutoDrop.execB_preserves"
+    ],
+    "proof_placeholders": 0,
+    "unexpected_axioms": [],
+    "artifact_validator": "passed"
+  },
+  "limitations": [
+    "This is not independent third-party or different-hardware replication.",
+    "This second run reused compiler worktrees that had already completed the independent clean-clone bootstrap; it did not rebuild those compilers.",
+    "Exact wall-clock equality is not expected."
+  ],
+  "evidence": {
+    "full_log": "data/reproduction_r3_selfcheck.log"
+  }
+}

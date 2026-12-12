@@ -16,6 +16,7 @@ of Shallow Aliases and Automatic Drop in a Self-Hosted Compiler*.
 - [Reproduction scripts](https://github.com/nizam-mantiq-lang/paper-autodrop/tree/master/code)
 - [Clean-clone reproduction record](https://github.com/nizam-mantiq-lang/paper-autodrop/blob/master/data/reproduction_r3.json)
 - [Clean-clone execution log](https://github.com/nizam-mantiq-lang/paper-autodrop/blob/master/data/reproduction_r3.log)
+- [R3 driver verification log](https://github.com/nizam-mantiq-lang/paper-autodrop/blob/master/data/reproduction_r3_selfcheck.log)
 
 The study concerns ownership and automatic destruction in Nizam/Mantiq.
 It does not claim that affine types or scope-based drop are unsound in
