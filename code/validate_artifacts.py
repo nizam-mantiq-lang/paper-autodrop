@@ -111,8 +111,18 @@ def main():
                 "clean-clone Table 5 was not regenerated from 96 trials")
         require(checks["formal"]["theorem_source_matches_published"]
                 and checks["formal"]["passed"], "clean-clone Lean verification differs")
+        public_evidence = checks["public_raw_evidence"]
+        require(public_evidence["corpus_cells_verified"] == 50,
+                "fresh exported corpus paths were not revalidated")
+        require(public_evidence["timing_rows"] == 96,
+                "fresh exported timing rows are incomplete")
+        require(public_evidence["raw_files"] >= 100,
+                "fresh exported raw evidence is incomplete")
         for evidence in reproduction["evidence"].values():
-            require((ROOT / evidence).is_file(), f"missing reproduction evidence: {evidence}")
+            require((ROOT / evidence).exists(), f"missing reproduction evidence: {evidence}")
+        fresh_log = (ROOT / reproduction["evidence"]["full_log"]).read_text(errors="replace")
+        require("data/raw/corpus" not in fresh_log and "data/raw/detectors" not in fresh_log,
+                "clean-clone log still points to the original raw evidence")
 
     selfcheck_path = DATA / "reproduction_r3_selfcheck.json"
     if selfcheck_path.exists():
@@ -128,6 +138,21 @@ def main():
                 "r3 driver did not print Theorem 3 with #check")
         require((ROOT / selfcheck["evidence"]["full_log"]).is_file(),
                 "r3 driver verification log is missing")
+        selfcheck_evidence = selfcheck["checks"]["public_raw_evidence"]
+        require(selfcheck_evidence["corpus_cells_verified"] == 50,
+                "r3 exported corpus paths were not revalidated")
+        require(selfcheck_evidence["timing_rows"] == 96
+                and selfcheck_evidence["raw_files"] >= 100,
+                "r3 exported raw evidence is incomplete")
+        for key in ("fresh_corpus_csv_directory", "fresh_raw_corpus_directory",
+                    "fresh_raw_detector_directory", "fresh_timing_rows",
+                    "fresh_formal_audit"):
+            require((ROOT / selfcheck["evidence"][key]).exists(),
+                    f"r3 exported evidence is missing: {key}")
+        selfcheck_log = (ROOT / selfcheck["evidence"]["full_log"]).read_text(errors="replace")
+        require("data/raw/corpus" not in selfcheck_log
+                and "data/raw/detectors" not in selfcheck_log,
+                "r3 driver log still points to the original raw evidence")
 
     for path in (ROOT / "writing").rglob("*"):
         if path.suffix in (".typ", ".yml") and path.is_file():

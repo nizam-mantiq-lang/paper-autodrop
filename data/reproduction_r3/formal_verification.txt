@@ -1,0 +1,517 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+source_sha256=4cb24ee8bfc81f2517f648189a158591c1fd0e7dab02b1d55ead65ecb3c4c3ac
+placeholder_count=0
+/tmp/opencode/autodrop-formal-check.lean:1098:34: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/tmp/opencode/autodrop-formal-check.lean:1104:34: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/tmp/opencode/autodrop-formal-check.lean:1104:34: warning: This simp argument is unused:
+  if_neg
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [List.lookup, h']
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/tmp/opencode/autodrop-formal-check.lean:1121:12: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/tmp/opencode/autodrop-formal-check.lean:1124:39: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/tmp/opencode/autodrop-formal-check.lean:1130:27: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/tmp/opencode/autodrop-formal-check.lean:1131:12: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/tmp/opencode/autodrop-formal-check.lean:1134:58: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/tmp/opencode/autodrop-formal-check.lean:1145:48: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/tmp/opencode/autodrop-formal-check.lean:1146:48: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/tmp/opencode/autodrop-formal-check.lean:1124:20: warning: This simp argument is unused:
+  beq_iff_eq.mpr hu
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [List.lookup, beq_iff_eq.mpr hu.symm, if_pos (show u = v from hu.symm.trans hv)]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/tmp/opencode/autodrop-formal-check.lean:1130:21: warning: This simp argument is unused:
+  huf'
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [if_neg hne, List.lookup, huf', ih]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/tmp/opencode/autodrop-formal-check.lean:1134:34: warning: This simp argument is unused:
+  beq_iff_eq.mpr hu.symm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [List.lookup, if_neg hne, List.lookup, beq_iff_eq.mpr hu.symm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/tmp/opencode/autodrop-formal-check.lean:1145:36: warning: This simp argument is unused:
+  huf2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [List.lookup, huf', if_pos huv, ih]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/tmp/opencode/autodrop-formal-check.lean:1146:36: warning: This simp argument is unused:
+  huf2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [List.lookup, huf', if_neg huv, ih]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/tmp/opencode/autodrop-formal-check.lean:1152:6: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/tmp/opencode/autodrop-formal-check.lean:1179:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/tmp/opencode/autodrop-formal-check.lean:1180:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/tmp/opencode/autodrop-formal-check.lean:1202:25: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/tmp/opencode/autodrop-formal-check.lean:1207:25: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/tmp/opencode/autodrop-formal-check.lean:1375:18: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/tmp/opencode/autodrop-formal-check.lean:1498:28: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/tmp/opencode/autodrop-formal-check.lean:1527:18: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/tmp/opencode/autodrop-formal-check.lean:1535:16: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/tmp/opencode/autodrop-formal-check.lean:1369:21: warning: This simp argument is unused:
+  hl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/tmp/opencode/autodrop-formal-check.lean:1553:34: warning: This simp argument is unused:
+  List.lookup
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [allocHeap, Mem.storageOf]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/tmp/opencode/autodrop-formal-check.lean:1621:14: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/tmp/opencode/autodrop-formal-check.lean:1627:14: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/tmp/opencode/autodrop-formal-check.lean:1648:38: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/tmp/opencode/autodrop-formal-check.lean:1651:38: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/tmp/opencode/autodrop-formal-check.lean:1744:14: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/tmp/opencode/autodrop-formal-check.lean:1788:18: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/tmp/opencode/autodrop-formal-check.lean:1789:18: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/tmp/opencode/autodrop-formal-check.lean:1748:26: warning: This simp argument is unused:
+  Bool.true_and
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hlk] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/tmp/opencode/autodrop-formal-check.lean:1816:56: warning: This simp argument is unused:
+  hl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/tmp/opencode/autodrop-formal-check.lean:1860:14: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/tmp/opencode/autodrop-formal-check.lean:1895:18: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/tmp/opencode/autodrop-formal-check.lean:1896:18: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/tmp/opencode/autodrop-formal-check.lean:1924:56: warning: This simp argument is unused:
+  hl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/tmp/opencode/autodrop-formal-check.lean:1941:14: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/tmp/opencode/autodrop-formal-check.lean:1972:16: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/tmp/opencode/autodrop-formal-check.lean:1981:16: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/tmp/opencode/autodrop-formal-check.lean:2109:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/tmp/opencode/autodrop-formal-check.lean:2112:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/tmp/opencode/autodrop-formal-check.lean:2124:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/tmp/opencode/autodrop-formal-check.lean:2127:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/tmp/opencode/autodrop-formal-check.lean:2138:6: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/tmp/opencode/autodrop-formal-check.lean:2182:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/tmp/opencode/autodrop-formal-check.lean:2186:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/tmp/opencode/autodrop-formal-check.lean:2278:14: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/tmp/opencode/autodrop-formal-check.lean:2279:14: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/tmp/opencode/autodrop-formal-check.lean:2341:6: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/tmp/opencode/autodrop-formal-check.lean:2515:12: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/tmp/opencode/autodrop-formal-check.lean:2531:63: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/tmp/opencode/autodrop-formal-check.lean:2544:58: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/tmp/opencode/autodrop-formal-check.lean:2481:5: warning: Variable name `hnd` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hnd
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/opencode/autodrop-formal-check.lean:2888:12: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/tmp/opencode/autodrop-formal-check.lean:2906:63: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/tmp/opencode/autodrop-formal-check.lean:2917:58: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/tmp/opencode/autodrop-formal-check.lean:2856:5: warning: Variable name `hnd` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hnd
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/opencode/autodrop-formal-check.lean:3093:12: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/tmp/opencode/autodrop-formal-check.lean:3113:49: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/tmp/opencode/autodrop-formal-check.lean:3128:44: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/tmp/opencode/autodrop-formal-check.lean:3620:27: warning: This simp argument is unused:
+  hbe
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Bool.true_or]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/tmp/opencode/autodrop-formal-check.lean:3983:16: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/tmp/opencode/autodrop-formal-check.lean:4013:18: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/tmp/opencode/autodrop-formal-check.lean:4204:18: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/tmp/opencode/autodrop-formal-check.lean:4317:16: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/tmp/opencode/autodrop-formal-check.lean:4364:18: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/tmp/opencode/autodrop-formal-check.lean:4421:16: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/tmp/opencode/autodrop-formal-check.lean:4427:48: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+case pos.refine_2.refine_2
+x : Var
+γ : Ctx2
+s : State
+hinv0 : CtxInv γ s
+hA :
+  ∀ (v : Var) (t : Ty) (c : Bool),
+    (v, t, c) ∈ γ →
+      match List.lookup v s.binds with
+      | none => False
+      | some (t', a, o) =>
+        t' = t ∧
+          3 ≤ a ∧
+            a < s.fresh ∧
+              s.mem.storageOf a = Storage.heap ∧
+                (c = true → o = Own.owned ∧ ¬s.mem.isFreed a = true) ∧ (c = false → o = Own.moved ∨ o = Own.dropped)
+hB :
+  ∀ (v1 : Var) (t1 : Ty) (c1 : Bool) (v2 : Var) (t2 : Ty) (c2 : Bool),
+    (v1, t1, c1) ∈ γ →
+      (v2, t2, c2) ∈ γ → v1 ≠ v2 → (t1.isDrop || t2.isDrop) = true → c1 = true → c2 = true → s.addrOf v1 ≠ s.addrOf v2
+hC :
+  ∀ (b : Var × Ty × Addr × Own),
+    b ∈ s.binds → 3 ≤ b.snd.snd.fst ∧ b.snd.snd.fst < s.fresh ∧ s.mem.storageOf b.snd.snd.fst = Storage.heap
+hD : ∀ (a : Addr), a ∈ s.mem.freed → 3 ≤ a ∧ a < s.fresh ∧ s.mem.storageOf a = Storage.heap
+hE : ∀ (b : Var × Ty × Addr × Own), b ∈ s.binds → ∃ t c, (b.fst, t, c) ∈ γ
+hF : 3 ≤ s.fresh
+hg : (List.any γ fun g => decide (g.fst = x) && g.snd.snd) = true
+tx : Ty
+hxm : (x, tx, true) ∈ γ
+a : Addr
+o : Own
+hlk : List.lookup x s.binds = some (tx, a, o)
+h3a : 3 ≤ a
+hlt : a < s.fresh
+hhp : s.mem.storageOf a = Storage.heap
+hlive : true = true → o = Own.owned ∧ ¬s.mem.isFreed a = true
+hdead : true = false → o = Own.moved ∨ o = Own.dropped
+hox : o = Own.owned
+hnf0 : ¬s.mem.isFreed a = true
+hnf : s.mem.isFreed a = false
+hax : s.addrOf x = a
+hd : (o == Own.owned && tx.isDrop) = true
+hoxd : o = Own.owned
+htd : tx.isDrop = true
+hm : freeReal s.mem a = Except.ok (s.mem.freeMark a)
+hfd2 : (s.mem.freeMark a).freed = a :: s.mem.freed
+hbd : { binds := s.binds, mem := s.mem.freeMark a, fresh := s.fresh, rc := s.rc }.binds = s.binds
+⊢ (if x = x then
+      match List.lookup x { binds := s.binds, mem := s.mem.freeMark a, fresh := s.fresh, rc := s.rc }.binds with
+      | some (t, a, snd) => some (t, a, Own.dropped)
+      | none => none
+    else List.lookup x { binds := s.binds, mem := s.mem.freeMark a, fresh := s.fresh, rc := s.rc }.binds) =
+    some (tx, a, Own.dropped)
+case pos.refine_2.refine_2
+x : Var
+γ : Ctx2
+s : State
+hinv0 : CtxInv γ s
+hA :
+  ∀ (v : Var) (t : Ty) (c : Bool),
+    (v, t, c) ∈ γ →
+      match List.lookup v s.binds with
+      | none => False
+      | some (t', a, o) =>
+        t' = t ∧
+          3 ≤ a ∧
+            a < s.fresh ∧
+              s.mem.storageOf a = Storage.heap ∧
+                (c = true → o = Own.owned ∧ ¬s.mem.isFreed a = true) ∧ (c = false → o = Own.moved ∨ o = Own.dropped)
+hB :
+  ∀ (v1 : Var) (t1 : Ty) (c1 : Bool) (v2 : Var) (t2 : Ty) (c2 : Bool),
+    (v1, t1, c1) ∈ γ →
+      (v2, t2, c2) ∈ γ → v1 ≠ v2 → (t1.isDrop || t2.isDrop) = true → c1 = true → c2 = true → s.addrOf v1 ≠ s.addrOf v2
+hC :
+  ∀ (b : Var × Ty × Addr × Own),
+    b ∈ s.binds → 3 ≤ b.snd.snd.fst ∧ b.snd.snd.fst < s.fresh ∧ s.mem.storageOf b.snd.snd.fst = Storage.heap
+hD : ∀ (a : Addr), a ∈ s.mem.freed → 3 ≤ a ∧ a < s.fresh ∧ s.mem.storageOf a = Storage.heap
+hE : ∀ (b : Var × Ty × Addr × Own), b ∈ s.binds → ∃ t c, (b.fst, t, c) ∈ γ
+hF : 3 ≤ s.fresh
+hg : (List.any γ fun g => decide (g.fst = x) && g.snd.snd) = true
+tx : Ty
+hxm : (x, tx, true) ∈ γ
+a : Addr
+o : Own
+hlk : List.lookup x s.binds = some (tx, a, o)
+h3a : 3 ≤ a
+hlt : a < s.fresh
+hhp : s.mem.storageOf a = Storage.heap
+hlive : true = true → o = Own.owned ∧ ¬s.mem.isFreed a = true
+hdead : true = false → o = Own.moved ∨ o = Own.dropped
+hox : o = Own.owned
+hnf0 : ¬s.mem.isFreed a = true
+hnf : s.mem.isFreed a = false
+hax : s.addrOf x = a
+hd : (o == Own.owned && tx.isDrop) = true
+hoxd : o = Own.owned
+htd : tx.isDrop = true
+hm : freeReal s.mem a = Except.ok (s.mem.freeMark a)
+hfd2 : (s.mem.freeMark a).freed = a :: s.mem.freed
+hbd : { binds := s.binds, mem := s.mem.freeMark a, fresh := s.fresh, rc := s.rc }.binds = s.binds
+⊢ (match List.lookup x { binds := s.binds, mem := s.mem.freeMark a, fresh := s.fresh, rc := s.rc }.binds with
+    | some (t, a, snd) => some (t, a, Own.dropped)
+    | none => none) =
+    some (tx, a, Own.dropped)
+case pos.refine_2.refine_2
+x : Var
+γ : Ctx2
+s : State
+hinv0 : CtxInv γ s
+hA :
+  ∀ (v : Var) (t : Ty) (c : Bool),
+    (v, t, c) ∈ γ →
+      match List.lookup v s.binds with
+      | none => False
+      | some (t', a, o) =>
+        t' = t ∧
+          3 ≤ a ∧
+            a < s.fresh ∧
+              s.mem.storageOf a = Storage.heap ∧
+                (c = true → o = Own.owned ∧ ¬s.mem.isFreed a = true) ∧ (c = false → o = Own.moved ∨ o = Own.dropped)
+hB :
+  ∀ (v1 : Var) (t1 : Ty) (c1 : Bool) (v2 : Var) (t2 : Ty) (c2 : Bool),
+    (v1, t1, c1) ∈ γ →
+      (v2, t2, c2) ∈ γ → v1 ≠ v2 → (t1.isDrop || t2.isDrop) = true → c1 = true → c2 = true → s.addrOf v1 ≠ s.addrOf v2
+hC :
+  ∀ (b : Var × Ty × Addr × Own),
+    b ∈ s.binds → 3 ≤ b.snd.snd.fst ∧ b.snd.snd.fst < s.fresh ∧ s.mem.storageOf b.snd.snd.fst = Storage.heap
+hD : ∀ (a : Addr), a ∈ s.mem.freed → 3 ≤ a ∧ a < s.fresh ∧ s.mem.storageOf a = Storage.heap
+hE : ∀ (b : Var × Ty × Addr × Own), b ∈ s.binds → ∃ t c, (b.fst, t, c) ∈ γ
+hF : 3 ≤ s.fresh
+hg : (List.any γ fun g => decide (g.fst = x) && g.snd.snd) = true
+tx : Ty
+hxm : (x, tx, true) ∈ γ
+a : Addr
+o : Own
+hlk : List.lookup x s.binds = some (tx, a, o)
+h3a : 3 ≤ a
+hlt : a < s.fresh
+hhp : s.mem.storageOf a = Storage.heap
+hlive : true = true → o = Own.owned ∧ ¬s.mem.isFreed a = true
+hdead : true = false → o = Own.moved ∨ o = Own.dropped
+hox : o = Own.owned
+hnf0 : ¬s.mem.isFreed a = true
+hnf : s.mem.isFreed a = false
+hax : s.addrOf x = a
+hd : (o == Own.owned && tx.isDrop) = true
+hoxd : o = Own.owned
+htd : tx.isDrop = true
+hm : freeReal s.mem a = Except.ok (s.mem.freeMark a)
+hfd2 : (s.mem.freeMark a).freed = a :: s.mem.freed
+hbd : { binds := s.binds, mem := s.mem.freeMark a, fresh := s.fresh, rc := s.rc }.binds = s.binds
+⊢ (match List.lookup x s.binds with
+    | some (t, a, snd) => some (t, a, Own.dropped)
+    | none => none) =
+    some (tx, a, Own.dropped)
+/tmp/opencode/autodrop-formal-check.lean:3900:38: warning: This simp argument is unused:
+  bindDeep
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ctxBind, htd]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/tmp/opencode/autodrop-formal-check.lean:3907:38: warning: This simp argument is unused:
+  bindDeep
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ctxBind, htd]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'AutoDrop.thm1a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoDrop.thm1b' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoDrop.thm1d' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoDrop.thm1c' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoDrop.thm2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoDrop.thmD_p1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoDrop.thmD_p4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoDrop.thmD_p5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoDrop.thmA_p1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoDrop.thmA_p4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoDrop.thmA_p5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoDrop.thmB_p1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoDrop.thmB_p4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoDrop.thmB_p5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoDrop.thmC_p1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoDrop.thmC_p4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoDrop.thmC_p5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoDrop.bindRC_idx_aliases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoDrop.thmC_p1_two_owners' depends on axioms: [propext]
+'AutoDrop.execB_preserves_scope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutoDrop.execB_preserves' depends on axioms: [propext, Classical.choice, Quot.sound]

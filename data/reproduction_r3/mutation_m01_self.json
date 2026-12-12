@@ -1,0 +1,11 @@
+{
+  "group": "self",
+  "recorded_at": "2026-12-12T11:29:48.253898+01:00",
+  "compiler": "/tmp/opencode/autodrop-r3-verification/worktrees/m01/nizam-m01",
+  "source": "/tmp/opencode/autodrop-r3-verification/worktrees/m01",
+  "variant": "M01",
+  "total": 2,
+  "detected": 0,
+  "passed": 2,
+  "csv": "data/mutation_m01_self.csv"
+}

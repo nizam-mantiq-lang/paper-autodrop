@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-12T12:05:58.182637+01:00",
+  "checked_at": "2026-12-12T13:18:37.633575+01:00",
   "checks": {
     "artifact_validator": {
       "passed": true
@@ -32,6 +32,14 @@
       "proof_placeholders": 0,
       "theorem_source_matches_published": true,
       "unexpected_axioms": []
+    },
+    "public_raw_evidence": {
+      "corpus_cells_verified": 50,
+      "destination": "data/reproduction_r3",
+      "passed": true,
+      "raw_files": 117,
+      "rewritten_log": "data/reproduction_r3.log",
+      "timing_rows": 96
     },
     "statistics": {
       "comparison_rule": "all 96 rows and table statistics must be internally consistent; wall-clock equality is not expected",
@@ -125,6 +133,11 @@
     }
   },
   "evidence": {
+    "fresh_corpus_csv_directory": "data/reproduction_r3",
+    "fresh_formal_audit": "data/reproduction_r3/formal_verification.txt",
+    "fresh_raw_corpus_directory": "data/reproduction_r3/raw/corpus",
+    "fresh_raw_detector_directory": "data/reproduction_r3/raw/detectors",
+    "fresh_timing_rows": "data/reproduction_r3/portstress_runs.csv",
     "full_log": "data/reproduction_r3.log",
     "reproduced_compilers": "data/reproduction_r3_compilers.csv",
     "reproduced_portstress": "data/reproduction_r3_portstress.csv"

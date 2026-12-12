@@ -38,5 +38,7 @@ Leak-total differences, which do not change failure kinds: 0.
 The comparison uses failure classifications for sanitizer reproduction and
 recomputed internal consistency for timings, not byte-identical wall-clock results.
 
-Full evidence: `data/reproduction_r3.json`, `data/reproduction_r3.log`, and
+Full evidence: `data/reproduction_r3.json`, `data/reproduction_r3.log`,
 `data/reproduction_r3_portstress.csv`, and `data/reproduction_r3_compilers.csv`.
+Fresh CSVs, raw sanitizer and detector reports, environment records, all 96
+timing rows, and the formal audit are exported under `data/reproduction_r3/`.

@@ -50,9 +50,15 @@ suite. That run is not used for the paper's M01 claim.
   all 96 timing rows, recomputed statistics, raw logs, proof axioms,
   RQ labels, and forbidden characters.
 - `compare_reproduction.py`: compares a fresh public clone with the
-  published artifact, checks sanitizer classifications and detector
-  outcomes, regenerates Table 5, verifies theorem-source identity, and
-  writes `data/reproduction_r3*` plus Appendix A.5's comparison table.
+  published artifact, checks corpus classifications across plain and
+  sanitizer configurations plus detector outcomes, regenerates Table 5,
+  verifies theorem-source identity, and writes `data/reproduction_r3*`
+  plus Appendix A.5's comparison table.
+- `reproduction_export.py`: exports fresh CSVs, raw sanitizer and
+  detector reports, environment records, and all 96 timing rows, rewrites
+  public paths, and revalidates every exported corpus classification.
+- `record_selfcheck.py`: validates the r3 driver and exports its complete
+  fresh inputs under `data/reproduction_r3_selfcheck/`.
 - `generate_manifest.py`: writes full source revisions and SHA-256
   artifact checksums to `data/artifact_manifest.json`.
 

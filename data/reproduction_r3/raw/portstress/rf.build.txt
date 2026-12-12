@@ -1,0 +1,1 @@
+Successfully compiled /tmp/opencode/autodrop-r3-verification/paper-autodrop/data/raw/portstress/portstress_rf.nz -> /tmp/opencode/portstress_rf

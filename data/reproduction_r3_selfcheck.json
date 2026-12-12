@@ -1,32 +1,44 @@
 {
-  "schema_version": 1,
-  "checked_at": "2026-12-12T12:35:15.578557+01:00",
-  "source": {
-    "repository": "https://github.com/nizam-mantiq-lang/paper-autodrop",
-    "commit": "b63e88ca0f4154bf7000e5fff4f4e7698d8fb91c"
-  },
-  "verification_type": "author-run fresh public clone of r3 using previously verified compiler worktrees",
-  "third_party_replication": false,
-  "passed": true,
+  "checked_at": "2026-12-12T13:18:37.896498+01:00",
   "checks": {
-    "reproduction_driver": "passed",
+    "artifact_validator": "passed",
     "corpus_configurations": 10,
-    "timing_rows_regenerated": 96,
+    "proof_placeholders": 0,
+    "public_raw_evidence": {
+      "corpus_cells_verified": 50,
+      "destination": "data/reproduction_r3_selfcheck",
+      "raw_files": 117,
+      "rewritten_log": "data/reproduction_r3_selfcheck.log",
+      "timing_rows": 96
+    },
+    "reproduction_driver": "passed",
     "table_regenerated": true,
     "theorem_statements_printed_with_check": [
       "AutoDrop.thm2",
       "AutoDrop.execB_preserves"
     ],
-    "proof_placeholders": 0,
-    "unexpected_axioms": [],
-    "artifact_validator": "passed"
+    "timing_rows_regenerated": 96,
+    "unexpected_axioms": []
+  },
+  "evidence": {
+    "fresh_corpus_csv_directory": "data/reproduction_r3_selfcheck",
+    "fresh_formal_audit": "data/reproduction_r3_selfcheck/formal_verification.txt",
+    "fresh_raw_corpus_directory": "data/reproduction_r3_selfcheck/raw/corpus",
+    "fresh_raw_detector_directory": "data/reproduction_r3_selfcheck/raw/detectors",
+    "fresh_timing_rows": "data/reproduction_r3_selfcheck/portstress_runs.csv",
+    "full_log": "data/reproduction_r3_selfcheck.log"
   },
   "limitations": [
     "This is not independent third-party or different-hardware replication.",
     "This second run reused compiler worktrees that had already completed the independent clean-clone bootstrap; it did not rebuild those compilers.",
     "Exact wall-clock equality is not expected."
   ],
-  "evidence": {
-    "full_log": "data/reproduction_r3_selfcheck.log"
-  }
+  "passed": true,
+  "schema_version": 1,
+  "source": {
+    "commit": "b63e88ca0f4154bf7000e5fff4f4e7698d8fb91c",
+    "repository": "https://github.com/nizam-mantiq-lang/paper-autodrop"
+  },
+  "third_party_replication": false,
+  "verification_type": "author-run fresh public clone of r3 using previously verified compiler worktrees"
 }

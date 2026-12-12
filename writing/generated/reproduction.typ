@@ -9,5 +9,5 @@
     [leak + clone], [62.54], [62.06],
     [real-free + clone], [29.90], [29.78],
   ),
-  caption: [Author-run clean-clone comparison at r2 commit `f099728`. All 50 corpus classifications and all six detector outcomes match. The 96 raw timing rows regenerate the reproduced table. Values are medians of 21 trials, so exact wall-clock equality is not expected. This is same-host verification, not third-party replication.],
+  caption: [Author-run clean-clone comparison at r2 commit `f099728`. All 50 corpus classifications across plain and sanitizer configurations and all six detector outcomes match. The 96 raw timing rows regenerate the reproduced table. Values are medians of 21 trials, so exact wall-clock equality is not expected. This is same-host verification, not third-party replication.],
 ) <reproduction-table>

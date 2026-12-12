@@ -1,0 +1,6 @@
+zigshim: zig disabled in probe-ASan mode (use clangshim)
+/tmp/opencode/corpus_p4_interned_literal_rf_fixed_asan.ll: file not recognized: file format not recognized
+collect2: error: ld returned 1 exit status
+warning: overriding the module target triple with x86_64-pc-linux-gnu [-Woverride-module]
+1 warning generated.
+Successfully compiled /tmp/opencode/corpus_p4_interned_literal_rf_fixed_asan.nz -> /tmp/opencode/corpus_p4_interned_literal_rf_fixed_asan

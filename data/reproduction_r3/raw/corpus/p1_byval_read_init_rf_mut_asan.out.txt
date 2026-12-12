@@ -1,0 +1,23 @@
+=================================================================
+==44927==ERROR: AddressSanitizer: attempting double-free on 0x7bf0191e0010 in thread T0:
+    #0 0x5587d7794fb9 in free (/tmp/opencode/corpus_p1_byval_read_init_rf_mut_asan+0xe0fb9) (BuildId: fbef0e4203df0cd807baa29b216d3b1c658fafba)
+    #1 0x5587d77e8209 in main (/tmp/opencode/corpus_p1_byval_read_init_rf_mut_asan+0x134209) (BuildId: fbef0e4203df0cd807baa29b216d3b1c658fafba)
+    #2 0x7fd01a027780 in __libc_start_call_main /usr/src/debug/glibc/glibc/csu/../sysdeps/nptl/libc_start_call_main.h:59:16
+    #3 0x7fd01a0278b8 in __libc_start_main /usr/src/debug/glibc/glibc/csu/../csu/libc-start.c:372:3
+    #4 0x5587d76e2204 in _start (/tmp/opencode/corpus_p1_byval_read_init_rf_mut_asan+0x2e204) (BuildId: fbef0e4203df0cd807baa29b216d3b1c658fafba)
+
+0x7bf0191e0010 is located 0 bytes inside of 6-byte region [0x7bf0191e0010,0x7bf0191e0016)
+freed by thread T0 here:
+    #0 0x5587d7794fb9 in free (/tmp/opencode/corpus_p1_byval_read_init_rf_mut_asan+0xe0fb9) (BuildId: fbef0e4203df0cd807baa29b216d3b1c658fafba)
+    #1 0x5587d77e81c9 in main (/tmp/opencode/corpus_p1_byval_read_init_rf_mut_asan+0x1341c9) (BuildId: fbef0e4203df0cd807baa29b216d3b1c658fafba)
+    #2 0x7fd01a0278b8 in __libc_start_main /usr/src/debug/glibc/glibc/csu/../csu/libc-start.c:372:3
+    #3 0x5587d76e2204 in _start (/tmp/opencode/corpus_p1_byval_read_init_rf_mut_asan+0x2e204) (BuildId: fbef0e4203df0cd807baa29b216d3b1c658fafba)
+
+previously allocated by thread T0 here:
+    #0 0x5587d77957ce in calloc (/tmp/opencode/corpus_p1_byval_read_init_rf_mut_asan+0xe17ce) (BuildId: fbef0e4203df0cd807baa29b216d3b1c658fafba)
+    #1 0x5587d77ebb64 in mantiq_malloc (/tmp/opencode/corpus_p1_byval_read_init_rf_mut_asan+0x137b64) (BuildId: fbef0e4203df0cd807baa29b216d3b1c658fafba)
+    #2 0x7fd01a0278b8 in __libc_start_main /usr/src/debug/glibc/glibc/csu/../csu/libc-start.c:372:3
+    #3 0x5587d76e2204 in _start (/tmp/opencode/corpus_p1_byval_read_init_rf_mut_asan+0x2e204) (BuildId: fbef0e4203df0cd807baa29b216d3b1c658fafba)
+
+SUMMARY: AddressSanitizer: double-free (/tmp/opencode/corpus_p1_byval_read_init_rf_mut_asan+0xe0fb9) (BuildId: fbef0e4203df0cd807baa29b216d3b1c658fafba) in free
+==44927==ABORTING

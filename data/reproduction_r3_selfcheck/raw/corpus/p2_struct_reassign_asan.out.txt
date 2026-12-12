@@ -1,0 +1,37 @@
+
+=================================================================
+==47585==ERROR: LeakSanitizer: detected memory leaks
+
+Direct leak of 426 byte(s) in 12 object(s) allocated from:
+    #0 0x5609f157f7ce in calloc (/tmp/opencode/corpus_p2_struct_reassign_asan+0xe27ce) (BuildId: b992176884dd42db14f1b2aa9186de9e83683900)
+    #1 0x5609f15d59f4 in mantiq_malloc (/tmp/opencode/corpus_p2_struct_reassign_asan+0x1389f4) (BuildId: b992176884dd42db14f1b2aa9186de9e83683900)
+    #2 0x7f536b6278b8 in __libc_start_main /usr/src/debug/glibc/glibc/csu/../csu/libc-start.c:372:3
+    #3 0x5609f14cc204 in _start (/tmp/opencode/corpus_p2_struct_reassign_asan+0x2f204) (BuildId: b992176884dd42db14f1b2aa9186de9e83683900)
+
+Objects leaked above:
+0x7b736a9e0010 (3 bytes)
+0x7b736a9e0030 (4 bytes)
+0x7b736a9e0090 (3 bytes)
+0x7b736a9e00b0 (5 bytes)
+0x7b736a9e0110 (3 bytes)
+0x7b736a9e0130 (4 bytes)
+0x7b736a9e0150 (3 bytes)
+0x7b736a9e0170 (4 bytes)
+0x7b736a9e0190 (3 bytes)
+0x7b736a9e01b0 (5 bytes)
+0x7b736a9e01f0 (5 bytes)
+0x7c836a9e0040 (384 bytes)
+
+Indirect leak of 15 byte(s) in 4 object(s) allocated from:
+    #0 0x5609f157f7ce in calloc (/tmp/opencode/corpus_p2_struct_reassign_asan+0xe27ce) (BuildId: b992176884dd42db14f1b2aa9186de9e83683900)
+    #1 0x5609f15d59f4 in mantiq_malloc (/tmp/opencode/corpus_p2_struct_reassign_asan+0x1389f4) (BuildId: b992176884dd42db14f1b2aa9186de9e83683900)
+    #2 0x7f536b6278b8 in __libc_start_main /usr/src/debug/glibc/glibc/csu/../csu/libc-start.c:372:3
+    #3 0x5609f14cc204 in _start (/tmp/opencode/corpus_p2_struct_reassign_asan+0x2f204) (BuildId: b992176884dd42db14f1b2aa9186de9e83683900)
+
+Objects leaked above:
+0x7b736a9e0050 (3 bytes)
+0x7b736a9e0070 (4 bytes)
+0x7b736a9e00d0 (3 bytes)
+0x7b736a9e00f0 (5 bytes)
+
+SUMMARY: AddressSanitizer: 441 byte(s) leaked in 16 allocation(s).

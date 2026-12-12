@@ -1,0 +1,4 @@
+variant,source,source_revision,compiler,compiler_version,compiler_sha256
+clean,/tmp/opencode/autodrop-r3-verification/worktrees/clean,91a43d21e944e32dce491619804a80db3e42fcea,/tmp/opencode/autodrop-r3-verification/worktrees/clean/bootstrap/nizam-linux-x86_64,Nizam Self-Hosting Compiler v0.2.0,5aaa80628b2ede2dbbc666b977c938c8c36f3e6b8272fae3703a3a8328f2fe35
+M01,/tmp/opencode/autodrop-r3-verification/worktrees/m01,91a43d21e944e32dce491619804a80db3e42fcea,/tmp/opencode/autodrop-r3-verification/worktrees/m01/nizam-m01,Nizam Self-Hosting Compiler v0.2.0,794232bffce5a61748ed3c6a237f61ceb18245de0dae78575a0c3f956c51ef7c
+p4-p5-fixes,/tmp/opencode/autodrop-r3-verification/worktrees/fixed,07ef273046f3e49c52e12022b4a558f1b3cd190e,/tmp/opencode/autodrop-r3-verification/worktrees/fixed/nizam-pin,Nizam Self-Hosting Compiler v0.2.0,68a443c5c8ec2086a641a682600a32bfb4f1e34b4b92e2c39d6020efbe115975

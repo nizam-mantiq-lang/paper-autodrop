@@ -41,8 +41,9 @@ in the CSV schema, and the same checked-in probe can reproduce both.
 The workloads are deterministic and use no random inputs or random
 seed. Corpus runs are single diagnostic replays, not timing samples.
 The portstress protocol is described separately in @rq4. An author-run
-fresh public clone reproduced all 50 sanitizer classifications and all
-six detector outcomes, and regenerated @portstress-table from its raw trials;
+fresh public clone reproduced all 50 corpus classifications across plain
+and sanitizer configurations and all six detector outcomes, and
+regenerated @portstress-table from its raw trials;
 #link(<reproduction-verification>)[Appendix A.5] gives the comparison.
 That is same-host clean-clone verification, not third-party replication.
 

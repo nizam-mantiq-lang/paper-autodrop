@@ -1,0 +1,2 @@
+a=shared-literal b=shared-literal
+done

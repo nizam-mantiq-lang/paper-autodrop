@@ -1,0 +1,14 @@
+
+=================================================================
+==48655==ERROR: LeakSanitizer: detected memory leaks
+
+Direct leak of 24 byte(s) in 1 object(s) allocated from:
+    #0 0x55a3b10217ce in calloc (/tmp/opencode/corpus_p3_capture_list_rf_mut_asan+0xe27ce) (BuildId: 6f6c7ba02a6013b551a12c9f28f7b2ee4916393f)
+    #1 0x55a3b1077af4 in mantiq_malloc (/tmp/opencode/corpus_p3_capture_list_rf_mut_asan+0x138af4) (BuildId: 6f6c7ba02a6013b551a12c9f28f7b2ee4916393f)
+    #2 0x7f32d88278b8 in __libc_start_main /usr/src/debug/glibc/glibc/csu/../csu/libc-start.c:372:3
+    #3 0x55a3b0f6e204 in _start (/tmp/opencode/corpus_p3_capture_list_rf_mut_asan+0x2f204) (BuildId: 6f6c7ba02a6013b551a12c9f28f7b2ee4916393f)
+
+Objects leaked above:
+0x7b62d79e0040 (24 bytes)
+
+SUMMARY: AddressSanitizer: 24 byte(s) leaked in 1 allocation(s).

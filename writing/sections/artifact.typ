@@ -147,9 +147,10 @@ of the artifact contract, not optional reading.
 
 To test the published artifact rather than only its documentation, a
 fresh public clone of r2 commit `f099728` was built with new compiler
-worktrees. The run matched all 50 sanitizer failure classifications and
-all six general-detector outcomes, regenerated @portstress-table from all 96 raw
-timing rows, matched the Lean theorem source, and passed the complete
+worktrees. The run matched all 50 corpus classifications across plain and
+sanitizer configurations and all six general-detector outcomes,
+regenerated @portstress-table from all 96 raw timing rows, matched the
+Lean theorem source, and passed the complete
 artifact validator. The public evidence is the
 #link("https://github.com/nizam-mantiq-lang/paper-autodrop/blob/master/data/reproduction_r3.json")[machine-readable reproduction record],
 #link("https://github.com/nizam-mantiq-lang/paper-autodrop/blob/master/data/reproduction_r3.log")[full execution log],
@@ -157,6 +158,14 @@ and
 #link("https://github.com/nizam-mantiq-lang/paper-autodrop/blob/master/data/reproduction_r3_compilers.csv")[rebuilt compiler identities].
 The fresh timing summary is also available as
 #link("https://github.com/nizam-mantiq-lang/paper-autodrop/blob/master/data/reproduction_r3_portstress.csv")[`data/reproduction_r3_portstress.csv`].
+The complete fresh inputs are exported under
+#link("https://github.com/nizam-mantiq-lang/paper-autodrop/tree/master/data/reproduction_r3")[`data/reproduction_r3/`]:
+#link("https://github.com/nizam-mantiq-lang/paper-autodrop/tree/master/data/reproduction_r3/raw/corpus")[sanitizer reports],
+#link("https://github.com/nizam-mantiq-lang/paper-autodrop/tree/master/data/reproduction_r3/raw/detectors")[detector logs],
+#link("https://github.com/nizam-mantiq-lang/paper-autodrop/blob/master/data/reproduction_r3/portstress_runs.csv")[all 96 timing rows],
+and the
+#link("https://github.com/nizam-mantiq-lang/paper-autodrop/blob/master/data/reproduction_r3/formal_verification.txt")[fresh Lean audit].
+Exported CSV paths point to those fresh files, not to the original r2 logs.
 
 #include "../generated/reproduction.typ"
 
@@ -175,10 +184,13 @@ here.
 A second fresh public clone then executed the complete r3 driver at commit
 `b63e88c`, using the compiler worktrees whose bootstrap had already been
 verified. That run completed all ten corpus configurations, regenerated
-the table from 96 trials, printed the exact Theorem 2 and Theorem 3
+the table from all 96 trials, printed the exact Theorem 2 and Theorem 3
 statements with `#check`, and passed the complete artifact validator. Its
 #link("https://github.com/nizam-mantiq-lang/paper-autodrop/blob/master/data/reproduction_r3_selfcheck.json")[verification record]
 and
 #link("https://github.com/nizam-mantiq-lang/paper-autodrop/blob/master/data/reproduction_r3_selfcheck.log")[full r3 driver log]
-are public. This second run reused verified compilers rather than
-rebuilding them, and it has the same third-party and hardware limits.
+are public. Its fresh CSVs, sanitizer reports, detector logs, environment
+records, timing rows, and formal audit are exported under
+#link("https://github.com/nizam-mantiq-lang/paper-autodrop/tree/master/data/reproduction_r3_selfcheck")[`data/reproduction_r3_selfcheck/`].
+This second run reused verified compilers rather than rebuilding them,
+and it has the same third-party and hardware limits.

@@ -1,0 +1,23 @@
+=================================================================
+==48699==ERROR: AddressSanitizer: attempting double-free on 0x7b82193e0010 in thread T0:
+    #0 0x556168ff9fb9 in free (/tmp/opencode/corpus_p5_alias_return_rf_mut_asan+0xe0fb9) (BuildId: 4b50e42ead6b2379733fb44c645e07dbe415548a)
+    #1 0x55616904d166 in main (/tmp/opencode/corpus_p5_alias_return_rf_mut_asan+0x134166) (BuildId: 4b50e42ead6b2379733fb44c645e07dbe415548a)
+    #2 0x7f621a227780 in __libc_start_call_main /usr/src/debug/glibc/glibc/csu/../sysdeps/nptl/libc_start_call_main.h:59:16
+    #3 0x7f621a2278b8 in __libc_start_main /usr/src/debug/glibc/glibc/csu/../csu/libc-start.c:372:3
+    #4 0x556168f47204 in _start (/tmp/opencode/corpus_p5_alias_return_rf_mut_asan+0x2e204) (BuildId: 4b50e42ead6b2379733fb44c645e07dbe415548a)
+
+0x7b82193e0010 is located 0 bytes inside of 15-byte region [0x7b82193e0010,0x7b82193e001f)
+freed by thread T0 here:
+    #0 0x556168ff9fb9 in free (/tmp/opencode/corpus_p5_alias_return_rf_mut_asan+0xe0fb9) (BuildId: 4b50e42ead6b2379733fb44c645e07dbe415548a)
+    #1 0x55616904d15e in main (/tmp/opencode/corpus_p5_alias_return_rf_mut_asan+0x13415e) (BuildId: 4b50e42ead6b2379733fb44c645e07dbe415548a)
+    #2 0x7f621a2278b8 in __libc_start_main /usr/src/debug/glibc/glibc/csu/../csu/libc-start.c:372:3
+    #3 0x556168f47204 in _start (/tmp/opencode/corpus_p5_alias_return_rf_mut_asan+0x2e204) (BuildId: 4b50e42ead6b2379733fb44c645e07dbe415548a)
+
+previously allocated by thread T0 here:
+    #0 0x556168ffa7ce in calloc (/tmp/opencode/corpus_p5_alias_return_rf_mut_asan+0xe17ce) (BuildId: 4b50e42ead6b2379733fb44c645e07dbe415548a)
+    #1 0x556169050a94 in mantiq_malloc (/tmp/opencode/corpus_p5_alias_return_rf_mut_asan+0x137a94) (BuildId: 4b50e42ead6b2379733fb44c645e07dbe415548a)
+    #2 0x7f621a2278b8 in __libc_start_main /usr/src/debug/glibc/glibc/csu/../csu/libc-start.c:372:3
+    #3 0x556168f47204 in _start (/tmp/opencode/corpus_p5_alias_return_rf_mut_asan+0x2e204) (BuildId: 4b50e42ead6b2379733fb44c645e07dbe415548a)
+
+SUMMARY: AddressSanitizer: double-free (/tmp/opencode/corpus_p5_alias_return_rf_mut_asan+0xe0fb9) (BuildId: 4b50e42ead6b2379733fb44c645e07dbe415548a) in free
+==48699==ABORTING

@@ -1,0 +1,580 @@
+{
+  "corpus": {
+    "p1_byval_read_init": {
+      "asan": {
+        "cell": "1, LSan 5 B",
+        "compiler_sha256": "5aaa80628b2ede2dbbc666b977c938c8c36f3e6b8272fae3703a3a8328f2fe35",
+        "exit": "1",
+        "kind": "leak",
+        "leaked_bytes": 5,
+        "raw_output": "data/reproduction_r3/raw/corpus/p1_byval_read_init_asan.out.txt",
+        "revision": "91a43d2",
+        "variant": "clean"
+      },
+      "base": {
+        "cell": "0, clean",
+        "compiler_sha256": "5aaa80628b2ede2dbbc666b977c938c8c36f3e6b8272fae3703a3a8328f2fe35",
+        "exit": "0",
+        "kind": "clean",
+        "leaked_bytes": 0,
+        "raw_output": "data/reproduction_r3/raw/corpus/p1_byval_read_init_base.out.txt",
+        "revision": "91a43d2",
+        "variant": "clean"
+      },
+      "mut_asan": {
+        "cell": "1, LSan 5 B",
+        "compiler_sha256": "794232bffce5a61748ed3c6a237f61ceb18245de0dae78575a0c3f956c51ef7c",
+        "exit": "1",
+        "kind": "leak",
+        "leaked_bytes": 5,
+        "raw_output": "data/reproduction_r3/raw/corpus/p1_byval_read_init_mut_asan.out.txt",
+        "revision": "91a43d2",
+        "variant": "M01"
+      },
+      "mut_base": {
+        "cell": "0, clean",
+        "compiler_sha256": "794232bffce5a61748ed3c6a237f61ceb18245de0dae78575a0c3f956c51ef7c",
+        "exit": "0",
+        "kind": "clean",
+        "leaked_bytes": 0,
+        "raw_output": "data/reproduction_r3/raw/corpus/p1_byval_read_init_mut_base.out.txt",
+        "revision": "91a43d2",
+        "variant": "M01"
+      },
+      "rf_asan": {
+        "cell": "0, clean",
+        "compiler_sha256": "5aaa80628b2ede2dbbc666b977c938c8c36f3e6b8272fae3703a3a8328f2fe35",
+        "exit": "0",
+        "kind": "clean",
+        "leaked_bytes": 0,
+        "raw_output": "data/reproduction_r3/raw/corpus/p1_byval_read_init_rf_asan.out.txt",
+        "revision": "91a43d2",
+        "variant": "clean"
+      },
+      "rf_base": {
+        "cell": "0, clean",
+        "compiler_sha256": "5aaa80628b2ede2dbbc666b977c938c8c36f3e6b8272fae3703a3a8328f2fe35",
+        "exit": "0",
+        "kind": "clean",
+        "leaked_bytes": 0,
+        "raw_output": "data/reproduction_r3/raw/corpus/p1_byval_read_init_rf_base.out.txt",
+        "revision": "91a43d2",
+        "variant": "clean"
+      },
+      "rf_fixed_asan": {
+        "cell": "0, clean",
+        "compiler_sha256": "68a443c5c8ec2086a641a682600a32bfb4f1e34b4b92e2c39d6020efbe115975",
+        "exit": "0",
+        "kind": "clean",
+        "leaked_bytes": 0,
+        "raw_output": "data/reproduction_r3/raw/corpus/p1_byval_read_init_rf_fixed_asan.out.txt",
+        "revision": "07ef273",
+        "variant": "p4-p5-fixes"
+      },
+      "rf_fixed_base": {
+        "cell": "0, clean",
+        "compiler_sha256": "68a443c5c8ec2086a641a682600a32bfb4f1e34b4b92e2c39d6020efbe115975",
+        "exit": "0",
+        "kind": "clean",
+        "leaked_bytes": 0,
+        "raw_output": "data/reproduction_r3/raw/corpus/p1_byval_read_init_rf_fixed_base.out.txt",
+        "revision": "07ef273",
+        "variant": "p4-p5-fixes"
+      },
+      "rf_mut_asan": {
+        "cell": "1, ASan double free",
+        "compiler_sha256": "794232bffce5a61748ed3c6a237f61ceb18245de0dae78575a0c3f956c51ef7c",
+        "exit": "1",
+        "kind": "asan-double-free",
+        "leaked_bytes": null,
+        "raw_output": "data/reproduction_r3/raw/corpus/p1_byval_read_init_rf_mut_asan.out.txt",
+        "revision": "91a43d2",
+        "variant": "M01"
+      },
+      "rf_mut_base": {
+        "cell": "134, double free",
+        "compiler_sha256": "794232bffce5a61748ed3c6a237f61ceb18245de0dae78575a0c3f956c51ef7c",
+        "exit": "134",
+        "kind": "double-free",
+        "leaked_bytes": null,
+        "raw_output": "data/reproduction_r3/raw/corpus/p1_byval_read_init_rf_mut_base.out.txt",
+        "revision": "91a43d2",
+        "variant": "M01"
+      }
+    },
+    "p2_struct_reassign": {
+      "asan": {
+        "cell": "1, LSan 441 B",
+        "compiler_sha256": "5aaa80628b2ede2dbbc666b977c938c8c36f3e6b8272fae3703a3a8328f2fe35",
+        "exit": "1",
+        "kind": "leak",
+        "leaked_bytes": 441,
+        "raw_output": "data/reproduction_r3/raw/corpus/p2_struct_reassign_asan.out.txt",
+        "revision": "91a43d2",
+        "variant": "clean"
+      },
+      "base": {
+        "cell": "0, clean",
+        "compiler_sha256": "5aaa80628b2ede2dbbc666b977c938c8c36f3e6b8272fae3703a3a8328f2fe35",
+        "exit": "0",
+        "kind": "clean",
+        "leaked_bytes": 0,
+        "raw_output": "data/reproduction_r3/raw/corpus/p2_struct_reassign_base.out.txt",
+        "revision": "91a43d2",
+        "variant": "clean"
+      },
+      "mut_asan": {
+        "cell": "1, LSan 441 B",
+        "compiler_sha256": "794232bffce5a61748ed3c6a237f61ceb18245de0dae78575a0c3f956c51ef7c",
+        "exit": "1",
+        "kind": "leak",
+        "leaked_bytes": 441,
+        "raw_output": "data/reproduction_r3/raw/corpus/p2_struct_reassign_mut_asan.out.txt",
+        "revision": "91a43d2",
+        "variant": "M01"
+      },
+      "mut_base": {
+        "cell": "0, clean",
+        "compiler_sha256": "794232bffce5a61748ed3c6a237f61ceb18245de0dae78575a0c3f956c51ef7c",
+        "exit": "0",
+        "kind": "clean",
+        "leaked_bytes": 0,
+        "raw_output": "data/reproduction_r3/raw/corpus/p2_struct_reassign_mut_base.out.txt",
+        "revision": "91a43d2",
+        "variant": "M01"
+      },
+      "rf_asan": {
+        "cell": "1, LSan 429 B",
+        "compiler_sha256": "5aaa80628b2ede2dbbc666b977c938c8c36f3e6b8272fae3703a3a8328f2fe35",
+        "exit": "1",
+        "kind": "leak",
+        "leaked_bytes": 429,
+        "raw_output": "data/reproduction_r3/raw/corpus/p2_struct_reassign_rf_asan.out.txt",
+        "revision": "91a43d2",
+        "variant": "clean"
+      },
+      "rf_base": {
+        "cell": "0, clean",
+        "compiler_sha256": "5aaa80628b2ede2dbbc666b977c938c8c36f3e6b8272fae3703a3a8328f2fe35",
+        "exit": "0",
+        "kind": "clean",
+        "leaked_bytes": 0,
+        "raw_output": "data/reproduction_r3/raw/corpus/p2_struct_reassign_rf_base.out.txt",
+        "revision": "91a43d2",
+        "variant": "clean"
+      },
+      "rf_fixed_asan": {
+        "cell": "1, LSan 429 B",
+        "compiler_sha256": "68a443c5c8ec2086a641a682600a32bfb4f1e34b4b92e2c39d6020efbe115975",
+        "exit": "1",
+        "kind": "leak",
+        "leaked_bytes": 429,
+        "raw_output": "data/reproduction_r3/raw/corpus/p2_struct_reassign_rf_fixed_asan.out.txt",
+        "revision": "07ef273",
+        "variant": "p4-p5-fixes"
+      },
+      "rf_fixed_base": {
+        "cell": "0, clean",
+        "compiler_sha256": "68a443c5c8ec2086a641a682600a32bfb4f1e34b4b92e2c39d6020efbe115975",
+        "exit": "0",
+        "kind": "clean",
+        "leaked_bytes": 0,
+        "raw_output": "data/reproduction_r3/raw/corpus/p2_struct_reassign_rf_fixed_base.out.txt",
+        "revision": "07ef273",
+        "variant": "p4-p5-fixes"
+      },
+      "rf_mut_asan": {
+        "cell": "1, LSan 414 B",
+        "compiler_sha256": "794232bffce5a61748ed3c6a237f61ceb18245de0dae78575a0c3f956c51ef7c",
+        "exit": "1",
+        "kind": "leak",
+        "leaked_bytes": 414,
+        "raw_output": "data/reproduction_r3/raw/corpus/p2_struct_reassign_rf_mut_asan.out.txt",
+        "revision": "91a43d2",
+        "variant": "M01"
+      },
+      "rf_mut_base": {
+        "cell": "0, clean",
+        "compiler_sha256": "794232bffce5a61748ed3c6a237f61ceb18245de0dae78575a0c3f956c51ef7c",
+        "exit": "0",
+        "kind": "clean",
+        "leaked_bytes": 0,
+        "raw_output": "data/reproduction_r3/raw/corpus/p2_struct_reassign_rf_mut_base.out.txt",
+        "revision": "91a43d2",
+        "variant": "M01"
+      }
+    },
+    "p3_capture_list": {
+      "asan": {
+        "cell": "0, clean",
+        "compiler_sha256": "5aaa80628b2ede2dbbc666b977c938c8c36f3e6b8272fae3703a3a8328f2fe35",
+        "exit": "0",
+        "kind": "clean",
+        "leaked_bytes": 0,
+        "raw_output": "data/reproduction_r3/raw/corpus/p3_capture_list_asan.out.txt",
+        "revision": "91a43d2",
+        "variant": "clean"
+      },
+      "base": {
+        "cell": "0, clean",
+        "compiler_sha256": "5aaa80628b2ede2dbbc666b977c938c8c36f3e6b8272fae3703a3a8328f2fe35",
+        "exit": "0",
+        "kind": "clean",
+        "leaked_bytes": 0,
+        "raw_output": "data/reproduction_r3/raw/corpus/p3_capture_list_base.out.txt",
+        "revision": "91a43d2",
+        "variant": "clean"
+      },
+      "mut_asan": {
+        "cell": "0, clean",
+        "compiler_sha256": "794232bffce5a61748ed3c6a237f61ceb18245de0dae78575a0c3f956c51ef7c",
+        "exit": "0",
+        "kind": "clean",
+        "leaked_bytes": 0,
+        "raw_output": "data/reproduction_r3/raw/corpus/p3_capture_list_mut_asan.out.txt",
+        "revision": "91a43d2",
+        "variant": "M01"
+      },
+      "mut_base": {
+        "cell": "0, clean",
+        "compiler_sha256": "794232bffce5a61748ed3c6a237f61ceb18245de0dae78575a0c3f956c51ef7c",
+        "exit": "0",
+        "kind": "clean",
+        "leaked_bytes": 0,
+        "raw_output": "data/reproduction_r3/raw/corpus/p3_capture_list_mut_base.out.txt",
+        "revision": "91a43d2",
+        "variant": "M01"
+      },
+      "rf_asan": {
+        "cell": "1, LSan 24 B",
+        "compiler_sha256": "5aaa80628b2ede2dbbc666b977c938c8c36f3e6b8272fae3703a3a8328f2fe35",
+        "exit": "1",
+        "kind": "leak",
+        "leaked_bytes": 24,
+        "raw_output": "data/reproduction_r3/raw/corpus/p3_capture_list_rf_asan.out.txt",
+        "revision": "91a43d2",
+        "variant": "clean"
+      },
+      "rf_base": {
+        "cell": "0, clean",
+        "compiler_sha256": "5aaa80628b2ede2dbbc666b977c938c8c36f3e6b8272fae3703a3a8328f2fe35",
+        "exit": "0",
+        "kind": "clean",
+        "leaked_bytes": 0,
+        "raw_output": "data/reproduction_r3/raw/corpus/p3_capture_list_rf_base.out.txt",
+        "revision": "91a43d2",
+        "variant": "clean"
+      },
+      "rf_fixed_asan": {
+        "cell": "1, LSan 24 B",
+        "compiler_sha256": "68a443c5c8ec2086a641a682600a32bfb4f1e34b4b92e2c39d6020efbe115975",
+        "exit": "1",
+        "kind": "leak",
+        "leaked_bytes": 24,
+        "raw_output": "data/reproduction_r3/raw/corpus/p3_capture_list_rf_fixed_asan.out.txt",
+        "revision": "07ef273",
+        "variant": "p4-p5-fixes"
+      },
+      "rf_fixed_base": {
+        "cell": "0, clean",
+        "compiler_sha256": "68a443c5c8ec2086a641a682600a32bfb4f1e34b4b92e2c39d6020efbe115975",
+        "exit": "0",
+        "kind": "clean",
+        "leaked_bytes": 0,
+        "raw_output": "data/reproduction_r3/raw/corpus/p3_capture_list_rf_fixed_base.out.txt",
+        "revision": "07ef273",
+        "variant": "p4-p5-fixes"
+      },
+      "rf_mut_asan": {
+        "cell": "1, LSan 24 B",
+        "compiler_sha256": "794232bffce5a61748ed3c6a237f61ceb18245de0dae78575a0c3f956c51ef7c",
+        "exit": "1",
+        "kind": "leak",
+        "leaked_bytes": 24,
+        "raw_output": "data/reproduction_r3/raw/corpus/p3_capture_list_rf_mut_asan.out.txt",
+        "revision": "91a43d2",
+        "variant": "M01"
+      },
+      "rf_mut_base": {
+        "cell": "0, clean",
+        "compiler_sha256": "794232bffce5a61748ed3c6a237f61ceb18245de0dae78575a0c3f956c51ef7c",
+        "exit": "0",
+        "kind": "clean",
+        "leaked_bytes": 0,
+        "raw_output": "data/reproduction_r3/raw/corpus/p3_capture_list_rf_mut_base.out.txt",
+        "revision": "91a43d2",
+        "variant": "M01"
+      }
+    },
+    "p4_interned_literal": {
+      "asan": {
+        "cell": "0, clean",
+        "compiler_sha256": "5aaa80628b2ede2dbbc666b977c938c8c36f3e6b8272fae3703a3a8328f2fe35",
+        "exit": "0",
+        "kind": "clean",
+        "leaked_bytes": 0,
+        "raw_output": "data/reproduction_r3/raw/corpus/p4_interned_literal_asan.out.txt",
+        "revision": "91a43d2",
+        "variant": "clean"
+      },
+      "base": {
+        "cell": "0, clean",
+        "compiler_sha256": "5aaa80628b2ede2dbbc666b977c938c8c36f3e6b8272fae3703a3a8328f2fe35",
+        "exit": "0",
+        "kind": "clean",
+        "leaked_bytes": 0,
+        "raw_output": "data/reproduction_r3/raw/corpus/p4_interned_literal_base.out.txt",
+        "revision": "91a43d2",
+        "variant": "clean"
+      },
+      "mut_asan": {
+        "cell": "0, clean",
+        "compiler_sha256": "794232bffce5a61748ed3c6a237f61ceb18245de0dae78575a0c3f956c51ef7c",
+        "exit": "0",
+        "kind": "clean",
+        "leaked_bytes": 0,
+        "raw_output": "data/reproduction_r3/raw/corpus/p4_interned_literal_mut_asan.out.txt",
+        "revision": "91a43d2",
+        "variant": "M01"
+      },
+      "mut_base": {
+        "cell": "0, clean",
+        "compiler_sha256": "794232bffce5a61748ed3c6a237f61ceb18245de0dae78575a0c3f956c51ef7c",
+        "exit": "0",
+        "kind": "clean",
+        "leaked_bytes": 0,
+        "raw_output": "data/reproduction_r3/raw/corpus/p4_interned_literal_mut_base.out.txt",
+        "revision": "91a43d2",
+        "variant": "M01"
+      },
+      "rf_asan": {
+        "cell": "1, ASan SEGV",
+        "compiler_sha256": "5aaa80628b2ede2dbbc666b977c938c8c36f3e6b8272fae3703a3a8328f2fe35",
+        "exit": "1",
+        "kind": "asan-segv",
+        "leaked_bytes": null,
+        "raw_output": "data/reproduction_r3/raw/corpus/p4_interned_literal_rf_asan.out.txt",
+        "revision": "91a43d2",
+        "variant": "clean"
+      },
+      "rf_base": {
+        "cell": "134, invalid pointer",
+        "compiler_sha256": "5aaa80628b2ede2dbbc666b977c938c8c36f3e6b8272fae3703a3a8328f2fe35",
+        "exit": "134",
+        "kind": "invalid-free",
+        "leaked_bytes": null,
+        "raw_output": "data/reproduction_r3/raw/corpus/p4_interned_literal_rf_base.out.txt",
+        "revision": "91a43d2",
+        "variant": "clean"
+      },
+      "rf_fixed_asan": {
+        "cell": "0, clean",
+        "compiler_sha256": "68a443c5c8ec2086a641a682600a32bfb4f1e34b4b92e2c39d6020efbe115975",
+        "exit": "0",
+        "kind": "clean",
+        "leaked_bytes": 0,
+        "raw_output": "data/reproduction_r3/raw/corpus/p4_interned_literal_rf_fixed_asan.out.txt",
+        "revision": "07ef273",
+        "variant": "p4-p5-fixes"
+      },
+      "rf_fixed_base": {
+        "cell": "0, clean",
+        "compiler_sha256": "68a443c5c8ec2086a641a682600a32bfb4f1e34b4b92e2c39d6020efbe115975",
+        "exit": "0",
+        "kind": "clean",
+        "leaked_bytes": 0,
+        "raw_output": "data/reproduction_r3/raw/corpus/p4_interned_literal_rf_fixed_base.out.txt",
+        "revision": "07ef273",
+        "variant": "p4-p5-fixes"
+      },
+      "rf_mut_asan": {
+        "cell": "1, ASan SEGV",
+        "compiler_sha256": "794232bffce5a61748ed3c6a237f61ceb18245de0dae78575a0c3f956c51ef7c",
+        "exit": "1",
+        "kind": "asan-segv",
+        "leaked_bytes": null,
+        "raw_output": "data/reproduction_r3/raw/corpus/p4_interned_literal_rf_mut_asan.out.txt",
+        "revision": "91a43d2",
+        "variant": "M01"
+      },
+      "rf_mut_base": {
+        "cell": "134, invalid pointer",
+        "compiler_sha256": "794232bffce5a61748ed3c6a237f61ceb18245de0dae78575a0c3f956c51ef7c",
+        "exit": "134",
+        "kind": "invalid-free",
+        "leaked_bytes": null,
+        "raw_output": "data/reproduction_r3/raw/corpus/p4_interned_literal_rf_mut_base.out.txt",
+        "revision": "91a43d2",
+        "variant": "M01"
+      }
+    },
+    "p5_alias_return": {
+      "asan": {
+        "cell": "1, LSan 15 B",
+        "compiler_sha256": "5aaa80628b2ede2dbbc666b977c938c8c36f3e6b8272fae3703a3a8328f2fe35",
+        "exit": "1",
+        "kind": "leak",
+        "leaked_bytes": 15,
+        "raw_output": "data/reproduction_r3/raw/corpus/p5_alias_return_asan.out.txt",
+        "revision": "91a43d2",
+        "variant": "clean"
+      },
+      "base": {
+        "cell": "0, clean",
+        "compiler_sha256": "5aaa80628b2ede2dbbc666b977c938c8c36f3e6b8272fae3703a3a8328f2fe35",
+        "exit": "0",
+        "kind": "clean",
+        "leaked_bytes": 0,
+        "raw_output": "data/reproduction_r3/raw/corpus/p5_alias_return_base.out.txt",
+        "revision": "91a43d2",
+        "variant": "clean"
+      },
+      "mut_asan": {
+        "cell": "1, LSan 15 B",
+        "compiler_sha256": "794232bffce5a61748ed3c6a237f61ceb18245de0dae78575a0c3f956c51ef7c",
+        "exit": "1",
+        "kind": "leak",
+        "leaked_bytes": 15,
+        "raw_output": "data/reproduction_r3/raw/corpus/p5_alias_return_mut_asan.out.txt",
+        "revision": "91a43d2",
+        "variant": "M01"
+      },
+      "mut_base": {
+        "cell": "0, clean",
+        "compiler_sha256": "794232bffce5a61748ed3c6a237f61ceb18245de0dae78575a0c3f956c51ef7c",
+        "exit": "0",
+        "kind": "clean",
+        "leaked_bytes": 0,
+        "raw_output": "data/reproduction_r3/raw/corpus/p5_alias_return_mut_base.out.txt",
+        "revision": "91a43d2",
+        "variant": "M01"
+      },
+      "rf_asan": {
+        "cell": "1, ASan double free",
+        "compiler_sha256": "5aaa80628b2ede2dbbc666b977c938c8c36f3e6b8272fae3703a3a8328f2fe35",
+        "exit": "1",
+        "kind": "asan-double-free",
+        "leaked_bytes": null,
+        "raw_output": "data/reproduction_r3/raw/corpus/p5_alias_return_rf_asan.out.txt",
+        "revision": "91a43d2",
+        "variant": "clean"
+      },
+      "rf_base": {
+        "cell": "134, double free",
+        "compiler_sha256": "5aaa80628b2ede2dbbc666b977c938c8c36f3e6b8272fae3703a3a8328f2fe35",
+        "exit": "134",
+        "kind": "double-free",
+        "leaked_bytes": null,
+        "raw_output": "data/reproduction_r3/raw/corpus/p5_alias_return_rf_base.out.txt",
+        "revision": "91a43d2",
+        "variant": "clean"
+      },
+      "rf_fixed_asan": {
+        "cell": "0, clean",
+        "compiler_sha256": "68a443c5c8ec2086a641a682600a32bfb4f1e34b4b92e2c39d6020efbe115975",
+        "exit": "0",
+        "kind": "clean",
+        "leaked_bytes": 0,
+        "raw_output": "data/reproduction_r3/raw/corpus/p5_alias_return_rf_fixed_asan.out.txt",
+        "revision": "07ef273",
+        "variant": "p4-p5-fixes"
+      },
+      "rf_fixed_base": {
+        "cell": "0, clean",
+        "compiler_sha256": "68a443c5c8ec2086a641a682600a32bfb4f1e34b4b92e2c39d6020efbe115975",
+        "exit": "0",
+        "kind": "clean",
+        "leaked_bytes": 0,
+        "raw_output": "data/reproduction_r3/raw/corpus/p5_alias_return_rf_fixed_base.out.txt",
+        "revision": "07ef273",
+        "variant": "p4-p5-fixes"
+      },
+      "rf_mut_asan": {
+        "cell": "1, ASan double free",
+        "compiler_sha256": "794232bffce5a61748ed3c6a237f61ceb18245de0dae78575a0c3f956c51ef7c",
+        "exit": "1",
+        "kind": "asan-double-free",
+        "leaked_bytes": null,
+        "raw_output": "data/reproduction_r3/raw/corpus/p5_alias_return_rf_mut_asan.out.txt",
+        "revision": "91a43d2",
+        "variant": "M01"
+      },
+      "rf_mut_base": {
+        "cell": "134, double free",
+        "compiler_sha256": "794232bffce5a61748ed3c6a237f61ceb18245de0dae78575a0c3f956c51ef7c",
+        "exit": "134",
+        "kind": "double-free",
+        "leaked_bytes": null,
+        "raw_output": "data/reproduction_r3/raw/corpus/p5_alias_return_rf_mut_base.out.txt",
+        "revision": "91a43d2",
+        "variant": "M01"
+      }
+    }
+  },
+  "portstress": {
+    "leak": {
+      "binary_bytes": 138240,
+      "binary_sha256": "03cfe84073bc4838db0dc6628c5ba0deac9ed0dbeb7d95a2a99beefd593a7adb",
+      "compiler_sha256": "68a443c5c8ec2086a641a682600a32bfb4f1e34b4b92e2c39d6020efbe115975",
+      "max_ms": 9.925761,
+      "mean_ms": 7.622061286,
+      "median_ms": 7.332204,
+      "median_ratio_to_leak": 1.0,
+      "min_ms": 6.799042,
+      "revision": "07ef273",
+      "runs": 21,
+      "sample_stdev_ms": 0.87065225,
+      "text_bytes": 83192,
+      "text_delta_bytes": 0,
+      "warmups": 3
+    },
+    "leak_deep": {
+      "binary_bytes": 138416,
+      "binary_sha256": "a9d9ccc52cbc9465961ad2084be4041d30cd18b146aab6296509819244465f85",
+      "compiler_sha256": "68a443c5c8ec2086a641a682600a32bfb4f1e34b4b92e2c39d6020efbe115975",
+      "max_ms": 68.075607,
+      "mean_ms": 63.68341119,
+      "median_ms": 62.057538,
+      "median_ratio_to_leak": 8.463694954477536,
+      "min_ms": 60.314409,
+      "revision": "07ef273",
+      "runs": 21,
+      "sample_stdev_ms": 3.048731441,
+      "text_bytes": 83288,
+      "text_delta_bytes": 96,
+      "warmups": 3
+    },
+    "rf": {
+      "binary_bytes": 140144,
+      "binary_sha256": "c03893b0cb1a762dc23bcacecc11c4faef4a8ec5a4b0282669823bf8e99f3872",
+      "compiler_sha256": "68a443c5c8ec2086a641a682600a32bfb4f1e34b4b92e2c39d6020efbe115975",
+      "max_ms": 8.026096,
+      "mean_ms": 6.097172238,
+      "median_ms": 5.594245,
+      "median_ratio_to_leak": 0.7629690881486658,
+      "min_ms": 5.264569,
+      "revision": "07ef273",
+      "runs": 21,
+      "sample_stdev_ms": 0.897085666,
+      "text_bytes": 84968,
+      "text_delta_bytes": 1776,
+      "warmups": 3
+    },
+    "rf_deep": {
+      "binary_bytes": 140416,
+      "binary_sha256": "5cf72e4b4c6aa9910e918daac1988ce924adf98d0cee9828b4310509317634e1",
+      "compiler_sha256": "68a443c5c8ec2086a641a682600a32bfb4f1e34b4b92e2c39d6020efbe115975",
+      "max_ms": 46.878636,
+      "mean_ms": 31.764596286,
+      "median_ms": 29.782963,
+      "median_ratio_to_rf": 5.323857464233333,
+      "min_ms": 28.945553,
+      "revision": "07ef273",
+      "runs": 21,
+      "sample_stdev_ms": 4.468407033,
+      "text_bytes": 85160,
+      "text_delta_bytes": 192,
+      "warmups": 3
+    }
+  }
+}

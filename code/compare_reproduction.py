@@ -13,6 +13,7 @@ import subprocess
 import sys
 
 import generate_results
+from reproduction_export import export_reproduction
 
 ROOT = Path(__file__).resolve().parent.parent
 MODES = [
@@ -116,6 +117,9 @@ def main():
     )
     reproduction_log = replica.parent / "reproduction.log"
     log_text = reproduction_log.read_text(errors="replace")
+    public_evidence = export_reproduction(
+        replica, "reproduction_r3", reproduction_log, data / "reproduction_r3.log"
+    )
 
     compiler_rows = read_csv(replica, "pinned_compilers.csv")
     expected_revisions = {
@@ -173,6 +177,10 @@ def main():
         "artifact_validator": {
             "passed": "artifact validation passed: corpus, detectors, timings, proofs, tables, and style" in log_text,
         },
+        "public_raw_evidence": {
+            "passed": True,
+            **public_evidence,
+        },
     }
     passed = all(check["passed"] for check in checks.values())
     source_commit = subprocess.run(
@@ -200,12 +208,16 @@ def main():
             "full_log": "data/reproduction_r3.log",
             "reproduced_portstress": "data/reproduction_r3_portstress.csv",
             "reproduced_compilers": "data/reproduction_r3_compilers.csv",
+            "fresh_corpus_csv_directory": "data/reproduction_r3",
+            "fresh_raw_corpus_directory": "data/reproduction_r3/raw/corpus",
+            "fresh_raw_detector_directory": "data/reproduction_r3/raw/detectors",
+            "fresh_timing_rows": "data/reproduction_r3/portstress_runs.csv",
+            "fresh_formal_audit": "data/reproduction_r3/formal_verification.txt",
         },
     }
     (data / "reproduction_r3.json").write_text(
         json.dumps(result, indent=2, sort_keys=True) + "\n"
     )
-    shutil.copyfile(reproduction_log, data / "reproduction_r3.log")
     shutil.copyfile(replica / "data/portstress.csv", data / "reproduction_r3_portstress.csv")
     shutil.copyfile(replica / "data/pinned_compilers.csv", data / "reproduction_r3_compilers.csv")
 
@@ -229,7 +241,7 @@ def main():
         )
     table_lines.extend([
         "  ),",
-        f"  caption: [Author-run clean-clone comparison at r2 commit `f099728`. All 50 corpus classifications and all six detector outcomes match. The 96 raw timing rows regenerate the reproduced table. Values are medians of 21 trials, so exact wall-clock equality is not expected. This is same-host verification, not third-party replication.],",
+        f"  caption: [Author-run clean-clone comparison at r2 commit `f099728`. All 50 corpus classifications across plain and sanitizer configurations and all six detector outcomes match. The 96 raw timing rows regenerate the reproduced table. Values are medians of 21 trials, so exact wall-clock equality is not expected. This is same-host verification, not third-party replication.],",
         ") <reproduction-table>",
         "",
     ])
@@ -282,8 +294,10 @@ def main():
         "The comparison uses failure classifications for sanitizer reproduction and",
         "recomputed internal consistency for timings, not byte-identical wall-clock results.",
         "",
-        "Full evidence: `data/reproduction_r3.json`, `data/reproduction_r3.log`, and",
+        "Full evidence: `data/reproduction_r3.json`, `data/reproduction_r3.log`,",
         "`data/reproduction_r3_portstress.csv`, and `data/reproduction_r3_compilers.csv`.",
+        "Fresh CSVs, raw sanitizer and detector reports, environment records, all 96",
+        "timing rows, and the formal audit are exported under `data/reproduction_r3/`.",
         "",
     ])
     (ROOT / "notes/reproduction-r3.md").write_text("\n".join(lines))

@@ -1,0 +1,4 @@
+copy i=0 tag=t1
+copy i=1 tag=t2
+after reassign count=2
+done

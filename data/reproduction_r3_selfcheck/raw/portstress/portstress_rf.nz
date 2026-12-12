@@ -1,0 +1,63 @@
+// TU-level real-free override — prepended to a workload source to
+// produce the real-free configuration. Overrides std.mem's leak-mode
+// mantiq_free with the C runtime's documented semantics (NULL-safe,
+// arena-aware, free otherwise) — the allocator regime the six
+// documented instances crashed under.
+fn mantiq_free(ptr_val as ptr):
+    extern fn mantiq_is_arena_ptr(p as ptr) as i32
+    extern fn free(p as ptr)
+    if ptr_val == None to ptr:
+        return
+    if mantiq_is_arena_ptr(ptr_val) != 0 to i32:
+        return
+    free(ptr_val)
+// Portstress workload — Table 2's runtime/code-size measurements.
+//
+// Shape: build a List[String] of N elements (append/resize churn),
+// then R rounds of byval element reads — the p1 shape (the family's
+// origin, instance #3) — accumulating a strlen checksum so every
+// shared buffer is touched. One printf at the end; I/O is not part
+// of the measured window (the binary prints nothing until exit).
+//
+// This source is the LEAK-MODE configuration (std's neutered
+// mantiq_free). run_portstress.sh derives the real-free and
+// deep-copy (repair (b) proxy) configurations from it:
+//   rf   = rf_override.nz prepended (TU-level mantiq_free override)
+//   deep = every byval read followed by an explicit String.make
+//          clone — the instance-#3 fix class, emulated at source
+//          level (repair (b) is a per-site deep copy).
+//
+// EXPECTED (promoted toolchain, fixes active): exit 0 in every
+// configuration; the numbers are the cost, not the safety.
+from std.collections import List
+from std.string import String
+
+extern fn printf(format as cstr, ...) as i32
+extern fn strlen(s as cstr) as usize
+
+const N as i64 = 2048
+const R as i64 = 400
+
+
+fn churn(lp as ptr[List[String]]) as i64:
+    var total as i64 = 0 to i64
+    var r as i64 = 0 to i64
+    while r < R:
+        var i as i64 = 0 to i64
+        while i < N:
+            // The byval read under test (p1's shape):
+            let s as String = (deref lp)[i]
+            total = total + (strlen(s.data to cstr) to i64)
+            i = i + 1 to i64
+        r = r + 1 to i64
+    return total
+
+
+fn main():
+    var l as List[String] = List[String]()
+    var i as i64 = 0 to i64
+    while i < N:
+        (ref l).append(String.make("payload-string" to cstr))
+        i = i + 1 to i64
+    let total as i64 = churn(ref l)
+    let _done as i32 = printf("total=%lld\n" to cstr, total)

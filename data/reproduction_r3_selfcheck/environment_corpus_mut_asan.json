@@ -1,0 +1,51 @@
+{
+  "build_protocol": {
+    "command": "nizam build INPUT -o OUTPUT --no-cache --lib-dir SOURCE",
+    "mode": "compiler default release mode; --debug was not supplied",
+    "native_optimization_at_07ef273": "-O2 -fno-strict-aliasing",
+    "random_seed": null,
+    "workload": "deterministic; no random input generation"
+  },
+  "compiler": {
+    "path": "/tmp/opencode/autodrop-r3-verification/worktrees/m01/nizam-m01",
+    "sha256": "794232bffce5a61748ed3c6a237f61ceb18245de0dae78575a0c3f956c51ef7c",
+    "source_path": "/tmp/opencode/autodrop-r3-verification/worktrees/m01",
+    "source_revision": "91a43d21e944e32dce491619804a80db3e42fcea",
+    "source_status": "M src/borrowck.nz",
+    "variant": "M01",
+    "version": "Nizam Self-Hosting Compiler v0.2.0"
+  },
+  "environment": {
+    "ASAN_OPTIONS": "detect_leaks=1:exitcode=1",
+    "CPATH": "/tmp/opencode/autodrop-r3-verification/worktrees/m01/vendor:/tmp/opencode/autodrop-r3-verification/worktrees/m01:",
+    "LD_LIBRARY_PATH": "/tmp/opencode/autodrop-r3-verification/worktrees/m01:",
+    "LSAN_OPTIONS": "report_objects=1",
+    "NIZAM_STD_PATH": "/tmp/opencode/autodrop-r3-verification/worktrees/m01"
+  },
+  "executable_lookup": {
+    "clang": "/tmp/opencode/autodrop-r3-selfcheck/paper-autodrop/code/corpus/../asan/clangshim/clang",
+    "zig": "/tmp/opencode/autodrop-r3-selfcheck/paper-autodrop/code/corpus/../asan/zigshim/zig"
+  },
+  "experiment": "corpus_mut_asan",
+  "host": {
+    "architecture": "x86_64",
+    "cpu": {
+      "logical_cpus": 4,
+      "model": "Intel(R) Core(TM) i3 CPU       M 380  @ 2.53GHz",
+      "physical_core_ids": 2
+    },
+    "kernel": "7.3.5-arch1-1",
+    "memory_total_bytes": 1910546432,
+    "os": "Arch Linux"
+  },
+  "recorded_at": "2026-12-12T12:25:07.810844+01:00",
+  "schema_version": 1,
+  "tools": {
+    "clang": "clang version 23.1.5",
+    "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "python": "3.14.10",
+    "typst": "typst 0.15.1 (9dfd3a08)",
+    "zig_0_14_1": "0.14.1",
+    "zig_default": "zigshim: zig disabled in probe-ASan mode (use clangshim)"
+  }
+}

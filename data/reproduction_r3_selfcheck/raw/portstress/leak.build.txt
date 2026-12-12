@@ -1,0 +1,1 @@
+Successfully compiled /tmp/opencode/autodrop-r3-selfcheck/paper-autodrop/code/portstress/portstress.nz -> /tmp/opencode/portstress_leak

@@ -13,9 +13,9 @@ restructuring of the paper.
   The first attempt stopped on a `/tmp` disk-quota error. Temporary
   experiment worktrees were cleaned and the complete run restarted from
   an empty verification directory; no failed run is counted as evidence.
-- [x] Replayed all ten corpus configurations. All 50 sanitizer failure
-  classifications match the published artifact. Leak-total differences:
-  zero in this reproduction.
+- [x] Replayed all ten corpus configurations. All 50 corpus
+  classifications across plain and sanitizer configurations match the
+  published artifact. Leak-total differences: zero in this reproduction.
 - [x] Matched all six general-detector outcomes: four targeted files and
   two self-compilation checks.
 - [x] Regenerated the benchmark table from 96 raw timing rows. The fresh
@@ -81,6 +81,10 @@ submission-readiness check.
 - `data/reproduction_r3.log`: fresh-clone execution log.
 - `data/reproduction_r3_portstress.csv`: fresh 21-trial summary.
 - `data/reproduction_r3_compilers.csv`: rebuilt source and binary IDs.
+- `data/reproduction_r3/`: fresh CSVs, raw sanitizer and detector reports,
+  environment records, all 96 timing rows, and formal audit.
+- `data/reproduction_r3_selfcheck/`: the corresponding complete fresh
+  inputs for the r3 driver run.
 - `notes/reproduction-r3.md`: concise human-readable result.
 - `writing/generated/reproduction.typ`: generated published-versus-fresh
   median comparison used in Appendix A.5.
