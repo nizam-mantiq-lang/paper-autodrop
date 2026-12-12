@@ -494,6 +494,38 @@ Hint: Omit it from the simp argument list.
   [apply] simp only [ctxBind, htd]
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+AutoDrop.thm1a :
+  AutoDrop.wellTyped AutoDrop.P1 = true ∧
+    AutoDrop.exec AutoDrop.freeReal AutoDrop.state0 AutoDrop.P1 = Except.error (AutoDrop.Viol.doubleFree 1)
+AutoDrop.thm1b :
+  AutoDrop.wellTyped AutoDrop.P4 = true ∧
+    AutoDrop.exec AutoDrop.freeReal AutoDrop.state0 AutoDrop.P4 = Except.error (AutoDrop.Viol.freeStatic 2)
+AutoDrop.thm1d :
+  AutoDrop.wellTyped AutoDrop.P5 = true ∧
+    AutoDrop.exec AutoDrop.freeReal AutoDrop.state0 AutoDrop.P5 = Except.error (AutoDrop.Viol.doubleFree 1)
+AutoDrop.thm1c :
+  AutoDrop.exec AutoDrop.freeReal AutoDrop.state0 AutoDrop.PC =
+    Except.ok
+      { binds := [("b", AutoDrop.Ty.str, 1, AutoDrop.Own.dropped), ("a", AutoDrop.Ty.str, 1, AutoDrop.Own.moved)],
+        mem := { storage := [(1, AutoDrop.Storage.heap)], freed := [1] }, fresh := 3, rc := [] }
+AutoDrop.thm2 (P : AutoDrop.Stmt) (s : AutoDrop.State) :
+  s.mem.freed = [] → ∃ s', AutoDrop.exec AutoDrop.freeLeak s P = Except.ok s' ∧ s'.mem.freed = s.mem.freed
+AutoDrop.thmC_p1_two_owners :
+  AutoDrop.rcOf
+      (AutoDrop.bindRC (AutoDrop.bindRC AutoDrop.state0 "l" AutoDrop.Ty.lst (AutoDrop.Exp.lit 1) 1) "s" AutoDrop.Ty.str
+        (AutoDrop.Exp.idx "l") 1)
+      1 =
+    2
+AutoDrop.execB_preserves_scope (γ γ'' : AutoDrop.Ctx2) (s : AutoDrop.State) (b : AutoDrop.Stmt)
+  (h : AutoDrop.tcheck2 γ b.scope = some γ'') (hinv : AutoDrop.CtxInv γ s)
+  (ih :
+    ∀ (γ' γ2 : AutoDrop.Ctx2) (s' : AutoDrop.State),
+      AutoDrop.tcheck2 γ' b = some γ2 →
+        AutoDrop.CtxInv γ' s' → ∃ s'', AutoDrop.execB AutoDrop.freeReal s' b = Except.ok s'' ∧ AutoDrop.CtxInv γ2 s'') :
+  ∃ s', AutoDrop.execB AutoDrop.freeReal s b.scope = Except.ok s' ∧ AutoDrop.CtxInv γ'' s'
+AutoDrop.execB_preserves (P : AutoDrop.Stmt) (γ γ'' : AutoDrop.Ctx2) (s : AutoDrop.State) :
+  AutoDrop.tcheck2 γ P = some γ'' →
+    AutoDrop.CtxInv γ s → ∃ s', AutoDrop.execB AutoDrop.freeReal s P = Except.ok s' ∧ AutoDrop.CtxInv γ'' s'
 'AutoDrop.thm1a' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AutoDrop.thm1b' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AutoDrop.thm1d' depends on axioms: [propext, Classical.choice, Quot.sound]

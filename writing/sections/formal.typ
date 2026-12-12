@@ -113,6 +113,13 @@ for all P, gamma, gamma'', s,
   exists s', execB freeReal s P = ok s' /\ CtxInv gamma'' s'
 ```
 
+*Compiler-correspondence caveat.* The mechanized results establish
+properties of the specified abstract machine and its repair variants.
+They do not establish a refinement relation between that machine and
+the complete Nizam/Mantiq compiler. Consequently, Theorems 1 through 3
+demonstrate the formal behavior of the modeled ownership mechanisms,
+not end-to-end compiler correctness.
+
 `CtxInv` requires, among other clauses, that context entries and
 bindings agree on types and heap addresses; live drop-typed bindings
 are uniquely owned and not freed; consumed entries are moved or
@@ -126,10 +133,9 @@ assignment and scope. Because successful `ok` execution excludes all
 three constructors of `Viol`, the result covers double free, static
 free, and use of a freed address *within this fragment and under this
 invariant*. It is a general all-statements theorem for repair (b) in
-the core calculus, not merely a witness theorem. It does not establish
-correctness of a compiler translation into `Stmt`, recursive aggregate
-classification, absence of leaks, or safety of the full source
-language.
+the core calculus, not merely a witness theorem. Recursive aggregate
+classification, absence of leaks, and safety of the full source language
+remain outside its statement.
 
 #heading(level: 2)[Mechanization boundary and artifact checks] <formal-limits>
 

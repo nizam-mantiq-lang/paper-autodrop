@@ -92,6 +92,27 @@ def main():
     for group in dependencies:
         used = {item.strip() for item in group.split(",") if item.strip()}
         require(used <= allowed, f"unexpected Lean axioms: {sorted(used - allowed)}")
+    require("AutoDrop.thm2 (P" in proof, "Theorem 2 statement is missing from the #check audit")
+    require("AutoDrop.execB_preserves (P" in proof, "Theorem 3 statement is missing from the #check audit")
+
+    reproduction_path = DATA / "reproduction_r3.json"
+    if reproduction_path.exists():
+        reproduction = json.loads(reproduction_path.read_text())
+        require(reproduction["passed"] is True, "clean-clone reproduction did not pass")
+        require(reproduction["third_party_replication"] is False,
+                "clean-clone verification must not be labeled third-party replication")
+        checks = reproduction["checks"]
+        require(checks["corpus"]["classification_matches"] == 50,
+                "clean-clone corpus classifications differ")
+        require(checks["detectors"]["checks"] == 6 and checks["detectors"]["passed"],
+                "clean-clone detector outcomes differ")
+        require(checks["statistics"]["raw_rows"] == 96
+                and checks["statistics"]["table_regenerated_from_raw_trials"],
+                "clean-clone Table 5 was not regenerated from 96 trials")
+        require(checks["formal"]["theorem_source_matches_published"]
+                and checks["formal"]["passed"], "clean-clone Lean verification differs")
+        for evidence in reproduction["evidence"].values():
+            require((ROOT / evidence).is_file(), f"missing reproduction evidence: {evidence}")
 
     for path in (ROOT / "writing").rglob("*"):
         if path.suffix in (".typ", ".yml") and path.is_file():

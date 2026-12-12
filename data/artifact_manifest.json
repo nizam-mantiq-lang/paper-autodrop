@@ -111,9 +111,9 @@
       "sha256": "130045cb152d0f1828165e96a2b67cda8135495508f227596bfbe88742b9b241"
     },
     {
-      "bytes": 24359,
+      "bytes": 26320,
       "path": "data/formal_verification.txt",
-      "sha256": "1d57eb4b193d7481b55d75d81849fbf9415d19f110fe935e7e7a8d2ebd1e63ce"
+      "sha256": "b50a15a7ed734307b10ba0efba25f24447919d8e885e10dbb45f24a53b64834a"
     },
     {
       "bytes": 576,
@@ -736,14 +736,34 @@
       "sha256": "04875ab14f1f91b60dc1c18820135b01ca7b176e85e1402a2a20c0f866c14d08"
     },
     {
+      "bytes": 5204,
+      "path": "data/reproduction_r3.json",
+      "sha256": "b816a4248acfab3c4c1ffd20ec2c2bbf2b6a521f35465598f72a9260244a8edb"
+    },
+    {
+      "bytes": 42436,
+      "path": "data/reproduction_r3.log",
+      "sha256": "ed75273ee29abc15faf0836013a64bdb507d2fa83233740be7fbdd677b304d05"
+    },
+    {
+      "bytes": 893,
+      "path": "data/reproduction_r3_compilers.csv",
+      "sha256": "1bf89904e3ea97cf335faeb38bf84f077cc9cf166666dbfbeb8e64e44d12c582"
+    },
+    {
+      "bytes": 1411,
+      "path": "data/reproduction_r3_portstress.csv",
+      "sha256": "4f0318b37bc1624262fb0041ebf02d092f99c2d0f06efbdd03f9f0a85e0b4b13"
+    },
+    {
       "bytes": 20732,
       "path": "data/result_summary.json",
       "sha256": "cb8f6e30dd0c1bd416c9df7e693f9042dd5141c3b61f614ad9b445fa04f7b26c"
     },
     {
-      "bytes": 2935,
+      "bytes": 3213,
       "path": "code/README.md",
-      "sha256": "5b623c2063f018c8baf2ff3d33a977be769daf2cb5538d67e70982e4e6a448e3"
+      "sha256": "e7d6387342d56e1573a9446b1eacf45f88d58807fe0a8f9b06ebbb42372c4e84"
     },
     {
       "bytes": 366,
@@ -759,6 +779,11 @@
       "bytes": 2730,
       "path": "code/bootstrap_pinned.sh",
       "sha256": "e1a00a728c2040a9fc4d46922ad7d4e3745f9208591fb41e1b838e8b8ab51e48"
+    },
+    {
+      "bytes": 13186,
+      "path": "code/compare_reproduction.py",
+      "sha256": "5033a5ee7313bc43ffa4bd4788547ad68b73414ee815ac8f3f301f61dd67788c"
     },
     {
       "bytes": 2234,
@@ -801,9 +826,9 @@
       "sha256": "d0648b46ba82d2591799b8dd08301e2dd132820958552ee748c80e31ad70d830"
     },
     {
-      "bytes": 1427,
+      "bytes": 1642,
       "path": "code/formal/check.sh",
-      "sha256": "8d19c3bf9f78d9cf360be2249b31e6090c35ead80df0c054e7469eedecef1597"
+      "sha256": "b27c37d36f744417d83d25d0b2142ad265e3fade148dc4add6dbf4a3a206330a"
     },
     {
       "bytes": 2033,
@@ -811,9 +836,9 @@
       "sha256": "b2a95d286113f68cddaa9f08764bc50788842f8390c65130578e3b3691ba2e21"
     },
     {
-      "bytes": 8909,
+      "bytes": 8947,
       "path": "code/generate_results.py",
-      "sha256": "a65890099f78655c6b125c359c6bd81297adc521b0fa4846ebaa04ae774d27c7"
+      "sha256": "d4629457823784572923c1aa1ccaf7d803f7b8c36eba31fbc50fdcafdd575264"
     },
     {
       "bytes": 924,
@@ -861,9 +886,9 @@
       "sha256": "29efb09bf6bc729c6d9cb6475500d022d1952216e08610d34f00f7b26d8cf86f"
     },
     {
-      "bytes": 6148,
+      "bytes": 7580,
       "path": "code/validate_artifacts.py",
-      "sha256": "aaebecb2670cc3e996e829d3a786ccb71059ea009eb3d4c82eee23d4e3e848ef"
+      "sha256": "e7654149f449c72d4e31128d387f6937f9291513f6cfd1f57879aeeec275d016"
     },
     {
       "bytes": 1188,
@@ -876,19 +901,24 @@
       "sha256": "907bd4a854f275182b3cd2788e5d609598ee96864b77542de5f8ec43d525a1dd"
     },
     {
-      "bytes": 349847,
+      "bytes": 703,
+      "path": "writing/generated/reproduction.typ",
+      "sha256": "04a5b652877ff2363a284a98be7cf7a6f981a4d0a9d565c5a5db1e7cd0d7cd49"
+    },
+    {
+      "bytes": 373904,
       "path": "writing/main.pdf",
-      "sha256": "44411aca55c8487cbb1b5bcdcee265f7b27d2b01784e5ec162674e7ba601faab"
+      "sha256": "183a7014b581f28b6533d359b06c3eb0c3eb2646a702efb3da463230b3d29c95"
     },
     {
       "bytes": 1405,
       "path": "writing/main.typ",
-      "sha256": "814cbe9646ad558d9b9c13630b3903c05e2b74a1af565345eee8a06d9f8ac68d"
+      "sha256": "903b945cc25c0e1cc102daa5efecf7ee3f5d49ffcb6eb7cd2f429ab8d3e5aa7e"
     },
     {
-      "bytes": 7423,
+      "bytes": 8398,
       "path": "writing/refs.yml",
-      "sha256": "4488bbcbfd38e36eb76738676b7576e9960970ccb36d63d80758b6ebd2721a9a"
+      "sha256": "8575d5f4e2895268b503f062b550f2c218d38cbdb472e5ea3d407c39fdb20e31"
     },
     {
       "bytes": 2079,
@@ -896,9 +926,9 @@
       "sha256": "7332f3d51ccb56b1e5225a1132613ef9b68a995af89c944921d856353372fed6"
     },
     {
-      "bytes": 8955,
+      "bytes": 10795,
       "path": "writing/sections/artifact.typ",
-      "sha256": "7b0483451332b3fefe55c4372d0abaa395821e16fe6e00ce3a43d1ad9172e97b"
+      "sha256": "ea135319282263669bbecc3e087d34eb515888a5b82e3827ade8056c9f88a813"
     },
     {
       "bytes": 4033,
@@ -911,9 +941,9 @@
       "sha256": "bd18d337c3fd67f573868e7f993ca9cfae993036568e8d7b1aba9a0efb824c2e"
     },
     {
-      "bytes": 2209,
+      "bytes": 2453,
       "path": "writing/sections/conclusion.typ",
-      "sha256": "c8adc54a9983d0396bdd1b246db4cc5a0f2d489e1bf9b07a0ebf97464dd2afe8"
+      "sha256": "fef0197dd952bb9f7a669154c887b912d895c1cbdc54ba781ffe886d5c2423b5"
     },
     {
       "bytes": 6443,
@@ -921,14 +951,14 @@
       "sha256": "a0c945c8957e3253e216521c95349267c9c20d60c3ca87e9414218fe881051eb"
     },
     {
-      "bytes": 9857,
+      "bytes": 10951,
       "path": "writing/sections/eval.typ",
-      "sha256": "de0e397891c2b6669832952519e384bc50c8ca20d812ae98ab3401bd28db388c"
+      "sha256": "bce8046631da04967053a9c0919f5e27723d9e981f768eba888a7181e113ae56"
     },
     {
-      "bytes": 8026,
+      "bytes": 8367,
       "path": "writing/sections/formal.typ",
-      "sha256": "ca41a75551897896737d09b159ab6d28d0ea702a2a0f6dbe84ce5f1ce46ea8cf"
+      "sha256": "5639c0bf685319316c2a9c72c4bf46de104f622dbc5a6430e67c92125c767997"
     },
     {
       "bytes": 4988,
@@ -936,14 +966,14 @@
       "sha256": "ad39bd314f35eee8bbdf94c7138d9029e2c4a1971a3c1b75a4782f680dc94c9e"
     },
     {
-      "bytes": 5465,
+      "bytes": 6068,
       "path": "writing/sections/related.typ",
-      "sha256": "c89ae65046006c31dd2a7d655a0b31e6529dc5020f4f3b6121785dc02d2db321"
+      "sha256": "466e952df01708c0c1d6a886ff2ac010493d7fa8d221573d3c4b55798257d4b0"
     },
     {
-      "bytes": 6502,
+      "bytes": 6691,
       "path": "writing/sections/repairs.typ",
-      "sha256": "33558b764f3cb4194d86f8ec94446d4d08a2cffd9817b1b3d8864033d6ea4853"
+      "sha256": "4424aeb02d40eedf78f987cb2875836dc329712490d54db73079354bbc7bb90b"
     },
     {
       "bytes": 4357,
@@ -966,9 +996,19 @@
       "sha256": "58886d5feb4d45fcd4de0509e158941ae4d7e5d99b2b0d79fdb5e1f69af95170"
     },
     {
-      "bytes": 6716,
+      "bytes": 1925,
+      "path": "notes/reproduction-r3.md",
+      "sha256": "b44fe8dc59579ec54e61b9ba0855a6d057e2269774f72245d3badbe8c3e716cf"
+    },
+    {
+      "bytes": 6824,
       "path": "notes/research-report-revision.md",
-      "sha256": "b6c06d0c9a6e469ac8d5785e48bff767755d3f7744cb576a5d4e01482fa7b88c"
+      "sha256": "4bdaf70ccd03a341953a4553a140c7009a1aa4bdcd6f173b1c18fed1e981c3d0"
+    },
+    {
+      "bytes": 4384,
+      "path": "notes/revision-r3.md",
+      "sha256": "8a72a5e2fac40947aec3fcb6f35d6ae0dee8e4ec18982e5de08909f2abfa92bc"
     }
   ],
   "compilers": [
@@ -1014,6 +1054,6 @@
       "version": "Nizam Self-Hosting Compiler v0.2.0"
     }
   ],
-  "generated_at": "2026-12-12T10:07:27.837406+01:00",
+  "generated_at": "2026-12-12T12:18:46.818854+01:00",
   "schema_version": 1
 }

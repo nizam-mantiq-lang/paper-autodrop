@@ -9,6 +9,15 @@ mkdir -p "$ROOT/data" /tmp/opencode
 cp "$HERE/Calculus.lean" "$TMP"
 cat >> "$TMP" <<'EOF'
 
+#check AutoDrop.thm1a
+#check AutoDrop.thm1b
+#check AutoDrop.thm1d
+#check AutoDrop.thm1c
+#check AutoDrop.thm2
+#check AutoDrop.thmC_p1_two_owners
+#check AutoDrop.execB_preserves_scope
+#check AutoDrop.execB_preserves
+
 #print axioms AutoDrop.thm1a
 #print axioms AutoDrop.thm1b
 #print axioms AutoDrop.thm1d

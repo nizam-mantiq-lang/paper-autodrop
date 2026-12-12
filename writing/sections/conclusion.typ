@@ -15,7 +15,10 @@ harness, with p4's result dependent on its arena-guard stub. Leak mode
 masks those failures but retains allocations and can still produce
 LSan reports. The targeted p4/p5 repairs at `07ef273` remove the two
 invalid-free outcomes in this harness, while p2 and p3 leak reports
-remain.
+remain. These shipped changes are targeted, not complete implementations
+of the general repair columns: p4 is a literal-construction copy repair,
+p5 is a narrow alias-return argument-move rule, and repair (b) is the
+broader modeled deep-copy strategy.
 
 One hand-crafted mutation is not detected by the four selected general
 test files or the tested self-compilation path, but is detected by the

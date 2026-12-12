@@ -41,8 +41,9 @@ The subject's NLL machinery already has CFG-point liveness, loans, and
 field-projection borrows. A proposed repair could make a by-value
 aggregate read create a *loan* on its source rather than a fresh owner.
 The source's drop would need to be constrained while that loan is
-live. Polonius's origin-as-loan-set formulation and its recent Core MIR
-soundness proof are relevant prior art, but they do not prove this
+live. Polonius's origin-as-loan-set formulation and the recent arXiv
+preprint's Core MIR soundness proof are relevant prior art, but they
+do not prove this
 extension of the subject language correct @polonius-book @wu-polonius.
 
 In the core model, this rule closes p1 and p5 and leaves p4 open,
@@ -75,9 +76,11 @@ storage: construction acquires a reference, drop releases one, and the
 last release frees. The model gives static storage a permanent
 interning-table reference so its count cannot reach zero. C++'s
 resource acquisition is initialization (RAII) and shared-ownership
-idioms are relevant design background, although
-C++ does not generally enforce safe ownership statically
-@stroustrup-cpp @jung-rustbelt.
+idioms are relevant design background. The C++ specification
+distinguishes `shared_ptr`, whose last owner releases the managed
+resource, from exclusively owning, noncopyable `unique_ptr`
+@cpp-shared-ptr @cpp-unique-ptr. C++ does not generally enforce safe
+ownership statically @stroustrup-cpp @jung-rustbelt.
 
 All three witnesses and the control pass in this model, and separate
 lemmas check that an aggregate read retains the shared address and

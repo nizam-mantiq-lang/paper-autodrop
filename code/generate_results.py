@@ -43,8 +43,8 @@ def by_probe(name):
     return result
 
 
-def raw_text(row):
-    path = ROOT / row["raw_output"]
+def raw_text(row, root=None):
+    path = (root or ROOT) / row["raw_output"]
     return path.read_text(errors="replace") if path.exists() else ""
 
 
@@ -60,9 +60,9 @@ def leak_bytes(text):
     return None
 
 
-def classification(row):
+def classification(row, root=None):
     code = row["exit"]
-    text = raw_text(row)
+    text = raw_text(row, root)
     if code == "0":
         return {"kind": "clean", "leaked_bytes": 0, "cell": "0, clean"}
     if code.startswith("BUILD-FAIL"):

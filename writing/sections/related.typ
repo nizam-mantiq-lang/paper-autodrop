@@ -13,11 +13,13 @@ of either Rust safety theorem and do not establish a completeness
 boundary for Rust's mechanisms.
 
 The Aliasing XOR Mutability (AXM) discipline permits aliasing or
-mutability under the rules of the modeled borrowing semantics. Wu,
-Wang, and Chen formalize Polonius for Core MIR and prove that accepted
+mutability under the rules of the modeled borrowing semantics. A 2026
+arXiv preprint by Wu, Wang, and Chen reports a CompCert-mechanized
+formalization of Polonius for Core MIR and a proof that accepted
 programs do not access invalid references in that model @wu-polonius.
-This is temporal safety for a specified core, not a blanket proof of
-all Rust programs, freedom from leaks, or correctness of the subject
+I cite it as recent preprint evidence, not as peer-reviewed consensus.
+Its scope is temporal safety for a specified core, not a blanket proof
+of all Rust programs, freedom from leaks, or correctness of the subject
 compiler's NLL implementation.
 
 Rust also has destructor-specific static checks. The Rustonomicon
@@ -35,17 +37,21 @@ sets of loans; it is not simply a synonym for NLL or an OOPSLA 2020
 result @polonius-book. Our proposed repair (a) borrows this conceptual
 vocabulary, but the subject's consumption flags and the model's
 scope-swept `loan` marker do not implement Polonius's analysis. The
-recent Core MIR proof therefore provides context, not evidence for the
-subject extension.
+recent preprint's Core MIR proof therefore provides context, not
+evidence for the subject extension.
 
 *C++ resource management.* C++'s RAII tradition ties resource release
-to object lifetime @stroustrup-cpp. RustBelt contrasts such ownership
+to object lifetime @stroustrup-cpp. More directly for our comparison,
+the C++ working draft specifies `shared_ptr` as shared ownership in
+which the last owner releases the managed resource, while `unique_ptr`
+represents exclusive ownership and is not copyable
+@cpp-shared-ptr @cpp-unique-ptr. RustBelt contrasts such ownership
 idioms with a type system that can enforce stronger guarantees
 @jung-rustbelt. This motivates our distinction between destructor
 *presence* and destructor *ownership*: running deterministic drop glue
-does not establish that its target is uniquely owned. Field reference
-counting is one possible shared-ownership design, but our evaluation
-does not measure a C++ smart-pointer implementation.
+does not establish whether its target is shared or uniquely owned. Our
+repair (c) is only a small model of shared-owner reference counting,
+not an evaluation of a C++ smart-pointer implementation.
 
 *Hylo and mutable value semantics.* The Val object model emphasizes
 independent values and restricted access through parameters
@@ -80,11 +86,14 @@ do not support a claim that all Rust safety problems require unsafe
 code in every context, or that leaks and dangling pointers are the
 same property.
 
-*Mutation and sanitizer methods.* Mutation testing evaluates detectors
-by introducing faults and checking which mutants they kill
-@jia-harman-mutation. Our one hand-crafted M01 mutation follows that
-method but cannot support a broad adequacy estimate. ASan supplies
-address-error diagnostics and LSan supplies leak reports
+*Mutation, compiler testing, and sanitizers.* Mutation testing evaluates
+detectors by introducing faults and checking which mutants they kill
+@jia-harman-mutation. Csmith's randomized differential testing shows a
+complementary way to find crashes and wrong-code defects in compilers
+@yang-csmith. Our hand-authored mechanism probe is targeted evidence,
+not a substitute for a generated compiler-testing campaign or a broad
+adequacy estimate. ASan supplies address-error diagnostics and LSan
+supplies leak reports
 @serebryany-asan @clang-lsan. Sanitizer findings remain specific to the
 executed harness and allocator configuration; they are not proofs of
 universal safety or universal defect absence.

@@ -49,6 +49,10 @@ suite. That run is not used for the paper's M01 claim.
 - `validate_artifacts.py`: checks corpus differentials, detector counts,
   all 96 timing rows, recomputed statistics, raw logs, proof axioms,
   RQ labels, and forbidden characters.
+- `compare_reproduction.py`: compares a fresh public clone with the
+  published artifact, checks sanitizer classifications and detector
+  outcomes, regenerates Table 5, verifies theorem-source identity, and
+  writes `data/reproduction_r3*` plus Appendix A.5's comparison table.
 - `generate_manifest.py`: writes full source revisions and SHA-256
   artifact checksums to `data/artifact_manifest.json`.
 

@@ -126,8 +126,8 @@ before compiling the paper.
 #heading(level: 2, numbering: none)[A.4. Formal and interpretation checks] <artifact-checks>
 
 #link("https://github.com/nizam-mantiq-lang/paper-autodrop/blob/master/code/formal/check.sh")[`code/formal/check.sh`]
-recompiles the calculus, rejects proof placeholders, and records axiom
-dependencies in the public
+recompiles the calculus, rejects proof placeholders, records the principal
+theorem statements with `#check`, and records axiom dependencies in the public
 #link("https://github.com/nizam-mantiq-lang/paper-autodrop/blob/master/data/formal_verification.txt")[Lean verification log].
 The reported dependencies are only `propext`, `Classical.choice`, and
 `Quot.sound` where required. The validator independently checks the
@@ -142,3 +142,32 @@ causation is not inferred from leak presence. The benchmark's explicit
 clone is a repair-(b) proxy. Formal claims are limited to the checked-in
 calculus and its stated initial invariants. These distinctions are part
 of the artifact contract, not optional reading.
+
+#heading(level: 2, numbering: none)[A.5. Clean-clone reproduction check] <reproduction-verification>
+
+To test the published artifact rather than only its documentation, a
+fresh public clone of r2 commit `f099728` was built with new compiler
+worktrees. The run matched all 50 sanitizer failure classifications and
+all six general-detector outcomes, regenerated @portstress-table from all 96 raw
+timing rows, matched the Lean theorem source, and passed the complete
+artifact validator. The public evidence is the
+#link("https://github.com/nizam-mantiq-lang/paper-autodrop/blob/master/data/reproduction_r3.json")[machine-readable reproduction record],
+#link("https://github.com/nizam-mantiq-lang/paper-autodrop/blob/master/data/reproduction_r3.log")[full execution log],
+and
+#link("https://github.com/nizam-mantiq-lang/paper-autodrop/blob/master/data/reproduction_r3_compilers.csv")[rebuilt compiler identities].
+The fresh timing summary is also available as
+#link("https://github.com/nizam-mantiq-lang/paper-autodrop/blob/master/data/reproduction_r3_portstress.csv")[`data/reproduction_r3_portstress.csv`].
+
+#include "../generated/reproduction.typ"
+
+@reproduction-table compares the published and fresh-clone medians. It
+is not a requirement that wall-clock values be identical. The rebuilt
+fixed compiler has a different SHA-256 hash from the original, recorded
+in the comparison artifact, so bit-for-bit compiler determinism is not
+claimed. Source revisions and the Lean theorem source do match.
+
+This verification was run by the author on the same host. It is a
+clean-clone reproduction check, not independent third-party replication
+or evidence from independent hardware. Independent execution by another
+researcher remains a submission-readiness check, not a result claimed
+here.

@@ -24,7 +24,7 @@
   #text(size: 11pt)[#authors]
 
   #v(0.2em)
-  #text(size: 9pt, fill: luma(100))[Draft #draft. Baseline corpus: mantiq `91a43d2`.\ Repairs and portstress: `07ef273`. Revision r2; public artifact appendix included.]
+  #text(size: 9pt, fill: luma(100))[Draft #draft. Baseline corpus: mantiq `91a43d2`.\ Repairs and portstress: `07ef273`. Revision r3; public artifact appendix included.]
 ]
 
 #v(1em)

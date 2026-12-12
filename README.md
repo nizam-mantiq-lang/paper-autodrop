@@ -1,5 +1,7 @@
 # Who Owns This Buffer?
 
+**Revision r3, dated 2026-12-12.**
+
 Research paper and artifact for *Who Owns This Buffer? A Failure Study
 of Shallow Aliases and Automatic Drop in a Self-Hosted Compiler*.
 
@@ -12,6 +14,8 @@ of Shallow Aliases and Automatic Drop in a Self-Hosted Compiler*.
 - [Lean verification log](https://github.com/nizam-mantiq-lang/paper-autodrop/blob/master/data/formal_verification.txt)
 - [Artifact manifest](https://github.com/nizam-mantiq-lang/paper-autodrop/blob/master/data/artifact_manifest.json)
 - [Reproduction scripts](https://github.com/nizam-mantiq-lang/paper-autodrop/tree/master/code)
+- [Clean-clone reproduction record](https://github.com/nizam-mantiq-lang/paper-autodrop/blob/master/data/reproduction_r3.json)
+- [Clean-clone execution log](https://github.com/nizam-mantiq-lang/paper-autodrop/blob/master/data/reproduction_r3.log)
 
 The study concerns ownership and automatic destruction in Nizam/Mantiq.
 It does not claim that affine types or scope-based drop are unsound in

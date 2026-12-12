@@ -4,6 +4,7 @@
 
 # Scratch
 *.log
+!data/reproduction_r3.log
 *.csv.bak
 __pycache__/
 *.py[cod]

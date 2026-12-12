@@ -40,7 +40,11 @@ in the CSV schema, and the same checked-in probe can reproduce both.
 
 The workloads are deterministic and use no random inputs or random
 seed. Corpus runs are single diagnostic replays, not timing samples.
-The portstress protocol is described separately in @rq4.
+The portstress protocol is described separately in @rq4. An author-run
+fresh public clone reproduced all 50 sanitizer classifications and all
+six detector outcomes, and regenerated @portstress-table from its raw trials;
+#link(<reproduction-verification>)[Appendix A.5] gives the comparison.
+That is same-host clean-clone verification, not third-party replication.
 
 #heading(level: 2)[RQ1: Which probe failures remain at the baseline revision?] <rq1>
 
@@ -154,12 +158,26 @@ mean, sample standard deviation, minimum, and maximum in
 @portstress-table reports both central tendency and variability, with
 paired baselines for every ratio and `.text` delta. The clone proxy's
 cost is substantially larger than the allocator-only comparison in
-this workload. The leak-plus-clone configuration performs 819,200
-explicit clones without reclaiming them during execution, but no heap
-profile or allocation-latency trace was collected. I therefore do not
-claim that allocator pressure caused the observed ratio. Binary and
-`.text` sizes are measurements of one linked artifact per configuration,
-not a rebuild distribution, so we do not call their differences noise.
+this workload. These are *end-to-end configuration ratios*, not an
+isolated measurement of deep-copy semantics. They combine at least four
+effects: explicit copy work and memory traffic; allocation and allocator
+metadata costs; reclamation behavior and working-set growth; and process
+startup, dynamic linking, and final-output overhead. Shared startup cost
+can dampen a ratio, while allocator behavior can increase or decrease
+it. The real-free baseline's lower median in this sample also cautions
+against assuming that a no-op free must be faster in every
+configuration.
+
+The leak-plus-clone configuration performs 819,200 explicit clones
+without reclaiming them during execution, but no heap profile or
+allocation-latency trace was collected. I therefore do not claim that
+allocator pressure, or copying alone, caused the observed ratios. The
+standard deviations describe dispersion among these 21 trials on this
+host. They are not between-machine variances, confidence intervals for
+other workloads, or evidence of general performance stability. Binary
+and `.text` sizes are measurements of one linked artifact per
+configuration, not a rebuild distribution, so we do not call their
+differences noise.
 
 Repair (a)'s broad form is a language-semantics change and repair (c)
 requires a runtime ABI design; neither has a defensible runtime number

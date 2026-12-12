@@ -1,0 +1,146 @@
+{
+  "checked_at": "2026-12-12T12:05:58.182637+01:00",
+  "checks": {
+    "artifact_validator": {
+      "passed": true
+    },
+    "bootstrap_and_canary": {
+      "byte_identical_compiler": false,
+      "detail": "fresh clean, M01, and fixed worktrees completed the two-generation bootstrap",
+      "passed": true,
+      "published_fixed_compiler_sha256": "d0121df41cfb968e6c7275a7481a4333f61e5f0fbcc7b05d584bb146da626a20",
+      "reproduced_fixed_compiler_sha256": "68a443c5c8ec2086a641a682600a32bfb4f1e34b4b92e2c39d6020efbe115975",
+      "source_revisions_match": true
+    },
+    "corpus": {
+      "classification_cells": 50,
+      "classification_differences": [],
+      "classification_matches": 50,
+      "comparison_rule": "failure kinds must match; leak byte totals are reported but need not be identical",
+      "configurations": 10,
+      "leak_size_differences": [],
+      "passed": true
+    },
+    "detectors": {
+      "checks": 6,
+      "differences": [],
+      "passed": true
+    },
+    "formal": {
+      "axiom_reports": 21,
+      "passed": true,
+      "proof_placeholders": 0,
+      "theorem_source_matches_published": true,
+      "unexpected_axioms": []
+    },
+    "statistics": {
+      "comparison_rule": "all 96 rows and table statistics must be internally consistent; wall-clock equality is not expected",
+      "passed": true,
+      "published": {
+        "leak": {
+          "compiler_sha256": "d0121df41cfb968e6c7275a7481a4333f61e5f0fbcc7b05d584bb146da626a20",
+          "max_ms": 10.260655,
+          "mean_ms": 7.6670240949999995,
+          "median_ms": 7.22116,
+          "min_ms": 6.789235,
+          "runs": 21,
+          "sample_stdev_ms": 1.071086645,
+          "warmups": 3
+        },
+        "leak_deep": {
+          "compiler_sha256": "d0121df41cfb968e6c7275a7481a4333f61e5f0fbcc7b05d584bb146da626a20",
+          "max_ms": 80.639171,
+          "mean_ms": 65.689117381,
+          "median_ms": 62.540409,
+          "min_ms": 61.391954,
+          "runs": 21,
+          "sample_stdev_ms": 4.970474316,
+          "warmups": 3
+        },
+        "rf": {
+          "compiler_sha256": "d0121df41cfb968e6c7275a7481a4333f61e5f0fbcc7b05d584bb146da626a20",
+          "max_ms": 7.633867,
+          "mean_ms": 5.841387571,
+          "median_ms": 5.364217,
+          "min_ms": 4.927705,
+          "runs": 21,
+          "sample_stdev_ms": 0.924615437,
+          "warmups": 3
+        },
+        "rf_deep": {
+          "compiler_sha256": "d0121df41cfb968e6c7275a7481a4333f61e5f0fbcc7b05d584bb146da626a20",
+          "max_ms": 35.799633,
+          "mean_ms": 30.716060048,
+          "median_ms": 29.901409,
+          "min_ms": 29.031245,
+          "runs": 21,
+          "sample_stdev_ms": 2.1346386660000003,
+          "warmups": 3
+        }
+      },
+      "raw_rows": 96,
+      "reproduced": {
+        "leak": {
+          "compiler_sha256": "68a443c5c8ec2086a641a682600a32bfb4f1e34b4b92e2c39d6020efbe115975",
+          "max_ms": 9.925761,
+          "mean_ms": 7.622061286,
+          "median_ms": 7.332204,
+          "min_ms": 6.799042,
+          "runs": 21,
+          "sample_stdev_ms": 0.87065225,
+          "warmups": 3
+        },
+        "leak_deep": {
+          "compiler_sha256": "68a443c5c8ec2086a641a682600a32bfb4f1e34b4b92e2c39d6020efbe115975",
+          "max_ms": 68.075607,
+          "mean_ms": 63.68341119,
+          "median_ms": 62.057538,
+          "min_ms": 60.314409,
+          "runs": 21,
+          "sample_stdev_ms": 3.048731441,
+          "warmups": 3
+        },
+        "rf": {
+          "compiler_sha256": "68a443c5c8ec2086a641a682600a32bfb4f1e34b4b92e2c39d6020efbe115975",
+          "max_ms": 8.026096,
+          "mean_ms": 6.097172238,
+          "median_ms": 5.594245,
+          "min_ms": 5.264569,
+          "runs": 21,
+          "sample_stdev_ms": 0.897085666,
+          "warmups": 3
+        },
+        "rf_deep": {
+          "compiler_sha256": "68a443c5c8ec2086a641a682600a32bfb4f1e34b4b92e2c39d6020efbe115975",
+          "max_ms": 46.878636,
+          "mean_ms": 31.764596286,
+          "median_ms": 29.782963,
+          "min_ms": 28.945553,
+          "runs": 21,
+          "sample_stdev_ms": 4.468407033,
+          "warmups": 3
+        }
+      },
+      "table_regenerated_from_raw_trials": true
+    }
+  },
+  "evidence": {
+    "full_log": "data/reproduction_r3.log",
+    "reproduced_compilers": "data/reproduction_r3_compilers.csv",
+    "reproduced_portstress": "data/reproduction_r3_portstress.csv"
+  },
+  "limitations": [
+    "This is not independent third-party or different-hardware replication.",
+    "Wall-clock values and allocator-specific leak totals may differ between runs.",
+    "The rebuilt fixed compiler hash differs across worktree paths, so byte-identical compiler builds are not claimed.",
+    "The clean-clone run verifies the published r2 artifact; r3 records that verification and does not alter its evidence."
+  ],
+  "passed": true,
+  "schema_version": 1,
+  "source": {
+    "commit": "f0997281649d8bc9c080a65db176612f27d1f156",
+    "repository": "https://github.com/nizam-mantiq-lang/paper-autodrop"
+  },
+  "third_party_replication": false,
+  "verification_type": "author-run fresh public clone with fresh compiler worktrees on the same host"
+}
