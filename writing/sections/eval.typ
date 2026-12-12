@@ -40,12 +40,16 @@ in the CSV schema, and the same checked-in probe can reproduce both.
 
 The workloads are deterministic and use no random inputs or random
 seed. Corpus runs are single diagnostic replays, not timing samples.
-The portstress protocol is described separately in @rq4. An author-run
-fresh public clone reproduced all 50 corpus classifications across plain
-and sanitizer configurations and all six detector outcomes, and
-regenerated @portstress-table from its raw trials;
-#link(<reproduction-verification>)[Appendix A.5] gives the comparison.
-That is same-host clean-clone verification, not third-party replication.
+The portstress protocol is described separately in @rq4. Verification
+has two explicit revision boundaries. The r2 experimental artifact at
+`f099728` was reproduced first. The actual r3 driver at `b63e88c` was
+then executed in a second fresh public clone. Both runs matched all 50
+corpus classifications across plain and sanitizer configurations and all
+six detector outcomes, regenerated @portstress-table from raw trials,
+and compiled the manuscript PDF. Later commits add raw-evidence exports
+and editorial clarifications without changing the corpus outcomes,
+benchmark data, or Lean theorem source. #link(<reproduction-verification>)[Appendix A.5]
+distinguishes these checks from independent third-party replication.
 
 #heading(level: 2)[RQ1: Which probe failures remain at the baseline revision?] <rq1>
 
@@ -85,8 +89,10 @@ The targeted detector harness builds and runs
 `test_borrowck.nz`, `test_nll_borrowck.nz`,
 `test_cfg_loops_nll.nz`, and `test_cfg_branch_disjoint.nz` under M01.
 It then builds the compiler with M01 and uses that self-built compiler
-on `test_borrowck.nz`. Per-file build logs, run logs, exit codes, and
-binary hashes are in `data/mutation_m01_*.csv` and
+on `test_borrowck.nz`. Thus the six general-detector outcomes are the
+four test files, successful M01 self-compilation, and the self-built
+compiler's build and run of `test_borrowck.nz`. Per-file build logs, run
+logs, exit codes, and binary hashes are in `data/mutation_m01_*.csv` and
 `data/raw/detectors/`. The selected general detectors do not kill M01.
 
 The real-free differential probe does kill it: p1 is clean in the

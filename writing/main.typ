@@ -5,12 +5,12 @@
 // cross-references remain venue-independent.
 
 #let title = "Who Owns This Buffer? A Failure Study of Shallow Aliases and Automatic Drop in a Self-Hosted Compiler"
-#let authors = [Its Red X]
+#let authors = [Ahmad Muhammad Bashir]
 #let draft = datetime.today().display("[year]-[month]-[day]")
 
 #set document(
   title: title,
-  author: "itsredx",
+  author: "Ahmad Muhammad Bashir",
 )
 
 #set page(paper: "us-letter", margin: 1in)

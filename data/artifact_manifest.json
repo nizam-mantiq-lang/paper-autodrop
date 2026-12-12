@@ -2266,9 +2266,9 @@
       "sha256": "e1a00a728c2040a9fc4d46922ad7d4e3745f9208591fb41e1b838e8b8ab51e48"
     },
     {
-      "bytes": 14003,
+      "bytes": 14389,
       "path": "code/compare_reproduction.py",
-      "sha256": "b6143c698955d77803751e867c5d13cc46633e42b960c90c13c21c8d78d897a6"
+      "sha256": "8fbaffe554810f118333496f39ddb933150d4d91f78e5b23c5e002a601e94974"
     },
     {
       "bytes": 2234,
@@ -2401,14 +2401,14 @@
       "sha256": "8ca3badfc9f91e99a579f1256b9baabeaa1bb5b2ed1d15066a9d83112d3ee8a6"
     },
     {
-      "bytes": 380026,
+      "bytes": 385485,
       "path": "writing/main.pdf",
-      "sha256": "76a909cbf8d6670bc6c6ef5577fea7c4cff7f2f1a57b864a04ccb91967164b4d"
+      "sha256": "9ef57c3e12ba14870d87eacdcfb64e1a8346d12af0de3e247e3730135d3875aa"
     },
     {
-      "bytes": 1405,
+      "bytes": 1431,
       "path": "writing/main.typ",
-      "sha256": "903b945cc25c0e1cc102daa5efecf7ee3f5d49ffcb6eb7cd2f429ab8d3e5aa7e"
+      "sha256": "31bb73373775fbae1443c52cd5aa6ac65d2165bc61cb3e4cef6c9be7c1ad5dbb"
     },
     {
       "bytes": 8398,
@@ -2416,14 +2416,14 @@
       "sha256": "8575d5f4e2895268b503f062b550f2c218d38cbdb472e5ea3d407c39fdb20e31"
     },
     {
-      "bytes": 2079,
+      "bytes": 2080,
       "path": "writing/sections/abstract.typ",
-      "sha256": "7332f3d51ccb56b1e5225a1132613ef9b68a995af89c944921d856353372fed6"
+      "sha256": "60bc9c55d39862402077e4d2bb1b229782d6983a872a46e581f91f44beb980a0"
     },
     {
-      "bytes": 12621,
+      "bytes": 13497,
       "path": "writing/sections/artifact.typ",
-      "sha256": "2e1a65752af294dd4f31fae1c6d2ac9276b276ce4fc6b2eddc96f8e3b841e3f0"
+      "sha256": "8e4dffbdbe931261002c5c4aa719e8d33d387aa2773cb521a5a0136630dc872c"
     },
     {
       "bytes": 4033,
@@ -2431,9 +2431,9 @@
       "sha256": "f0f3231eb35c4d02b239c53b7b577e12f73b789a89f88cf64fde9f3bb2bbec39"
     },
     {
-      "bytes": 3361,
+      "bytes": 3360,
       "path": "writing/sections/casestudy.typ",
-      "sha256": "bd18d337c3fd67f573868e7f993ca9cfae993036568e8d7b1aba9a0efb824c2e"
+      "sha256": "abc5cf6061ab3ded11fd6340e7da37312bc81bc6e1ac6418b8cffd13fd88fcc2"
     },
     {
       "bytes": 2453,
@@ -2441,14 +2441,14 @@
       "sha256": "fef0197dd952bb9f7a669154c887b912d895c1cbdc54ba781ffe886d5c2423b5"
     },
     {
-      "bytes": 6443,
+      "bytes": 6475,
       "path": "writing/sections/discussion.typ",
-      "sha256": "a0c945c8957e3253e216521c95349267c9c20d60c3ca87e9414218fe881051eb"
+      "sha256": "b275d8eebb0ad039c101b7bb282ebd364e60623ce584a2c84f7c6cbef4459ff4"
     },
     {
-      "bytes": 10990,
+      "bytes": 11472,
       "path": "writing/sections/eval.typ",
-      "sha256": "ae54eaaea1c674b1660403235fbdf07995b1e03ad574665aea0ef600393efde2"
+      "sha256": "93d9cef2369b37eefc1e32b435bf1ad0e453da6922135255273fc1fb5052dda9"
     },
     {
       "bytes": 8367,
@@ -2456,9 +2456,9 @@
       "sha256": "5639c0bf685319316c2a9c72c4bf46de104f622dbc5a6430e67c92125c767997"
     },
     {
-      "bytes": 4988,
+      "bytes": 4989,
       "path": "writing/sections/intro.typ",
-      "sha256": "ad39bd314f35eee8bbdf94c7138d9029e2c4a1971a3c1b75a4782f680dc94c9e"
+      "sha256": "8ecd1b9a1f2bf7f9426044e8d9d9c376f31e70ea615a5adb76e457f700556671"
     },
     {
       "bytes": 6068,
@@ -2471,9 +2471,9 @@
       "sha256": "4424aeb02d40eedf78f987cb2875836dc329712490d54db73079354bbc7bb90b"
     },
     {
-      "bytes": 4357,
+      "bytes": 4352,
       "path": "writing/sections/taxonomy.typ",
-      "sha256": "64dead7ce931c5229169cf6f6d3dc54b60dbc93091841fa2fe52d0f1beb87b25"
+      "sha256": "3879cfc2c35d326a22f0be35a212e1d65860760a365b432a51d01157b321eb5a"
     },
     {
       "bytes": 3784,
@@ -2491,9 +2491,9 @@
       "sha256": "58886d5feb4d45fcd4de0509e158941ae4d7e5d99b2b0d79fdb5e1f69af95170"
     },
     {
-      "bytes": 2075,
+      "bytes": 2326,
       "path": "notes/reproduction-r3.md",
-      "sha256": "c6ec7cca4d5bd44a8258c1859f8c838b7dd099800556ca21d2ad7ebf73168e22"
+      "sha256": "f8db1c021e7a8d3e42fdb2368c8280bd7bc653dfd54cefca7b2b7de00e2bea47"
     },
     {
       "bytes": 6824,
@@ -2501,9 +2501,9 @@
       "sha256": "4bdaf70ccd03a341953a4553a140c7009a1aa4bdcd6f173b1c18fed1e981c3d0"
     },
     {
-      "bytes": 5080,
+      "bytes": 5139,
       "path": "notes/revision-r3.md",
-      "sha256": "6920622dbc280873247f1cb40621b871c3ab6246f6babd7ad2df14683642e08c"
+      "sha256": "a3ab533d4ef641937465d303a42436dd3b3371e1aa88db93367d69cc5bc2a7ff"
     }
   ],
   "compilers": [
@@ -2549,6 +2549,6 @@
       "version": "Nizam Self-Hosting Compiler v0.2.0"
     }
   ],
-  "generated_at": "2026-12-12T13:18:51.948336+01:00",
+  "generated_at": "2026-12-12T20:25:14.098100+01:00",
   "schema_version": 1
 }

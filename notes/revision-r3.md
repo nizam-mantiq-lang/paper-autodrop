@@ -16,8 +16,9 @@ restructuring of the paper.
 - [x] Replayed all ten corpus configurations. All 50 corpus
   classifications across plain and sanitizer configurations match the
   published artifact. Leak-total differences: zero in this reproduction.
-- [x] Matched all six general-detector outcomes: four targeted files and
-  two self-compilation checks.
+- [x] Matched all six general-detector outcomes: four targeted files,
+  M01 self-compilation, and the self-built compiler's build and run of
+  `test_borrowck.nz`.
 - [x] Regenerated the benchmark table from 96 raw timing rows. The fresh
   artifact validator recomputed all statistics successfully.
 - [x] Compiled the published Lean source, with zero placeholders and

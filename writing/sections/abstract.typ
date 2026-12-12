@@ -21,7 +21,7 @@ pointer violations only by permitting unreclaimed memory; it is not a
 general memory-safety result.
 
 For one targeted mutation of the aliasing-init suppression heuristic,
-four selected borrow-checker test files and the tested self-compilation
+four selected borrow-checker test files and a two-stage self-compilation
 path do not detect the change, while a real-free sanitizer probe does.
 This single-mutant result suggests a coverage gap, not a general
 assessment of the test suite. We formalize the mismatch in a small Lean

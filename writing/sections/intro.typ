@@ -40,7 +40,7 @@ our later probes.
   classes are by-value aggregate reads at initialization, struct
   constructor copies on reassignment, lowering-internal capture-list
   copies, drops of shared or interned storage, and alias returns.
-  Probe p5 represents historical instances #1 and #2.
+  Probe p5 represents historical instances 1 and 2.
 
 + *A reproduction study with a masking result* (@evaluation): under
   restored real deallocation, two of the five probes expose residual
@@ -51,7 +51,7 @@ our later probes.
 
 + *A single-mutant detection comparison* (@rq2): disabling the
   aliasing-init suppression heuristic is not detected by the four
-  selected borrow-related test files or the tested self-compilation
+  selected borrow-related test files or the two-stage self-compilation
   path. The targeted real-free AddressSanitizer probe detects it. This
   is evidence of one coverage gap, with no claim of general test-suite
   inadequacy.

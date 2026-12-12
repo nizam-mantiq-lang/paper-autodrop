@@ -10,7 +10,7 @@ are valuable, but its development setting limits generalization.
 during development, diagnosed with gdb, such as a faulting PC inside
 hash-string loops, or with instrumentation of node pointers and buffer
 addresses. Five incidents had in-tree fixes at the historical pin.
-Instance #5 had a mechanism-level diagnosis and a pending repair. The
+Instance 5 had a mechanism-level diagnosis and a pending repair. The
 record therefore does not support the claim that every incident was
 already fixed.
 

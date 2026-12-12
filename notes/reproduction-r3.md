@@ -40,5 +40,10 @@ recomputed internal consistency for timings, not byte-identical wall-clock resul
 
 Full evidence: `data/reproduction_r3.json`, `data/reproduction_r3.log`,
 `data/reproduction_r3_portstress.csv`, and `data/reproduction_r3_compilers.csv`.
+
+Revision boundary: this record targets the r2 experimental artifact at
+`f099728`. The actual r3 driver was separately verified at
+`b63e88ca0f4154bf7000e5fff4f4e7698d8fb91c`; see
+`data/reproduction_r3_selfcheck.json` and its complete exported inputs.
 Fresh CSVs, raw sanitizer and detector reports, environment records, all 96
 timing rows, and the formal audit are exported under `data/reproduction_r3/`.

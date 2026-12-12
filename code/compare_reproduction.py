@@ -241,7 +241,7 @@ def main():
         )
     table_lines.extend([
         "  ),",
-        f"  caption: [Author-run clean-clone comparison at r2 commit `f099728`. All 50 corpus classifications across plain and sanitizer configurations and all six detector outcomes match. The 96 raw timing rows regenerate the reproduced table. Values are medians of 21 trials, so exact wall-clock equality is not expected. This is same-host verification, not third-party replication.],",
+        f"  caption: [Author-run clean-clone comparison at r2 commit `f099728`. All 50 corpus classifications across plain and sanitizer configurations and all six detector outcomes (four targeted files and two self-hosting stages) match. The 96 raw timing rows regenerate the reproduced table. Values are medians of 21 trials, so exact wall-clock equality is not expected. This is same-host verification, not third-party replication.],",
         ") <reproduction-table>",
         "",
     ])
@@ -262,7 +262,7 @@ def main():
         "|---|---|---|",
         f"| Bootstrap and canary | {checks['bootstrap_and_canary']['passed']} | Fresh clean, M01, and fixed compilers |",
         f"| Corpus classifications | {checks['corpus']['passed']} | {cells - len(differences)}/{cells} failure kinds match |",
-        f"| M01 detector outcomes | {checks['detectors']['passed']} | {detector_checks} checks match |",
+        f"| M01 detector outcomes | {checks['detectors']['passed']} | {detector_checks} checks: 4 targeted + 2 self-hosting stages |",
         f"| Statistical regeneration | {checks['statistics']['passed']} | {len(raw_trials)} raw rows; Table 5 regenerated |",
         f"| Lean verification | {checks['formal']['passed']} | source match, zero placeholders, standard axioms only |",
         f"| Artifact validator | {checks['artifact_validator']['passed']} | fresh clone's complete driver |",
@@ -298,6 +298,11 @@ def main():
         "`data/reproduction_r3_portstress.csv`, and `data/reproduction_r3_compilers.csv`.",
         "Fresh CSVs, raw sanitizer and detector reports, environment records, all 96",
         "timing rows, and the formal audit are exported under `data/reproduction_r3/`.",
+        "",
+        "Revision boundary: this record targets the r2 experimental artifact at",
+        "`f099728`. The actual r3 driver was separately verified at",
+        "`b63e88ca0f4154bf7000e5fff4f4e7698d8fb91c`; see",
+        "`data/reproduction_r3_selfcheck.json` and its complete exported inputs.",
         "",
     ])
     (ROOT / "notes/reproduction-r3.md").write_text("\n".join(lines))

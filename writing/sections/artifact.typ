@@ -145,13 +145,25 @@ of the artifact contract, not optional reading.
 
 #heading(level: 2, numbering: none)[A.5. Clean-clone reproduction check] <reproduction-verification>
 
+*Terminology and revision boundary.* Here, *reproduction* means that the
+author reruns the artifact from a fresh public clone. *Independent
+replication* means that another researcher executes it, ideally on
+another machine. I claim only the former. The first run below verifies
+the r2 experimental artifact; the second run verifies the actual r3
+driver. Later commits add raw-evidence exports and editorial
+clarifications without changing the corpus outcomes, benchmark data, or
+Lean theorem source.
+
 To test the published artifact rather than only its documentation, a
-fresh public clone of r2 commit `f099728` was built with new compiler
-worktrees. The run matched all 50 corpus classifications across plain and
-sanitizer configurations and all six general-detector outcomes,
+fresh public clone of
+#link("https://github.com/nizam-mantiq-lang/paper-autodrop/commit/f0997281649d8bc9c080a65db176612f27d1f156")[r2 commit `f099728`]
+was built with new compiler worktrees. The run matched all 50 corpus
+classifications across plain and sanitizer configurations and all six
+general-detector outcomes, namely four targeted test files plus
+self-compilation and a self-built `test_borrowck.nz` check,
 regenerated @portstress-table from all 96 raw timing rows, matched the
-Lean theorem source, and passed the complete
-artifact validator. The public evidence is the
+Lean theorem source, compiled the manuscript PDF, and passed the
+complete artifact validator. The public evidence is the
 #link("https://github.com/nizam-mantiq-lang/paper-autodrop/blob/master/data/reproduction_r3.json")[machine-readable reproduction record],
 #link("https://github.com/nizam-mantiq-lang/paper-autodrop/blob/master/data/reproduction_r3.log")[full execution log],
 and
@@ -181,11 +193,13 @@ or evidence from independent hardware. Independent execution by another
 researcher remains a submission-readiness check, not a result claimed
 here.
 
-A second fresh public clone then executed the complete r3 driver at commit
-`b63e88c`, using the compiler worktrees whose bootstrap had already been
+A second fresh public clone then executed the complete r3 driver at
+#link("https://github.com/nizam-mantiq-lang/paper-autodrop/commit/b63e88ca0f4154bf7000e5fff4f4e7698d8fb91c")[commit `b63e88c`],
+using the compiler worktrees whose bootstrap had already been
 verified. That run completed all ten corpus configurations, regenerated
 the table from all 96 trials, printed the exact Theorem 2 and Theorem 3
-statements with `#check`, and passed the complete artifact validator. Its
+statements with `#check`, compiled the manuscript PDF, and passed the
+complete artifact validator. Its
 #link("https://github.com/nizam-mantiq-lang/paper-autodrop/blob/master/data/reproduction_r3_selfcheck.json")[verification record]
 and
 #link("https://github.com/nizam-mantiq-lang/paper-autodrop/blob/master/data/reproduction_r3_selfcheck.log")[full r3 driver log]

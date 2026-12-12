@@ -16,15 +16,16 @@ population claim remains.
 *Revision and fix coverage.* Baseline replay uses `91a43d2`, while the
 combined p4/p5 repairs and benchmark use `07ef273`. The results need
 not describe newer compilers. Five historical incidents had fixes at
-the baseline and #5 was pending; residual p4/p5 probe failures do not
+the baseline and instance 5 was pending; residual p4/p5 probe failures do not
 prove those same original sites were still broken. The two follow-up
 fixes were tested together, without a full ablation of interactions.
 Source workarounds from the frozen-builder era also complicate causal
 attribution to a single compiler change.
 
 *One mutation and selected detectors.* M01 changes two return sites in
-one heuristic at one revision. Four named test files and one
-self-compilation path are the general detectors in the preserved run.
+one heuristic at one revision. Four named test files and a two-stage
+self-compilation path provide the six general-detector outcomes in the
+preserved run.
 One killed mutant is an existence case, not a mutation score or a
 conclusion about every project test. Additional operators, compiler
 revisions, independently generated mutants, and a complete suite run
