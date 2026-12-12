@@ -53,6 +53,7 @@ figures/           Figures
 ```sh
 python3 code/generate_results.py
 bash code/formal/check.sh
+python3 code/check_references.py
 python3 code/validate_artifacts.py
 typst compile writing/main.typ
 python3 code/generate_manifest.py

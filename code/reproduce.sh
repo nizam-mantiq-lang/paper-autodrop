@@ -41,6 +41,7 @@ NIZAM_BIN="$FIXED_BIN" MANTIQ="$FIXED_DIR" VARIANT=p4-p5-fixes \
     bash "$ROOT/code/portstress/run_portstress.sh"
 bash "$ROOT/code/formal/check.sh"
 python3 "$ROOT/code/generate_results.py"
+python3 "$ROOT/code/check_references.py"
 python3 "$ROOT/code/validate_artifacts.py"
 typst compile "$ROOT/writing/main.typ"
 python3 "$ROOT/code/generate_manifest.py"

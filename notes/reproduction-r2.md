@@ -1,4 +1,4 @@
-# Clean-clone reproduction record for r3
+# Clean-clone reproduction record for r2
 
 Overall status: **passed**.
 
@@ -21,7 +21,7 @@ run by the author. It is not independent third-party or different-hardware repli
 The source revisions match. The rebuilt fixed compiler is not byte-identical:
 published `d0121df41cfb968e6c7275a7481a4333f61e5f0fbcc7b05d584bb146da626a20`; reproduced `68a443c5c8ec2086a641a682600a32bfb4f1e34b4b92e2c39d6020efbe115975`.
 Bit-for-bit compiler determinism is therefore not claimed. Full identities are in
-`data/reproduction_r3_compilers.csv`.
+`data/reproduction_r2_compilers.csv`.
 
 ## Portstress comparison
 
@@ -38,12 +38,12 @@ Leak-total differences, which do not change failure kinds: 0.
 The comparison uses failure classifications for sanitizer reproduction and
 recomputed internal consistency for timings, not byte-identical wall-clock results.
 
-Full evidence: `data/reproduction_r3.json`, `data/reproduction_r3.log`,
-`data/reproduction_r3_portstress.csv`, and `data/reproduction_r3_compilers.csv`.
+Full evidence: `data/reproduction_r2.json`, `data/reproduction_r2.log`,
+`data/reproduction_r2_portstress.csv`, and `data/reproduction_r2_compilers.csv`.
 
 Revision boundary: this record targets the r2 experimental artifact at
 `f099728`. The actual r3 driver was separately verified at
 `b63e88ca0f4154bf7000e5fff4f4e7698d8fb91c`; see
 `data/reproduction_r3_selfcheck.json` and its complete exported inputs.
 Fresh CSVs, raw sanitizer and detector reports, environment records, all 96
-timing rows, and the formal audit are exported under `data/reproduction_r3/`.
+timing rows, and the formal audit are exported under `data/reproduction_r2/`.

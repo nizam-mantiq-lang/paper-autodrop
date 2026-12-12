@@ -95,7 +95,7 @@ def main():
     require("AutoDrop.thm2 (P" in proof, "Theorem 2 statement is missing from the #check audit")
     require("AutoDrop.execB_preserves (P" in proof, "Theorem 3 statement is missing from the #check audit")
 
-    reproduction_path = DATA / "reproduction_r3.json"
+    reproduction_path = DATA / "reproduction_r2.json"
     if reproduction_path.exists():
         reproduction = json.loads(reproduction_path.read_text())
         require(reproduction["passed"] is True, "clean-clone reproduction did not pass")

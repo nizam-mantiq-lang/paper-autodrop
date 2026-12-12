@@ -90,9 +90,10 @@ The targeted detector harness builds and runs
 `test_cfg_loops_nll.nz`, and `test_cfg_branch_disjoint.nz` under M01.
 It then builds the compiler with M01 and uses that self-built compiler
 on `test_borrowck.nz`. Thus the six general-detector outcomes are the
-four test files, successful M01 self-compilation, and the self-built
-compiler's build and run of `test_borrowck.nz`. Per-file build logs, run
-logs, exit codes, and binary hashes are in `data/mutation_m01_*.csv` and
+four test files, successful M01 self-compilation as the fifth outcome,
+and one end-to-end build-and-run of `test_borrowck.nz` by that self-built
+compiler as the sixth outcome. The build and run together form one
+outcome, not two. Per-file build logs, run logs, exit codes, and binary hashes are in `data/mutation_m01_*.csv` and
 `data/raw/detectors/`. The selected general detectors do not kill M01.
 
 The real-free differential probe does kill it: p1 is clean in the

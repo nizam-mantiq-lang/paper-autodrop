@@ -25,7 +25,8 @@ attribution to a single compiler change.
 *One mutation and selected detectors.* M01 changes two return sites in
 one heuristic at one revision. Four named test files and a two-stage
 self-compilation path provide the six general-detector outcomes in the
-preserved run.
+preserved run. The final self-built `test_borrowck.nz` build-and-run is
+one end-to-end outcome, not two separate outcomes.
 One killed mutant is an existence case, not a mutation score or a
 conclusion about every project test. Additional operators, compiler
 revisions, independently generated mutants, and a complete suite run

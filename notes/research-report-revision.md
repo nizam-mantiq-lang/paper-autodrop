@@ -1,7 +1,7 @@
 # Research report revision checklist
 
 For the subsequent narrow r3 verification pass, see `notes/revision-r3.md`
-and `notes/reproduction-r3.md`.
+and `notes/reproduction-r2.md`.
 
 Source report: `Research Report on _“Who Owns This Buffer_ A Failure Study of Shallow Aliases and Automatic Drop in .pdf`.
 Revision date: 2026-12-12. Manuscript revision: r2.

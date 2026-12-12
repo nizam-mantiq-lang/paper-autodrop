@@ -118,7 +118,7 @@ def main():
     reproduction_log = replica.parent / "reproduction.log"
     log_text = reproduction_log.read_text(errors="replace")
     public_evidence = export_reproduction(
-        replica, "reproduction_r3", reproduction_log, data / "reproduction_r3.log"
+        replica, "reproduction_r2", reproduction_log, data / "reproduction_r2.log"
     )
 
     compiler_rows = read_csv(replica, "pinned_compilers.csv")
@@ -205,21 +205,21 @@ def main():
             "The clean-clone run verifies the published r2 artifact; r3 records that verification and does not alter its evidence.",
         ],
         "evidence": {
-            "full_log": "data/reproduction_r3.log",
-            "reproduced_portstress": "data/reproduction_r3_portstress.csv",
-            "reproduced_compilers": "data/reproduction_r3_compilers.csv",
-            "fresh_corpus_csv_directory": "data/reproduction_r3",
-            "fresh_raw_corpus_directory": "data/reproduction_r3/raw/corpus",
-            "fresh_raw_detector_directory": "data/reproduction_r3/raw/detectors",
-            "fresh_timing_rows": "data/reproduction_r3/portstress_runs.csv",
-            "fresh_formal_audit": "data/reproduction_r3/formal_verification.txt",
+            "full_log": "data/reproduction_r2.log",
+            "reproduced_portstress": "data/reproduction_r2_portstress.csv",
+            "reproduced_compilers": "data/reproduction_r2_compilers.csv",
+            "fresh_corpus_csv_directory": "data/reproduction_r2",
+            "fresh_raw_corpus_directory": "data/reproduction_r2/raw/corpus",
+            "fresh_raw_detector_directory": "data/reproduction_r2/raw/detectors",
+            "fresh_timing_rows": "data/reproduction_r2/portstress_runs.csv",
+            "fresh_formal_audit": "data/reproduction_r2/formal_verification.txt",
         },
     }
-    (data / "reproduction_r3.json").write_text(
+    (data / "reproduction_r2.json").write_text(
         json.dumps(result, indent=2, sort_keys=True) + "\n"
     )
-    shutil.copyfile(replica / "data/portstress.csv", data / "reproduction_r3_portstress.csv")
-    shutil.copyfile(replica / "data/pinned_compilers.csv", data / "reproduction_r3_compilers.csv")
+    shutil.copyfile(replica / "data/portstress.csv", data / "reproduction_r2_portstress.csv")
+    shutil.copyfile(replica / "data/pinned_compilers.csv", data / "reproduction_r2_compilers.csv")
 
     generated = ROOT / "writing/generated"
     generated.mkdir(parents=True, exist_ok=True)
@@ -249,7 +249,7 @@ def main():
 
     status = "passed" if passed else "failed"
     lines = [
-        "# Clean-clone reproduction record for r3",
+        "# Clean-clone reproduction record for r2",
         "",
         f"Overall status: **{status}**.",
         "",
@@ -272,7 +272,7 @@ def main():
         "The source revisions match. The rebuilt fixed compiler is not byte-identical:",
         f"published `{published_fixed_sha}`; reproduced `{reproduced_fixed_sha}`.",
         "Bit-for-bit compiler determinism is therefore not claimed. Full identities are in",
-        "`data/reproduction_r3_compilers.csv`.",
+        "`data/reproduction_r2_compilers.csv`.",
         "",
         "## Portstress comparison",
         "",
@@ -294,10 +294,10 @@ def main():
         "The comparison uses failure classifications for sanitizer reproduction and",
         "recomputed internal consistency for timings, not byte-identical wall-clock results.",
         "",
-        "Full evidence: `data/reproduction_r3.json`, `data/reproduction_r3.log`,",
-        "`data/reproduction_r3_portstress.csv`, and `data/reproduction_r3_compilers.csv`.",
+        "Full evidence: `data/reproduction_r2.json`, `data/reproduction_r2.log`,",
+        "`data/reproduction_r2_portstress.csv`, and `data/reproduction_r2_compilers.csv`.",
         "Fresh CSVs, raw sanitizer and detector reports, environment records, all 96",
-        "timing rows, and the formal audit are exported under `data/reproduction_r3/`.",
+        "timing rows, and the formal audit are exported under `data/reproduction_r2/`.",
         "",
         "Revision boundary: this record targets the r2 experimental artifact at",
         "`f099728`. The actual r3 driver was separately verified at",
@@ -305,7 +305,7 @@ def main():
         "`data/reproduction_r3_selfcheck.json` and its complete exported inputs.",
         "",
     ])
-    (ROOT / "notes/reproduction-r3.md").write_text("\n".join(lines))
+    (ROOT / "notes/reproduction-r2.md").write_text("\n".join(lines))
     print(json.dumps({"passed": passed, "corpus_matches": f"{cells - len(differences)}/{cells}",
                       "raw_trials": len(raw_trials), "table_regenerated": table_regenerated,
                       "theorem_source_match": theorem_source_match}, indent=2))

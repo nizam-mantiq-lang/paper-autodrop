@@ -159,24 +159,26 @@ fresh public clone of
 #link("https://github.com/nizam-mantiq-lang/paper-autodrop/commit/f0997281649d8bc9c080a65db176612f27d1f156")[r2 commit `f099728`]
 was built with new compiler worktrees. The run matched all 50 corpus
 classifications across plain and sanitizer configurations and all six
-general-detector outcomes, namely four targeted test files plus
-self-compilation and a self-built `test_borrowck.nz` check,
+general-detector outcomes: four targeted test files, M01
+self-compilation as the fifth outcome, and one end-to-end build-and-run
+of `test_borrowck.nz` by the self-built compiler as the sixth outcome.
+The build and run together count as one outcome, not two. The run also
 regenerated @portstress-table from all 96 raw timing rows, matched the
 Lean theorem source, compiled the manuscript PDF, and passed the
 complete artifact validator. The public evidence is the
-#link("https://github.com/nizam-mantiq-lang/paper-autodrop/blob/master/data/reproduction_r3.json")[machine-readable reproduction record],
-#link("https://github.com/nizam-mantiq-lang/paper-autodrop/blob/master/data/reproduction_r3.log")[full execution log],
+#link("https://github.com/nizam-mantiq-lang/paper-autodrop/blob/master/data/reproduction_r2.json")[machine-readable reproduction record],
+#link("https://github.com/nizam-mantiq-lang/paper-autodrop/blob/master/data/reproduction_r2.log")[full execution log],
 and
-#link("https://github.com/nizam-mantiq-lang/paper-autodrop/blob/master/data/reproduction_r3_compilers.csv")[rebuilt compiler identities].
+#link("https://github.com/nizam-mantiq-lang/paper-autodrop/blob/master/data/reproduction_r2_compilers.csv")[rebuilt compiler identities].
 The fresh timing summary is also available as
-#link("https://github.com/nizam-mantiq-lang/paper-autodrop/blob/master/data/reproduction_r3_portstress.csv")[`data/reproduction_r3_portstress.csv`].
+#link("https://github.com/nizam-mantiq-lang/paper-autodrop/blob/master/data/reproduction_r2_portstress.csv")[`data/reproduction_r2_portstress.csv`].
 The complete fresh inputs are exported under
-#link("https://github.com/nizam-mantiq-lang/paper-autodrop/tree/master/data/reproduction_r3")[`data/reproduction_r3/`]:
-#link("https://github.com/nizam-mantiq-lang/paper-autodrop/tree/master/data/reproduction_r3/raw/corpus")[sanitizer reports],
-#link("https://github.com/nizam-mantiq-lang/paper-autodrop/tree/master/data/reproduction_r3/raw/detectors")[detector logs],
-#link("https://github.com/nizam-mantiq-lang/paper-autodrop/blob/master/data/reproduction_r3/portstress_runs.csv")[all 96 timing rows],
+#link("https://github.com/nizam-mantiq-lang/paper-autodrop/tree/master/data/reproduction_r2")[`data/reproduction_r2/`]:
+#link("https://github.com/nizam-mantiq-lang/paper-autodrop/tree/master/data/reproduction_r2/raw/corpus")[sanitizer reports],
+#link("https://github.com/nizam-mantiq-lang/paper-autodrop/tree/master/data/reproduction_r2/raw/detectors")[detector logs],
+#link("https://github.com/nizam-mantiq-lang/paper-autodrop/blob/master/data/reproduction_r2/portstress_runs.csv")[all 96 timing rows],
 and the
-#link("https://github.com/nizam-mantiq-lang/paper-autodrop/blob/master/data/reproduction_r3/formal_verification.txt")[fresh Lean audit].
+#link("https://github.com/nizam-mantiq-lang/paper-autodrop/blob/master/data/reproduction_r2/formal_verification.txt")[fresh Lean audit].
 Exported CSV paths point to those fresh files, not to the original r2 logs.
 
 #include "../generated/reproduction.typ"
@@ -196,7 +198,9 @@ here.
 A second fresh public clone then executed the complete r3 driver at
 #link("https://github.com/nizam-mantiq-lang/paper-autodrop/commit/b63e88ca0f4154bf7000e5fff4f4e7698d8fb91c")[commit `b63e88c`],
 using the compiler worktrees whose bootstrap had already been
-verified. That run completed all ten corpus configurations, regenerated
+verified. That run completed all ten corpus configurations and again
+matched all 50 corpus classifications across plain and sanitizer
+configurations and all six detector outcomes just defined. It regenerated
 the table from all 96 trials, printed the exact Theorem 2 and Theorem 3
 statements with `#check`, compiled the manuscript PDF, and passed the
 complete artifact validator. Its

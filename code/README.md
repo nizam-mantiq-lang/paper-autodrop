@@ -46,13 +46,15 @@ suite. That run is not used for the paper's M01 claim.
 - `generate_results.py`: parses raw reports and CSVs, then writes
   `writing/generated/{corpus,portstress}.typ` and
   `data/result_summary.json`.
+- `check_references.py`: checks duplicate and uncited bibliography
+  entries, required sources, DOI metadata fields, and preprint labels.
 - `validate_artifacts.py`: checks corpus differentials, detector counts,
   all 96 timing rows, recomputed statistics, raw logs, proof axioms,
   RQ labels, and forbidden characters.
 - `compare_reproduction.py`: compares a fresh public clone with the
   published artifact, checks corpus classifications across plain and
   sanitizer configurations plus detector outcomes, regenerates Table 5,
-  verifies theorem-source identity, and writes `data/reproduction_r3*`
+  verifies theorem-source identity, and writes `data/reproduction_r2*`
   plus Appendix A.5's comparison table.
 - `reproduction_export.py`: exports fresh CSVs, raw sanitizer and
   detector reports, environment records, and all 96 timing rows, rewrites

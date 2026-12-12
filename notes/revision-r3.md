@@ -17,8 +17,9 @@ restructuring of the paper.
   classifications across plain and sanitizer configurations match the
   published artifact. Leak-total differences: zero in this reproduction.
 - [x] Matched all six general-detector outcomes: four targeted files,
-  M01 self-compilation, and the self-built compiler's build and run of
-  `test_borrowck.nz`.
+  M01 self-compilation as the fifth, and one end-to-end build-and-run of
+  `test_borrowck.nz` by the self-built compiler as the sixth. The build
+  and run together count as one outcome, not two.
 - [x] Regenerated the benchmark table from 96 raw timing rows. The fresh
   artifact validator recomputed all statistics successfully.
 - [x] Compiled the published Lean source, with zero placeholders and
@@ -28,7 +29,7 @@ restructuring of the paper.
   in `data/formal_verification.txt`.
 - [x] Recorded the full clean-clone log, machine-readable comparison,
   rebuilt compiler identities, and reproduced portstress CSV in
-  `data/reproduction_r3*`.
+  `data/reproduction_r2*`.
 - [x] Ran the complete r3 driver from a second fresh public clone at
   `b63e88ca0f4154bf7000e5fff4f4e7698d8fb91c`. It completed all corpus
   configurations, regenerated 96 timing rows and the table, printed the
@@ -76,17 +77,32 @@ submission-readiness check.
   repair, p5 is a narrow argument-move rule, and repair (b) is the
   broader modeled deep-copy strategy.
 
+## Final consistency follow-up
+
+- [x] Defined the sixth detector outcome as one end-to-end
+  `test_borrowck.nz` build-and-run by the self-built compiler, not as two
+  separate outcomes. Four targeted files and M01 self-compilation are
+  the other five.
+- [x] Renamed the r2 reproduction artifacts to `data/reproduction_r2*`
+  and `notes/reproduction-r2.md`, while retaining
+  `data/reproduction_r3_selfcheck*` for the actual r3 driver.
+- [x] Repeated the second run's 50/50 corpus classifications and six
+  detector outcomes in Appendix A.5.
+- [x] Added `code/check_references.py`: 27 unique cited entries, no
+  uncited or duplicate entries, no missing required sources, eight
+  unique DOI records, and explicit arXiv-preprint labels.
+
 ## Public evidence for r3
 
-- `data/reproduction_r3.json`: complete comparison and limitations.
-- `data/reproduction_r3.log`: fresh-clone execution log.
-- `data/reproduction_r3_portstress.csv`: fresh 21-trial summary.
-- `data/reproduction_r3_compilers.csv`: rebuilt source and binary IDs.
-- `data/reproduction_r3/`: fresh CSVs, raw sanitizer and detector reports,
+- `data/reproduction_r2.json`: complete comparison and limitations.
+- `data/reproduction_r2.log`: fresh-clone execution log.
+- `data/reproduction_r2_portstress.csv`: fresh 21-trial summary.
+- `data/reproduction_r2_compilers.csv`: rebuilt source and binary IDs.
+- `data/reproduction_r2/`: fresh CSVs, raw sanitizer and detector reports,
   environment records, all 96 timing rows, and formal audit.
 - `data/reproduction_r3_selfcheck/`: the corresponding complete fresh
   inputs for the r3 driver run.
-- `notes/reproduction-r3.md`: concise human-readable result.
+- `notes/reproduction-r2.md`: concise human-readable result.
 - `writing/generated/reproduction.typ`: generated published-versus-fresh
   median comparison used in Appendix A.5.
 

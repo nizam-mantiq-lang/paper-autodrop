@@ -1,0 +1,7 @@
+probe,exit,mode,allocator,instrumentation,ver,commit,variant,compiler_sha256,raw_output
+# recorded=2026-12-12T11:25:08+01:00 environment=data/environment_corpus_rf_mut_asan.json compiler=/tmp/opencode/autodrop-r3-verification/worktrees/m01/nizam-m01
+p1_byval_read_init,1,rf_mut_asan,real-free,asan-lsan,Nizam Self-Hosting Compiler v0.2.0,91a43d2,M01,794232bffce5a61748ed3c6a237f61ceb18245de0dae78575a0c3f956c51ef7c,data/reproduction_r2/raw/corpus/p1_byval_read_init_rf_mut_asan.out.txt
+p2_struct_reassign,1,rf_mut_asan,real-free,asan-lsan,Nizam Self-Hosting Compiler v0.2.0,91a43d2,M01,794232bffce5a61748ed3c6a237f61ceb18245de0dae78575a0c3f956c51ef7c,data/reproduction_r2/raw/corpus/p2_struct_reassign_rf_mut_asan.out.txt
+p3_capture_list,1,rf_mut_asan,real-free,asan-lsan,Nizam Self-Hosting Compiler v0.2.0,91a43d2,M01,794232bffce5a61748ed3c6a237f61ceb18245de0dae78575a0c3f956c51ef7c,data/reproduction_r2/raw/corpus/p3_capture_list_rf_mut_asan.out.txt
+p4_interned_literal,1,rf_mut_asan,real-free,asan-lsan,Nizam Self-Hosting Compiler v0.2.0,91a43d2,M01,794232bffce5a61748ed3c6a237f61ceb18245de0dae78575a0c3f956c51ef7c,data/reproduction_r2/raw/corpus/p4_interned_literal_rf_mut_asan.out.txt
+p5_alias_return,1,rf_mut_asan,real-free,asan-lsan,Nizam Self-Hosting Compiler v0.2.0,91a43d2,M01,794232bffce5a61748ed3c6a237f61ceb18245de0dae78575a0c3f956c51ef7c,data/reproduction_r2/raw/corpus/p5_alias_return_rf_mut_asan.out.txt

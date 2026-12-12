@@ -1,5 +1,5 @@
 writing/main.pdf binary
 # Raw diagnostic evidence is byte-preserved, including trailing spaces.
 data/**/raw/** binary
-data/reproduction_r3.log binary
+data/reproduction_r2.log binary
 data/reproduction_r3_selfcheck.log binary
