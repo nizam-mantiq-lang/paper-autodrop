@@ -1,48 +1,67 @@
-# paper-autodrop — Idea 1: aliasing vs auto-drop (failure study)
+# Who Owns This Buffer?
 
-Working copy for the research paper built from **Idea 1** in the
-mantiq repo's `research/paper-ideas.md`: *When Auto-Drop Meets Aliasing:
-Soundness Gaps in Scope-Based Ownership*.
+Research paper and artifact for *Who Owns This Buffer? A Failure Study
+of Shallow Aliases and Automatic Drop in a Self-Hosted Compiler*.
 
-Working title: **Who Owns This Buffer? A Failure Study of Shallow
-Aliases and Automatic Drop in a Self-Hosted Compiler**
+**Public artifact:** <https://github.com/nizam-mantiq-lang/paper-autodrop>
 
-The compiler work lives in the sibling `mantiq` repo; this project holds
-the writing, the corpus/formalism/repair experiments, and the data that
-backs the claims. `mantiq/research/paper-idea.md` is the seed plan this
-project supersedes — its scope corrections (NLL exists now; the
-stale-cache double-free is environmental; user-program vs
-compiler-internal populations are distinct) carry over verbatim.
+- [Compiled paper](https://github.com/nizam-mantiq-lang/paper-autodrop/blob/master/writing/main.pdf)
+- [Experimental data](https://github.com/nizam-mantiq-lang/paper-autodrop/tree/master/data)
+- [Raw sanitizer and detector logs](https://github.com/nizam-mantiq-lang/paper-autodrop/tree/master/data/raw)
+- [Lean mechanization](https://github.com/nizam-mantiq-lang/paper-autodrop/blob/master/code/formal/Calculus.lean)
+- [Lean verification log](https://github.com/nizam-mantiq-lang/paper-autodrop/blob/master/data/formal_verification.txt)
+- [Artifact manifest](https://github.com/nizam-mantiq-lang/paper-autodrop/blob/master/data/artifact_manifest.json)
+- [Reproduction scripts](https://github.com/nizam-mantiq-lang/paper-autodrop/tree/master/code)
+
+The study concerns ownership and automatic destruction in Nizam/Mantiq.
+It does not claim that affine types or scope-based drop are unsound in
+general, and it excludes the environmental stale-cache double-free.
+
+## Current result structure
+
+- Six historical instances in five operation classes.
+- Five user-level probes, with p5 representing two alias-return cases.
+- Baseline replay at `91a43d2`; repairs and benchmark at `07ef273`.
+- M01 evaluated against four named test files and a self-compilation
+  path, plus clean-versus-mutant corpus differentials.
+- Lean witness counterexamples, a general no-free theorem, and a
+  restricted general preservation theorem for deep-copy repair (b).
+- Raw sanitizer logs, full environment provenance, 21-trial benchmark
+  summaries, generated result tables, and an artifact manifest.
 
 ## Layout
 
+```text
+writing/           Typst manuscript, bibliography, generated tables
+notes/             Corpus, historical notes, report-action checklist
+code/              Probes, runners, benchmark, formal model, generators
+data/              CSV/JSON results, raw reports, environments, manifest
+figures/           Figures
 ```
-writing/   the copy — Typst, one file per section (main.typ includes them)
-notes/     outline, the failure corpus, litreview, meeting notes
-code/      experiments: corpus probes, ASan harness, formal model, repair patches
-data/      measurement outputs (CSV/JSON) — every eval claim lands here
-figures/   generated + hand-made figures
-```
+
+`writing/sections/artifact.typ` is the reader-facing reproduction guide.
+`code/README.md` documents the scripts. The report-action checklist is
+`notes/research-report-revision.md`.
 
 ## Build
 
 ```sh
-typst compile writing/main.typ          # -> writing/main.pdf
-typst watch   writing/main.typ          # live rebuild while writing
+python3 code/generate_results.py
+bash code/formal/check.sh
+python3 code/validate_artifacts.py
+typst compile writing/main.typ
+python3 code/generate_manifest.py
 ```
 
-## Conventions
+For full pinned-compiler and experiment reproduction, see
+`code/README.md` or run `code/bootstrap_pinned.sh` followed by
+`code/reproduce.sh` with the worktree variables shown there.
 
-- Every number in the copy must trace to a script in `code/` and an
-  output in `data/` — no hand-copied measurements.
-- The mantiq repo is referenced by sibling path, not submodule. The
-  paper pins the commit hash it describes (see `notes/outline.md`).
-- Scope discipline (from the seed plan): this is a case study of an
-  ownership-analysis blind spot and repair trade-offs — NOT a claim
-  that affine systems or scope-based drop are unsound in general. The
-  stale-cache double-free is environmental and is never counted as
-  evidence. Compiler-internal `String` failures and user-program
-  aggregate failures are distinct populations.
-- Venue target: OOPSLA (design + formalism) or ISSTA/ICSE (empirical
-  bug-study version). Section files stay venue-independent; swap the
-  preamble in `main.typ` when a venue is picked.
+## Evidence rules
+
+Every number in the copy traces to a script in `code/` and an output in
+`data/`. Corpus and portstress tables are generated from those outputs.
+Plain and sanitizer outcomes are not conflated. Historical incidents,
+residual clean-compiler probe failures, and differential M01 detections
+are separate populations. Leak mode is not called generally memory
+safe, and formal claims are limited to the checked-in calculus.

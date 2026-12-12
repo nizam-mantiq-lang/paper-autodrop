@@ -1,86 +1,94 @@
-= Introduction
+= Introduction <intro>
 
 A generated destructor must only release allocations owned by the
 value being destroyed. This invariant is trivial to state and, as we
 show, easy to lose: it requires the compiler to know, at every drop
 site, whether the value being dropped *owns* the storage its
-destructor will release — a property of the value's provenance, not
-of its type.
+destructor will release. That is a property of the value's provenance,
+not merely of its type.
 
 This paper is a case study of what happens when a compiler enforces
 ownership with a type-level classification and syntactic move
 tracking, and schedules destruction by scope. The subject is a
-self-hosted systems compiler (Nizam/Mantiq) in which:
+self-hosted systems compiler, Nizam/Mantiq, in which:
 
-- ownership is affine — moves invalidate the source, every binding is
-  dropped at scope exit with compiler-injected, null-checking drop
-  glue (a "minimalist Rust": no borrow checker was part of the
-  original design);
-- an explicit recursive classification divides types into Copy
-  (bitwise-copied on by-value use) and Move; and
-- aggregates are constructed by shallow struct constructors: a
-  by-value read of a `List[String]` element or a struct field
-  duplicates the *representation* — the pointer-bearing fields — while
-  sharing the underlying buffers.
+- ownership is affine: moves invalidate the source, and compiler-
+  injected, null-checking drop glue runs at scope exit. The original
+  design had no borrow checker, although the pinned compiler does;
+- an explicit recursive classification divides types into Copy, which
+  is bitwise-copied on by-value use, and Move; and
+- aggregates are constructed by shallow struct constructors. A
+  by-value read of a `List[String]` element or a struct field can
+  duplicate the pointer-bearing representation while sharing the
+  underlying buffer.
 
 In this design, `let s = list[i]` copies a three-word string header
 whose data pointer aliases the buffer the list still owns. The
 ownership checker marks `s` owned. The injected drop at scope exit
-frees the shared buffer. The next read of `list[i]` — or the list's
-own destructor — touches freed memory. This is not a hypothetical:
-the compiler's engineering record contains six documented instances
-of exactly this failure, diagnosed with gdb and instrumented builds,
-across four distinct alias-producing operations. All were fixed
-reactively.
+frees the shared buffer. A later read of `list[i]`, or the list's own
+destructor, then touches or frees the same storage again. The
+compiler's engineering record contains six documented historical
+instances in five operation classes. Five had received reactive fixes
+at the historical pin; the sixth was diagnosed with its repair still
+pending. These incidents are distinct from residual failures found by
+our later probes.
 
-#heading(level: 2)[Contributions]
+#heading(level: 2)[Contributions] <contributions>
 
-+ *A failure corpus* (§4): six documented instances of the
-  aliasing-drop family, extracted from the engineering record into
-  replayable probes, classified by the operation that produced the
-  alias (byval aggregate reads at init, struct-ctor copies on
-  reassignment, lowering-internal capture-list copies, drops of
-  shared/interned storage) and by fix class (heuristic, deep-copy
-  workaround, codegen repair).
++ *A failure corpus* (@taxonomy): six documented instances in five
+  operation classes, represented by five user-level probes. The
+  classes are by-value aggregate reads at initialization, struct
+  constructor copies on reassignment, lowering-internal capture-list
+  copies, drops of shared or interned storage, and alias returns.
+  Probe p5 represents historical instances #1 and #2.
 
-+ *A reproduction study with a masking result* (§7): replaying the
-  corpus under address sanitization against the pinned compiler, two
-  of the six families are still live — and the reason they appear
-  fixed is that the shipped build mode neuters the allocator
-  (`mantiq_free` is a no-op). Leak-mode is the family's first-line
-  repair, shipped under a comment saying so; it converts every
-  double-free into a leak.
++ *A reproduction study with a masking result* (@evaluation): under
+  restored real deallocation, two of the five probes expose residual
+  invalid frees at compiler commit `91a43d2`. Default builds mask these
+  outcomes because `mantiq_free` is a no-op. We do not infer that two
+  of the six original sites remained broken: the probes are mechanism
+  reproducers, not reruns of those internal sites.
 
-+ *A mutation-detection comparison* (§7.2): disabling the compiler's
-  aliasing-init suppression heuristic is caught by none of the four
-  borrow-related suites — neither on inputs nor under
-  self-compilation — while the corpus detects it with an address-
-  sanitizer double-free report at the exact drop site.
++ *A single-mutant detection comparison* (@rq2): disabling the
+  aliasing-init suppression heuristic is not detected by the four
+  selected borrow-related test files or the tested self-compilation
+  path. The targeted real-free AddressSanitizer probe detects it. This
+  is evidence of one coverage gap, with no claim of general test-suite
+  inadequacy.
 
-+ *A small calculus and an unsoundness statement* (§5): moves,
-  shallow reads, and scope-exit drops, with ownership established
-  per-type rather than per-value. The corpus instances are witnesses;
-  the masking regime (leak-mode) is characterized as the degenerate
-  repair.
++ *A mechanized core calculus* (@formal-model): Theorem 1 gives
+  concrete counterexamples to the shallow-read semantics. Theorem 2
+  proves, for every statement and clean initial freed set in the
+  model, that the no-free regime preserves memory and raises no
+  modeled violation. Theorem 3 proves big-step preservation for all
+  `tcheck2`-accepted statements under deep-copy repair (b), subject to
+  the model's context invariant. These are results about the core
+  calculus, not a proof of the full compiler.
 
-+ *A repair-positioning discussion* (§6): loads-produce-loans (NLL
-  integration), deep-by-construction copy constructors (Hylo/Val
-  style), field-level refcounting, and drop suppression, each costed
-  on runtime, code size, and expressiveness.
++ *A repair comparison with measured costs* (@repairs and @rq4):
+  loads producing loans, deep copies, field-level reference counts,
+  and drop suppression are distinguished by their proof scope,
+  residual leak behavior, expressiveness, and runtime cost. Only
+  repair (b) has an all-statements theorem in the restricted fragment;
+  the others have witness-level results.
+
+The public paper, data, scripts, and proof artifacts are available at
+#link("https://github.com/nizam-mantiq-lang/paper-autodrop")[github.com/nizam-mantiq-lang/paper-autodrop]
+and indexed in #link(<online-resources>)[Appendix A.1].
 
 #heading(level: 2)[Why a compiler's own record]
 
-Every instance in the corpus occurred in the compiler *itself* — the
-authors of the ownership model, working daily with it, repeatedly
-constructed programs the model could not carry. The suite crashed on
-every test at one point (a systematic 50/50 failure). A failure
-corpus gathered from a system's own development is not a random
-sample of program space, but it is a demanding one: these are the
-programs the system's designers could not avoid writing.
+Every historical instance occurred while developing the compiler or
+its test binaries. The authors of the ownership model repeatedly
+constructed programs the model could not carry. One defect in a helper
+used by every generated test binary produced a systematic 50-test
+failure. This establishes a consequential development failure, not a
+frequency estimate for arbitrary Nizam programs.
 
 *Scope discipline.* This is a case study of one compiler's
 ownership-analysis blind spot and the repair trade-offs around it. It
-is not a claim that affine type systems or scope-based destruction
-are unsound in general — Rust's demonstrates otherwise — and the one
-environmental double-free in the record (a stale compiler cache) is
-explicitly excluded from all counts.
+does not claim that affine types or scope-based destruction are
+unsound in general. RustBelt and Oxide establish safety results for
+precisely defined Rust-like models with stronger disciplines
+@jung-rustbelt @weiss-oxide. One environmental double-free caused by a
+stale compiler cache is excluded from every count.

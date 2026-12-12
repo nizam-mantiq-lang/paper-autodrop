@@ -915,12 +915,24 @@ def bindRC (s : State) (x : Var) (t : Ty) (e : Exp) (a : Addr) : State :=
   match e with
   | .var v => if t.isDrop then (s.bind x t a).setOwn v .moved else s.bind x t a
   | _ =>
-    -- construction (aggregate read, alias return, literal): clone
-    -- out of the source's storage — a refcount slot needs writable
-    -- memory, so interned rodata is copied (the p4 fix class) — and
-    -- the fresh buffer starts with one owner
-    let (a', s') := allocHeap s
-    (s'.bind x t a').incRC a'
+    -- Construction, aggregate reads, and alias returns share the
+    -- address and acquire one reference. Heap addresses have a default
+    -- count of zero; static addresses start at one for the permanent
+    -- interning-table reference. A variable move transfers the existing
+    -- reference instead of acquiring another one.
+    (s.bind x t a).incRC a
+
+/-- Unlike repair (b), repair (c) does not clone an aggregate read. -/
+theorem bindRC_idx_aliases (s : State) (x v : Var) (t : Ty) (a : Addr) :
+    (bindRC s x t (.idx v) a).addrOf x = a := by
+  simp [bindRC, State.bind, State.incRC, State.setRC, State.addrOf, lookupAddr]
+
+/-- In p1's construction, the list owner and shallow-read owner share
+address 1 and hold two references before either scope exit. -/
+theorem thmC_p1_two_owners :
+    rcOf (bindRC (bindRC state0 "l" .lst (.lit 1) 1)
+      "s" .str (.idx "l") 1) 1 = 2 := by
+  decide
 
 /-- The (c) sweep: drop of an owned binding decrements; the free
 fires only at zero. -/

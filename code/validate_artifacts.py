@@ -1,0 +1,119 @@
+#!/usr/bin/env python3
+"""Fail if recorded artifacts no longer support the manuscript's core claims."""
+
+import csv
+import json
+from pathlib import Path
+import re
+import statistics
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA = ROOT / "data"
+PROBES = {
+    "p1_byval_read_init", "p2_struct_reassign", "p3_capture_list",
+    "p4_interned_literal", "p5_alias_return",
+}
+MODES = [
+    "base", "asan", "mut_base", "mut_asan", "rf_base", "rf_asan",
+    "rf_mut_base", "rf_mut_asan", "rf_fixed_base", "rf_fixed_asan",
+]
+failures = []
+
+
+def require(condition, message):
+    if not condition:
+        failures.append(message)
+
+
+def rows(name):
+    with (DATA / name).open() as stream:
+        return list(csv.DictReader(line for line in stream if not line.startswith("#")))
+
+
+def probe_rows(mode):
+    result = {row["probe"]: row for row in rows(f"corpus_{mode}.csv")}
+    require(set(result) == PROBES, f"corpus_{mode}.csv has wrong probe set")
+    for probe, row in result.items():
+        require(len(row["compiler_sha256"]) == 64, f"{mode}/{probe}: invalid compiler hash")
+        require((ROOT / row["raw_output"]).is_file(), f"{mode}/{probe}: missing raw output")
+    return result
+
+
+def main():
+    corpus = {mode: probe_rows(mode) for mode in MODES}
+    require(corpus["rf_base"]["p1_byval_read_init"]["exit"] == "0", "clean p1 plain is not clean")
+    require(corpus["rf_asan"]["p1_byval_read_init"]["exit"] == "0", "clean p1 ASan is not clean")
+    require(corpus["rf_mut_base"]["p1_byval_read_init"]["exit"] == "134", "M01 p1 plain is not SIGABRT")
+    p1_report = (ROOT / corpus["rf_mut_asan"]["p1_byval_read_init"]["raw_output"]).read_text()
+    require("AddressSanitizer: attempting double-free" in p1_report, "M01 p1 lacks ASan double free")
+    for probe in ("p4_interned_literal", "p5_alias_return"):
+        require(corpus["rf_base"][probe]["exit"] == "134", f"{probe} residual plain failure missing")
+        require(corpus["rf_mut_base"][probe]["exit"] == "134", f"{probe} M01 baseline changed unexpectedly")
+        require(corpus["rf_fixed_base"][probe]["exit"] == "0", f"{probe} fixed plain is not clean")
+        require(corpus["rf_fixed_asan"][probe]["exit"] == "0", f"{probe} fixed ASan is not clean")
+    for probe in ("p2_struct_reassign", "p3_capture_list"):
+        report = (ROOT / corpus["rf_fixed_asan"][probe]["raw_output"]).read_text()
+        require("LeakSanitizer: detected memory leaks" in report, f"{probe} fixed LSan report missing")
+
+    for name, expected in (("mutation_m01_targeted.csv", 4), ("mutation_m01_self.csv", 2)):
+        detectors = rows(name)
+        require(len(detectors) == expected, f"{name}: expected {expected} checks")
+        require(all(row["mutant_detected"] == "false" for row in detectors), f"{name}: unexpected M01 detection")
+        for row in detectors:
+            require((ROOT / row["raw_build"]).is_file(), f"{name}: missing build log")
+            if row["raw_run"]:
+                require((ROOT / row["raw_run"]).is_file(), f"{name}: missing run log")
+
+    summary = rows("portstress.csv")
+    require(len(summary) == 4, "portstress.csv must contain four configurations")
+    raw = rows("portstress_runs.csv")
+    require(len(raw) == 96, f"expected 96 portstress rows, found {len(raw)}")
+    require(len({row["stdout_sha256"] for row in raw}) == 1, "portstress output differs across trials")
+    for row in summary:
+        measured = [int(item["time_ns"]) for item in raw
+                    if item["config"] == row["config"] and item["phase"] == "measured"]
+        warmup = [item for item in raw if item["config"] == row["config"] and item["phase"] == "warmup"]
+        require(len(measured) == int(row["runs"]) == 21, f"{row['config']}: wrong measured count")
+        require(len(warmup) == int(row["warmups"]) == 3, f"{row['config']}: wrong warmup count")
+        require(int(row["time_median_ns"]) == int(statistics.median(measured)), f"{row['config']}: median mismatch")
+        require(abs(float(row["time_mean_ns"]) - statistics.mean(measured)) < 0.001,
+                f"{row['config']}: mean mismatch")
+        require(abs(float(row["time_stdev_ns"]) - statistics.stdev(measured)) < 0.001,
+                f"{row['config']}: standard deviation mismatch")
+        require(int(row["time_min_ns"]) == min(measured), f"{row['config']}: minimum mismatch")
+        require(int(row["time_max_ns"]) == max(measured), f"{row['config']}: maximum mismatch")
+
+    proof = (DATA / "formal_verification.txt").read_text()
+    require("placeholder_count=0" in proof, "proof placeholder check missing")
+    require("error:" not in proof, "Lean verification contains an error")
+    dependencies = re.findall(r"depends on axioms: \[([^]]*)\]", proof)
+    require(len(dependencies) >= 20, "axiom audit is incomplete")
+    allowed = {"propext", "Classical.choice", "Quot.sound"}
+    for group in dependencies:
+        used = {item.strip() for item in group.split(",") if item.strip()}
+        require(used <= allowed, f"unexpected Lean axioms: {sorted(used - allowed)}")
+
+    for path in (ROOT / "writing").rglob("*"):
+        if path.suffix in (".typ", ".yml") and path.is_file():
+            text = path.read_text()
+            require("—" not in text, f"forbidden em dash in {path.relative_to(ROOT)}")
+    headings = []
+    for path in (ROOT / "writing" / "sections").glob("*.typ"):
+        headings.extend(re.findall(r"#heading\(level: 2\)\[(RQ[1-4]):", path.read_text()))
+    for rq in ("RQ1", "RQ2", "RQ3", "RQ4"):
+        require(headings.count(rq) == 1, f"{rq} occurs {headings.count(rq)} times, expected once")
+
+    result = json.loads((DATA / "result_summary.json").read_text())
+    require(set(result["corpus"]) == PROBES, "result_summary.json has wrong probes")
+    require(set(result["portstress"]) == {"leak", "rf", "leak_deep", "rf_deep"},
+            "result_summary.json has wrong benchmark configurations")
+
+    if failures:
+        for failure in failures:
+            print(f"FAIL: {failure}")
+        raise SystemExit(1)
+    print("artifact validation passed: corpus, detectors, timings, proofs, tables, and style")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,34 @@
+
+=================================================================
+==35827==ERROR: LeakSanitizer: detected memory leaks
+
+Direct leak of 414 byte(s) in 9 object(s) allocated from:
+    #0 0x55c5fbc387ce in calloc (/tmp/opencode/corpus_p2_struct_reassign_rf_fixed_asan+0xe27ce) (BuildId: 6fd792536d7e8041ad20a84dec1214df492772fd)
+    #1 0x55c5fbc8ec34 in mantiq_malloc (/tmp/opencode/corpus_p2_struct_reassign_rf_fixed_asan+0x138c34) (BuildId: 6fd792536d7e8041ad20a84dec1214df492772fd)
+    #2 0x7fcea42278b8 in __libc_start_main /usr/src/debug/glibc/glibc/csu/../csu/libc-start.c:372:3
+    #3 0x55c5fbb85204 in _start (/tmp/opencode/corpus_p2_struct_reassign_rf_fixed_asan+0x2f204) (BuildId: 6fd792536d7e8041ad20a84dec1214df492772fd)
+
+Objects leaked above:
+0x7beea33e0010 (3 bytes)
+0x7beea33e0030 (4 bytes)
+0x7beea33e0090 (3 bytes)
+0x7beea33e00b0 (5 bytes)
+0x7beea33e0110 (3 bytes)
+0x7beea33e0130 (4 bytes)
+0x7beea33e0190 (3 bytes)
+0x7beea33e01b0 (5 bytes)
+0x7cfea33e0040 (384 bytes)
+
+Indirect leak of 15 byte(s) in 4 object(s) allocated from:
+    #0 0x55c5fbc387ce in calloc (/tmp/opencode/corpus_p2_struct_reassign_rf_fixed_asan+0xe27ce) (BuildId: 6fd792536d7e8041ad20a84dec1214df492772fd)
+    #1 0x55c5fbc8ec34 in mantiq_malloc (/tmp/opencode/corpus_p2_struct_reassign_rf_fixed_asan+0x138c34) (BuildId: 6fd792536d7e8041ad20a84dec1214df492772fd)
+    #2 0x7fcea42278b8 in __libc_start_main /usr/src/debug/glibc/glibc/csu/../csu/libc-start.c:372:3
+    #3 0x55c5fbb85204 in _start (/tmp/opencode/corpus_p2_struct_reassign_rf_fixed_asan+0x2f204) (BuildId: 6fd792536d7e8041ad20a84dec1214df492772fd)
+
+Objects leaked above:
+0x7beea33e0050 (3 bytes)
+0x7beea33e0070 (4 bytes)
+0x7beea33e00d0 (3 bytes)
+0x7beea33e00f0 (5 bytes)
+
+SUMMARY: AddressSanitizer: 429 byte(s) leaked in 13 allocation(s).

@@ -1,0 +1,1 @@
+{"runs_per_config":21,"warmups_per_config":3,"schedule":"rotating interleaved configurations","clock":"time.perf_counter_ns","timing_scope":"process startup, workload, and final stdout write"}

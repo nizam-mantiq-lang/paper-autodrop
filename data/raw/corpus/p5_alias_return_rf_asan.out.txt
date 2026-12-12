@@ -1,0 +1,23 @@
+=================================================================
+==34924==ERROR: AddressSanitizer: attempting double-free on 0x7bb0ef9e0010 in thread T0:
+    #0 0x560ed9382fb9 in free (/tmp/opencode/corpus_p5_alias_return_rf_asan+0xe0fb9) (BuildId: 67cb908e7f5f67383f89a3cbe5abad5d0f52925c)
+    #1 0x560ed93d6166 in main (/tmp/opencode/corpus_p5_alias_return_rf_asan+0x134166) (BuildId: 67cb908e7f5f67383f89a3cbe5abad5d0f52925c)
+    #2 0x7f90f0627780 in __libc_start_call_main /usr/src/debug/glibc/glibc/csu/../sysdeps/nptl/libc_start_call_main.h:59:16
+    #3 0x7f90f06278b8 in __libc_start_main /usr/src/debug/glibc/glibc/csu/../csu/libc-start.c:372:3
+    #4 0x560ed92d0204 in _start (/tmp/opencode/corpus_p5_alias_return_rf_asan+0x2e204) (BuildId: 67cb908e7f5f67383f89a3cbe5abad5d0f52925c)
+
+0x7bb0ef9e0010 is located 0 bytes inside of 15-byte region [0x7bb0ef9e0010,0x7bb0ef9e001f)
+freed by thread T0 here:
+    #0 0x560ed9382fb9 in free (/tmp/opencode/corpus_p5_alias_return_rf_asan+0xe0fb9) (BuildId: 67cb908e7f5f67383f89a3cbe5abad5d0f52925c)
+    #1 0x560ed93d615e in main (/tmp/opencode/corpus_p5_alias_return_rf_asan+0x13415e) (BuildId: 67cb908e7f5f67383f89a3cbe5abad5d0f52925c)
+    #2 0x7f90f06278b8 in __libc_start_main /usr/src/debug/glibc/glibc/csu/../csu/libc-start.c:372:3
+    #3 0x560ed92d0204 in _start (/tmp/opencode/corpus_p5_alias_return_rf_asan+0x2e204) (BuildId: 67cb908e7f5f67383f89a3cbe5abad5d0f52925c)
+
+previously allocated by thread T0 here:
+    #0 0x560ed93837ce in calloc (/tmp/opencode/corpus_p5_alias_return_rf_asan+0xe17ce) (BuildId: 67cb908e7f5f67383f89a3cbe5abad5d0f52925c)
+    #1 0x560ed93d9a94 in mantiq_malloc (/tmp/opencode/corpus_p5_alias_return_rf_asan+0x137a94) (BuildId: 67cb908e7f5f67383f89a3cbe5abad5d0f52925c)
+    #2 0x7f90f06278b8 in __libc_start_main /usr/src/debug/glibc/glibc/csu/../csu/libc-start.c:372:3
+    #3 0x560ed92d0204 in _start (/tmp/opencode/corpus_p5_alias_return_rf_asan+0x2e204) (BuildId: 67cb908e7f5f67383f89a3cbe5abad5d0f52925c)
+
+SUMMARY: AddressSanitizer: double-free (/tmp/opencode/corpus_p5_alias_return_rf_asan+0xe0fb9) (BuildId: 67cb908e7f5f67383f89a3cbe5abad5d0f52925c) in free
+==34924==ABORTING

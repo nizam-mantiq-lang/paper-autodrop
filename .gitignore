@@ -1,7 +1,9 @@
 # Build outputs
-writing/main.pdf
+# writing/main.pdf is tracked as the public paper artifact.
 *.aux
 
 # Scratch
 *.log
 *.csv.bak
+__pycache__/
+*.py[cod]

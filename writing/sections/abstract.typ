@@ -1,33 +1,35 @@
-= Abstract
+#heading(level: 1, numbering: none)[Abstract]
 
 Compilers that combine affine ownership with automatic scope-exit
 destruction must keep a binding's ownership *state* aligned with the
 ownership of the heap objects reachable through its *representation*.
 We study a self-hosted systems compiler whose design enforces the
-first — a recursive Copy/Move classification with syntactic move
-tracking — but not the second: a by-value read of an aggregate
-duplicates the representation (struct constructors shallow-copy
-pointer-bearing fields) while the ownership checker still marks the
-destination owned and injects a drop at scope exit. The drop then
-releases storage still reachable from the source.
+first, using a recursive Copy/Move classification and syntactic move
+tracking, but not the second. A by-value read of an aggregate can
+duplicate a pointer-bearing representation while the checker marks the
+destination owned and injects a drop at scope exit. That drop can
+release storage still reachable from the source.
 
-We extract this history into a reproducible failure corpus: six
-documented instances across four alias-producing operation classes,
-all fixed reactively. Replaying the corpus under address sanitization
-against the pinned compiler, we find that two of the six families are
-still live — masked by the shipped build mode, in which the
-destructor of every heap object is a no-op. Leak-mode, we show, is
-itself this bug family's first-line repair: it converts every
-double-free into a leak. We then measure a targeted mutation of the
-compiler's aliasing-init suppression heuristic and find that the
-project's own 53-test suite fails to detect it both on inputs and
-under self-compilation, while a five-probe corpus detects it with
-textbook double-free reports.
+We extract six documented historical instances in five operation
+classes and construct five user-level probes, one per class. One probe
+represents two historical alias-return instances, so no operation class
+is omitted. Replaying these probes against the pinned compiler shows
+that two probes expose invalid frees in our real-free harness; p4's
+outcome depends on its arena-guard stub. The shipped allocator masks
+those failures because its free operation is a no-op. This leak regime prevents the modeled dangling
+pointer violations only by permitting unreclaimed memory; it is not a
+general memory-safety result.
 
-We formalize the mismatch in a small calculus of moves, shallow
-reads, and scope-exit drops, state the unsoundness of scope-based
-destruction without ownership-aware loads, and position four repair
-strategies — loads-produce-loans, deep-by-construction copy
-constructors, field-level refcounting, and drop suppression — on a
-soundness/cost spectrum whose degenerate endpoint is the shipped
-leak-mode.
+For one targeted mutation of the aliasing-init suppression heuristic,
+four selected borrow-checker test files and the tested self-compilation
+path do not detect the change, while a real-free sanitizer probe does.
+This single-mutant result suggests a coverage gap, not a general
+assessment of the test suite. We formalize the mismatch in a small Lean
+calculus. Concrete witnesses establish the original violations, a
+general theorem establishes violation freedom for every statement in
+the modeled leak regime, and a preservation theorem covers all
+`tcheck2`-accepted statements under its context invariant in the
+restricted deep-copy fragment.
+Other repairs are compared at witness level. We report corpus data,
+raw sanitizer logs, benchmark trials with variability, and explicit
+limits on each empirical and formal claim.

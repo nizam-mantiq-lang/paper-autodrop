@@ -1,134 +1,86 @@
-# Mutation study M01 — `is_aliasing_init` disabled
+# Mutation study M01: `is_aliasing_init` disabled
 
-Date: 2026-12-06. Mantiq pinned: `91a43d2` (v0.2.0).
-Patch: `code/mutation/mut01_is_aliasing_init_off.patch` (both
-`return True` sites of `BorrowChecker.is_aliasing_init` → `return
-False`; a straight early-return mutation is REJECTED by the compiler —
-unreachable code after a guaranteed return is a hard error, itself a
-finding about mutation-tooling ergonomics).
-Mutant binary: built by the promoted (unmutated) toolchain; canary
-exact; passes `nizam version`.
+Patch: `code/mutation/mut01_is_aliasing_init_off.patch`. It changes both
+`return True` sites to `return False`. Base source: `91a43d2`. Mutant
+compiler: two-generation build with SHA-256
+`48e16ec424acd0cc69a7c771ad572fe7f30b18df25b6bebb6fb14ee2a8a694f6`.
+Fresh evidence date: 2026-12-12.
 
-## Detection matrix — FULL (real-free mode landed)
+## Detector outcomes
 
-**First mechanism finding: default probe builds run leak-mode**
-(`mantiq_free` no-op — see below), which masks the entire double-free
-family. The corpus probes now carry a TU-level real-free override
-(`mantiq_free` → NULL-safe, arena-aware libc free), restoring the
-allocator regime the six documented instances crashed under.
+`code/mutation/run_detectors.py` records build and run exits, raw logs,
+revision, variant, and compiler hash.
 
-| probe | leak base | leak mut | rf_base (clean, real-free) | rf_asan | rf_mut_base | rf_mut_asan |
-|---|---|---|---|---|---|---|
-| p1 byval read at init | 0 | 0 | 0 | 0 | **134** | **ASan double-free** |
-| p2 struct reassign | 0 | 0 | 0 | leaks | 0 | leaks |
-| p3 capture list | 0 | 0 | 0 | leaks | 0 | leaks |
-| p4 interned literal | 0 | 0 | **134** (`free(): invalid pointer`) | **ASan SEGV** | 134 | ASan SEGV |
-| p5 alias return | 0 | 0 | **134** (`double free`) | **ASan double-free** | 134 | ASan double-free |
+| Detector | Build | Run | M01 killed? | Evidence |
+|---|---:|---:|---|---|
+| `test_borrowck.nz` | 0 | 0 | no | `data/mutation_m01_targeted.csv` |
+| `test_nll_borrowck.nz` | 0 | 0 | no | same |
+| `test_cfg_loops_nll.nz` | 0 | 0 | no | same |
+| `test_cfg_branch_disjoint.nz` | 0 | 0 | no | same |
+| M01 compiler builds itself | 0 | n/a | no | `data/mutation_m01_self.csv` |
+| Self-built compiler on `test_borrowck.nz` | 0 | 0 | no | same |
 
-Leak-mode columns: pre-override data in `data/corpus_{base,asan,
-mut_asan}.csv`. In leak-mode the ONLY mutant detection was p3 under
-ASan (exit 134, glibc-assert variant) — without the real-free
-override, only p3's capture path reaches a real free. In real-free
-mode p3's leak-mode crash disappears (its capture fix holds); the
-suppressed drops show as LeakSanitizer reports instead.
+The tested general-detector outcome is therefore 0/1 mutants killed.
+This is not a claim that the complete official suite was run under M01.
+The optional `--group suite` runner is available for that separate
+experiment.
 
-**Results:**
+## Differential corpus outcome
 
-1. **p4 and p5 are LIVE at `91a43d2`** under the clean compiler in
-   real-free mode — masked by leak-mode in every default build. The
-   corpus found two unpatched instances of the family at the pinned
-   commit. p5's ASan report is textbook (double-free; both frees in
-   `main` — the binding's drop and the alias's drop).
-2. **The heuristic's protection is proven exactly**: with the mutant,
-   p1 flips clean → ASan double-free (rf_mut_asan). The suite does
-   NOT catch this mutation (compiler-on-inputs AND self-compilation
-   both pass) — the corpus probe is its only detector at this commit.
-3. **Leak-vs-crash trade-off made measurable**: the clean compiler's
-   suppressed drops show as LeakSanitizer reports (p2/p3: 414 B and
-   24 B leaks) — `is_aliasing_init` converts the double-free into a
-   leak; the leak is invisible in leak-mode builds.
-4. p2/p3 hold under the mutant in real-free mode: their fix classes
-   (codegen repair in `add_captured_var`; reassignment ordering) are
-   independent of `is_aliasing_init` — consistent with the corpus
-   taxonomy (different operation classes).
+The targeted real-free p1 result is:
 
-## Suite recall (unchanged by real-free mode)
+| Configuration | Plain | ASan/LSan |
+|---|---|---|
+| clean `91a43d2` | 0 | 0 |
+| M01 | 134 | 1, double free |
 
-`test_borrowck.nz`, `test_nll_borrowck.nz`, `test_cfg_loops_nll.nz`,
-`test_cfg_branch_disjoint.nz` pass under the mutant; self-compilation
-(mutant-built compiler) + `test_borrowck.nz` passes. Instance #3's
-fix was two-part and the source-level `String.make` deep copy still
-guards the compiler's own site. Detection recall: **suite 0/1,
-corpus 2/5 (p1, p3-variants) for this mutation; corpus 2/5 LIVE bugs
-(p4, p5) in the clean compiler** — RQ1/RQ3 data.
+The preserved ASan report has the attempted second free and the first
+free in `main`. This kills M01 at the mutation level: targeted corpus
+outcome 1/1. At real-free probe granularity, the differential detection
+is 1/5.
 
-## Repair attempts (slice: "fix p4/p5", mantiq commits bcc4b6b + 07ef273)
+p4 and p5 fail under both clean and M01 compilers. They are two
+pre-existing residual failures in five clean probes, not differential
+M01 detections. p2 and p3 LSan reports likewise are not counted as M01
+kills without a clean-versus-mutant detection transition.
 
-**p4 (owned literal copies)** — 10-line codegen fix: a `"lit" to
-cstr` cast in a String-typed VarDecl init bypassed the StringLiteral
-clone path (the cast emits the rodata pointer); the fix unwraps the
-cast so `__nizam_str_clone` owns the copy. Probe: 134 → 0. The same
-fix class as the original instance #4 repair, applied at the
-construction boundary instead of the literal case only.
+In the fresh leak-mode replay, clean and M01 outcomes are the same for
+each probe. An earlier p3 glibc abort was not reproduced, so the old
+2/5 cross-regime detection statement is withdrawn. No earlier summary
+without raw logs overrides the new evidence.
 
-**p5 (alias-return moves)** — three iterations, each a paper finding:
+## Repair history
 
-1. *Broad rule* (mark every non-Copy byval arg moved — honest
-   loads-produce-loans semantics): **rejected by the suite, 26/53
-   test files fail to compile.** The suite's idioms rely on passing
-   non-Copy values without transfer. Share-on-pass is the language's
-   existing contract; move-on-pass is a language revision, not a bug
-   fix. This is the quantitative cost of repair (a) done honestly.
-2. *Narrow rule, node_inferred_type*: does not work — the field is
-   not populated at borrowck time (DBG: ret=None, arg=None for every
-   arg; 116 stdlib args analyzed with null types).
-3. *Narrow rule, resolved_type*: does not work — resolved_type for
-   String locals misclassifies as copy-kind at borrowck time (is_copy_type
-   says True AND sema_needs_drop_type says False — contradicting the
-   pop_scope condition, which uses the OR).
+The follow-up source tree is `07ef273`:
 
-3'. *Narrow rule, textual annotations* (shipped): callee's return
-   annotation name == argument's declared annotation name, and the
-   name is not a base type. Probe: 134 → 0; IR shows drop(a)
-   suppressed, drop(b) fires. 53/53 suite green, promoted.
+- `bcc4b6b` contains the p4 literal-through-cstr owned-copy repair.
+- `07ef273` adds the narrow alias-return argument-move rule for p5.
 
-The rule is conservative-aliasing: any function returning type T with
-a T-typed argument has that argument moved — a false positive is a
-use-after-move compile error (loud, not a leak). Formal note: this is
-exactly repair (a)'s loan on the source, restricted to the one
-interprocedural shape where the alias is certain.
+A broad move-on-pass rule was tried during development and rejected
+because it conflicted with share-on-pass idioms. The final paper does
+not use the historical 26/53 or 53/53 figures as fresh experimental
+results. The current pinned `run_tests.sh` list is available through
+the optional suite runner, and no full-suite count is asserted without
+a preserved run.
 
-**Residual**: p2/p3 suppressed drops remain as LeakSanitizer leaks
-(414 B / 24 B) — the shipped heuristic's leak side, unfixed by
-design (its fix is repair (a) broadly, or (b)/(c)).
+At `07ef273`, p4 and p5 change from real-free failures to clean plain
+and ASan outcomes. All five plain probes exit 0. p2 and p3 still have
+LSan reports, so this is not a leak-freedom result. The two fixes were
+run together, not as a complete ablation.
 
-## Mechanism notes (for the formal model)
+## Allocator and tooling notes
 
-- `mantiq_free` leak-mode: `std/mem.nz` (and the compiler TU's own
-  override) — NULL-safe, arena-guard retained, then RETURN WITHOUT
-  FREE. The source comment states the intent: "Neutering free
-  extinguishes the whole shallow-copy UAF class; revisit when
-  ownership semantics land." Leak-mode is therefore itself the
-  first-line repair for this bug family — a repair the paper must
-  cost (everything leaks) and position (it is repair (d)'s degenerate
-  form).
-- p4's SEGV: freeing interned (.rodata) storage — the arena-guard
-  (`mantiq_is_arena_ptr`) is a stub in probe builds, so static
-  storage is indistinguishable from heap; the C runtime's interning
-  tables would classify it correctly. The formal model must treat
-  interned/static storage as a separate ownership class.
-- ASan tooling: zig 0.17's ASan fails to link
-  (`__asan_unregister_elf_globals` undefined) → the probe shims
-  (`code/asan/`) disable zig and inject ASan via a clang shim; ASan's
-  default exitcode is 1 (not abort) — the runner records exit codes,
-  reports distinguish.
+- Leak mode leaves `mantiq_free` as a no-op after its checks. The runner
+  derives leak sources by replacing only the probe override's final
+  free call with `return`.
+- Real-free mode retains the canonical probe override: null-safe,
+  arena-aware, then libc `free`.
+- p4's ASan SEGV depends on the arena-guard stub in the probe build.
+- ASan instruments generated probe binaries, not the compiler itself.
+- `ASAN_OPTIONS=detect_leaks=1:exitcode=1` and
+  `LSAN_OPTIONS=report_objects=1` are recorded in environment JSON.
+- Raw logs are durable under `data/raw/`; no result depends on an old
+  `/tmp/opencode` report.
 
-## Raw artifacts
-
-- `data/corpus_{base,asan,mut_asan,rf_base,rf_asan,rf_mut_base,
-  rf_mut_asan}.csv` — every row carries ver + commit + bin.
-- ASan reports: `/tmp/opencode/corpus_*_rf_*.out` (ephemeral; key
-  excerpts quoted here — promote to data/ when the report parser
-  lands).
-- Evidence IR: `/tmp/opencode/p1_mut.ll`, `/tmp/opencode/p1_rf.ll`
-  (drop-injection + TU-override excerpts quoted here).
+See `notes/research-report-revision.md` for the complete review-action
+mapping and verification status.

@@ -1,0 +1,11 @@
+{
+  "group": "self",
+  "recorded_at": "2026-12-12T07:28:49.456240+01:00",
+  "compiler": "/tmp/opencode/autodrop-m01/nizam-m01",
+  "source": "/tmp/opencode/autodrop-m01",
+  "variant": "M01",
+  "total": 2,
+  "detected": 0,
+  "passed": 2,
+  "csv": "data/mutation_m01_self.csv"
+}

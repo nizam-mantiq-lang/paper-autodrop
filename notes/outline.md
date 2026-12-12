@@ -1,78 +1,89 @@
-# Working outline — Who Owns This Buffer?
+# Current paper outline and scope
 
-Pinned mantiq commit: `91a43d2` (v0.2.0 release + docs; update when the
-described surface changes). Seed plan: `mantiq/research/paper-idea.md`
-(scope corrections there are binding). Idea digest:
-`mantiq/research/paper-ideas.md` Idea 1 (F1 + F2 + F6).
+Baseline replay: `91a43d2`. Final p4/p5 repairs and portstress:
+`07ef273`. The intermediate `bcc4b6b` is cited for the literal-copy
+change but is not presented as the final narrow repair result.
 
-## Thesis (draft)
+## Thesis
 
-Scope-exit destruction is sound only when the compiler can establish
+Scope-exit destruction is sound only when the compiler establishes
 that each value scheduled for destruction owns the storage its
-destructor will release. Nizam's type-level Copy/Move classification
-plus syntactic move tracking does not establish that fact for shallow
-aggregate reads and copies: a by-value read of an aggregate duplicates
-the *representation* (struct ctor shallow-copies pointer-bearing
-fields), the borrow checker still marks the destination `Owned`, and
-auto-drop later frees storage still reachable from the source.
+destructor releases. Nizam's type-level Copy/Move classification and
+syntactic move tracking do not establish that fact for the modeled
+shallow aggregate reads and copies.
+
+## Corpus terminology
+
+- Six historical instances in five operation classes.
+- C1: by-value aggregate read at initialization, instance #3, p1.
+- C2: struct-constructor copy on reassignment, instance #5, p2.
+- C3: closure capture-list lowering copy, instance #6, p3.
+- C4: drop of unowned/interned storage, instance #4, p4.
+- C5: alias return, instances #1 and #2 together, p5.
+- Five user-level mechanism probes, one per class. They are not literal
+  replays of six internal sites.
+- Five historical incidents had fixes at the baseline; #5 was pending.
+  Clean residual probe outcomes are reported separately.
 
 ## Story arc
 
-1. **Intro** — the invariant: a generated destructor must only release
-   allocations owned by the value being destroyed. One design hole →
-   six documented real failures in one self-hosted compiler.
-2. **Background** — Nizam's ownership model: affine moves (0026),
-   recursive Copy classification, compiler-injected auto_drops with
-   null-checking drop sites; what the borrow checker does and does not
-   track (0048 NLL exists — do not describe the compiler as
-   borrow-free).
-3. **Case study subject** — the self-hosted compiler: why a compiler's
-   own engineering record is good evidence (multi-binary suites, gdb/
-   ASan-grade diagnosis), and where it is not (frozen-builder era
-   masks/forces workarounds).
-4. **Bug taxonomy** — the corpus (`notes/corpus.md`): six instances,
-   the alias-producing operation in each (byval List/Dict reads,
-   struct-ctor copies, capture-list copies, interned literals),
-   symptom (double-free / UAF / garbage reads), and the fix class
-   (heuristic / deep-copy workaround / codegen repair).
-5. **Formal model** — small calculus: Copy/Move classification
-   (recursive), by-value reads, struct construction, scope-exit drops.
-   State + prove the unsoundness of scope-based auto-drop without
-   ownership-aware loads (the corpus instances are the
-   counterexamples). Mechanize (Coq/Lean, ~2–3k LOC target).
-6. **Repairs** — candidates: (a) loads produce loans (0048 NLL
-   integration), (b) copy-constructors deep by construction (Hylo/Val
-   mutable value semantics), (c) field-level refcounts / copy-on-assign
-   fat slots (the dict note), (d) the shipped `is_aliasing_init`
-   heuristic. Cost each: runtime, code size, expressiveness (how much
-   `String.make` boilerplate disappears).
-7. **Evaluation** — corpus replay under ASan before/after each repair;
-   mutation-style study (revert each fix → does the suite catch it?);
-   suites: `probes/*.nz`, `src/tests/test_borrowck.nz`,
-   `test_nll_borrowck.nz`, `test_cfg_loops_nll.nz`, portstress.
-8. **Related work** — RustBelt (semantic soundness), Polonius
-   (OOPSLA'20), Hylo/Val (deep-copy copy ctors — closest prior design;
-   the *failure mode* of getting it wrong in an auto-drop compiler is
-   unpublished), Swift move-only classes.
-9. **Discussion** — threats to validity: frozen-builder era, heuristic
-   vs proof boundary, populations (compiler-internal vs user-program),
-   the excluded environmental stale-cache double-free.
+1. Introduction: ownership invariant, scoped contributions, and no
+   general claim that affine types or automatic drop are unsound.
+2. Background: subject Copy/Move and current NLL implementation,
+   shallow construction, and allocator masking.
+3. Case study: historical record, frozen builder, fixed population
+   rule, excluded stale-cache incident, and provenance.
+4. Taxonomy: six instances, five classes, five probes.
+5. Formal model: exact three-type big-step calculus, A1-A4, witness
+   counterexamples, general no-free theorem, and restricted general
+   deep-copy preservation theorem.
+6. Repairs: loans, deep copies, reference counts, suppression, and
+   leak mode, distinguished by proof scope and resource cost.
+7. Evaluation: RQ1 residual probes, RQ2 M01 detection, RQ3 targeted
+   fixes, RQ4 source-level clone-proxy benchmark.
+8. Related work: primary Rust, Polonius, C++, Hylo/Val, Swift, bug
+   study, mutation, sanitizer, and Lean sources with scoped claims.
+9. Discussion: consolidated threats and applicability conditions.
+10. Conclusion: no claim beyond the recorded evidence.
+11. Artifact guide: exact reproduction and evidence map.
 
-## Open questions
+## Research questions and answer locations
 
-- RQ1 frequency claims need a program corpus — is the compiler's own
-  source + std + probes enough, or do we need a small third-party
-  corpus?
-- Does `is_aliasing_init`-style suppression subsume (a)/(b) at lower
-  cost, or does it leak (drops silently skipped = memory leaks —
-  quantify the leak side)?
-- Formal model: how much of the recursive Copy classification can the
-  ~2–3k LOC model absorb before it stops being "small"?
-- Venue: OOPSLA vs ISSTA framing changes §7's weight.
+- RQ1, Section 7.2: p4 and p5 have clean residual real-free failures;
+  p4 depends on the arena stub. Plain leak runs mask them, while LSan
+  outcomes remain visible in several probes.
+- RQ2, Section 7.3: selected general detectors do not kill M01;
+  real-free p1 does. p4/p5 are not differential detections. The current
+  replay has 1/5 differential probes, not a general mutation score.
+- RQ3, Section 7.4: at `07ef273`, all plain probes and p1/p4/p5
+  sanitizer runs are clean; p2/p3 LSan reports remain. No full-compiler
+  safety conclusion follows.
+- RQ4, Section 7.5: 3 warmups and 21 trials per configuration, with
+  median, mean, sample standard deviation, range, raw samples, and
+  paired baselines. The deep-copy configuration is a source proxy.
+
+## Binding scope corrections
+
+- NLL exists in the pinned compiler. Do not call it borrow-free.
+- The stale-cache double-free is environmental and excluded.
+- Historical compiler incidents and new user-level probes are separate
+  populations.
+- Hylo is not evidence for implicit deep copies on every read.
+- Leak mode gives only modeled dangling-pointer safety, with potential
+  unbounded growth.
+- General Theorem 3 applies to repair (b) in the restricted calculus.
+  Repairs (a), (c), and (d) are witness-level.
+- Four compared repair strategies are not claimed exhaustive.
 
 ## Status
 
-- [x] Project scaffold, corpus extracted (`notes/corpus.md`)
-- [ ] Formal calculus draft + unsoundness statement
-- [ ] Corpus probe files under ASan (before/after harness)
-- [ ] Mutation study harness
+- [x] Corpus and taxonomy reconciled.
+- [x] Clean/M01/fixed corpus replay with durable raw reports.
+- [x] M01 targeted and self-compilation detector logs.
+- [x] Formal calculus and axiom audit, including corrected refcount
+      sharing semantics.
+- [x] Portstress raw trials and statistical summaries.
+- [x] Primary citations and labeled cross-references.
+- [x] Artifact manifest and reproduction drivers.
+- [x] Research report action checklist in
+      `notes/research-report-revision.md`.

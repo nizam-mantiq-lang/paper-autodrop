@@ -1,55 +1,117 @@
-= Discussion
+= Discussion <discussion>
 
-#heading(level: 2)[Threats to validity]
+#heading(level: 2)[Threats to validity and limitations] <threats>
 
-*Single-compiler case study.* Generalization from the corpus to other
-auto-drop designs is by the formal model (§5), not by the corpus: the
-model isolates the four axioms, and any design instantiating them
-inherits Theorem 1. The corpus shows the theorems' hypotheses are not
-artificial — a working compiler produced them all.
+*Selection and construct validity.* The six historical incidents are a
+retrospective, author-selected record from one compiler, not a sampled
+population. Five author-written user-level probes represent five
+operation classes, with p5 covering two alias-return incidents. They
+are not exact replays of the original compiler-internal sites, and the
+five-class granularity is a taxonomy choice. We therefore avoid
+frequency estimates and keep historical status, clean-probe outcomes,
+and M01 differential outcomes separate. All historical incidents are
+classified as compiler-development artifacts; no ambiguous user-program
+population claim remains.
 
-*The frozen-builder era.* Several fixes were made while the compiler
-was compiled by a frozen bootstrap binary, forcing source-level
-workarounds. The corpus records the fix class of every instance;
-frequency claims do not count workarounds as repairs.
+*Revision and fix coverage.* Baseline replay uses `91a43d2`, while the
+combined p4/p5 repairs and benchmark use `07ef273`. The results need
+not describe newer compilers. Five historical incidents had fixes at
+the baseline and #5 was pending; residual p4/p5 probe failures do not
+prove those same original sites were still broken. The two follow-up
+fixes were tested together, without a full ablation of interactions.
+Source workarounds from the frozen-builder era also complicate causal
+attribution to a single compiler change.
 
-*Populations.* Instances #1–#6 mix compiler-internal values with
-user-program patterns; the probes reproduce the user-program shapes
-of all classes, but the raw instance sites are compiler-internal. The
-population rule is fixed before any frequency quantification.
+*One mutation and selected detectors.* M01 changes two return sites in
+one heuristic at one revision. Four named test files and one
+self-compilation path are the general detectors in the preserved run.
+One killed mutant is an existence case, not a mutation score or a
+conclusion about every project test. Additional operators, compiler
+revisions, independently generated mutants, and a complete suite run
+under M01 are needed for generalization. Clean p4/p5 failures are
+excluded from differential detection counts.
 
-*The leak-mode confound.* All "fixed" appearances at the pin are
-confounded by leak-mode; we report both regimes for every probe. The
-masking is itself a finding: a build configuration can make an entire
-unsoundness family unobservable without changing the compiler's
-soundness in any regime where allocation is real.
+*Harness and instrumentation dependence.* ASan instruments generated
+probe binaries, not the compiler itself. p4's invalid-free outcome
+relies on the probe arena-guard stub; a production interning table
+could classify that address differently. Allocator assertions and leak
+layouts can vary across runs, as shown by the non-reproduced historical
+p3 abort and configuration-specific LSan totals. Sanitizer exit codes
+and reports are preserved so readers can distinguish clean exits,
+invalid frees, and leaks. No sanitizer run establishes the absence of
+other unsafe-code defects.
 
-*Corpus size.* Six instances, five probes. The claim is not
-statistical; it is that the family is real, reproducible, live at the
-pin in two of six classes, and detectable where the suite is not.
+*Benchmark external validity.* Portstress is one short synthetic
+p1-heavy workload on one two-core host. Process startup and final output
+are included, and CPU frequency and background activity are not
+controlled. Three warm-ups, 21 measured trials, and rotating order
+reduce but do not eliminate those effects. The reported standard
+deviations describe this sample, not other systems. The explicit
+`String.make` configuration is a repair-(b) proxy rather than an
+automatic compiler repair, and one linked binary per configuration is
+not a code-size distribution. Repairs (a) and (c) remain unmeasured.
 
-#heading(level: 2)[What the leak-mode posture means]
+*Causal attribution.* No memory profile establishes that clone-induced
+allocator pressure caused a timing ratio. Identical or similar leaks
+across clean, M01, and fixed runs do not isolate
+`is_aliasing_init` as their cause. The p4/p5 fixes, the original p1
+source-level deep copy, and the suppression heuristic can overlap.
+The data support the displayed outcomes, not a unique causal account
+for every outcome.
 
-Leak-mode is a sound engineering response to a broken ownership
-model, and the record is honest about it ("revisit when ownership
-semantics land"). But it has a cost the compiler community should
-name: a systems language whose shipped build mode *leaks by design*
-prices every allocation-heavy program in unbounded growth. The
-contribution of this paper is to make the trade-off explicit and
-measured: soundness via leak (shipped), soundness via suppression
-(shipped heuristic, leaks on false positives), soundness via loans
-(NLL machinery, exists), soundness via deep copies (runtime cost,
-measurable), soundness via refcounts (traffic cost). There is no
-configuration at the pin that is both sound and non-leaking.
+*Formal fidelity.* The calculus has three types, four expression forms,
+one address per binding, and no general calls, recursive aggregate
+representation, conditionals, loops as syntax, globals, unsafe
+foreign-function interface (FFI), interior mutability, concurrency, or
+allocation failure. `tcheck2` is a
+restricted consumption checker, not the full subject NLL analysis.
+Theorem 1 is witness-level. Theorem 2 is general for the modeled
+statements but covers only three violation constructors from a clean
+freed set. Theorem 3 is general for `tcheck2`-accepted statements under
+`CtxInv` and repair (b), not for full Nizam. Repairs (a), (c), and (d)
+remain witness-level. No compiler-to-calculus correspondence theorem
+is provided.
+
+*Resource safety and repair exhaustiveness.* Leak sizes, exhaustion,
+and leak freedom are outside the formal safety results. Leak mode
+prevents the modeled free-related violations by leaving memory
+unchanged, not by reclaiming resources safely. The four compared
+repairs are a selected design set, not an exhaustive list of ownership
+or destruction strategies.
+
+#heading(level: 2)[Interpreting leak mode]
+
+Leak mode is a pragmatic mitigation for the observed free-related
+failures, not a proof of compiler safety. Drop glue still executes, but
+`mantiq_free` does not reclaim storage. In the formal fragment this
+prevents the three modeled violation constructors from arising under
+Theorem 2's initial-state condition. In the probes it masks the
+corresponding invalid-free symptoms while LSan can still report
+unreclaimed objects. The trade-off is loss of reclamation and
+potentially unbounded memory growth during execution. Bounds errors,
+races, unsafe interoperability, and resource exhaustion remain outside
+the theorem.
+
+None of the tested `91a43d2` configurations is both free of observed
+violations in our harness and free of reported leaks. This empirical
+statement is limited to the tested configurations and reports; it is
+not a proof that every possible configuration is unsafe or leaking.
 
 #heading(level: 2)[Applicability beyond the subject]
 
-The axioms of §5 are not exotic: any design combining (i) value
-semantics with shallow struct construction, (ii) a per-type
-Copy/Move classification, and (iii) compiler-injected destruction
-instantiates them. Rust avoids the family by requiring `Clone` for
-by-value reads of non-`Copy` aggregates — the type system forces the
-deep copy to be written. Hylo avoids it by making the deep copy
-implicit. The subject compiler avoided it operationally by neutering
-`free`. The design space between these three answers is where the
-family lives, and the corpus is what it looks like from inside.
+A design inherits Theorem 1's counterexample only when it accepts the
+corresponding A1-A4 rules and witness shapes. Value semantics,
+Copy/Move classification, and injected destruction alone are not enough
+to infer unsoundness: the critical additional rule is that a shallow
+read can create a new independently dropped owner without recording
+provenance.
+
+Rust prevents the analogous shallow duplication through move, place,
+and borrowing rules. Moving an owned value can transfer ownership;
+retaining the source while independently duplicating a non-`Copy`
+value generally requires an explicit operation such as `.clone()`
+@rust-copy. There is no universal `Clone` requirement for every
+aggregate read. Hylo instead emphasizes value independence, explicit
+copying, and projections rather than our unconditional implicit clone
+@hylo-language. These comparisons identify design alternatives, not a
+claim that one mechanism is necessary or sufficient in every language.

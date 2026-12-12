@@ -1,0 +1,7 @@
+=== Starting Non-Lexical Lifetimes (NLL) Test Suite (Spec 0013) ===
+  [PASS] NLL Early Release (assign after last use permitted)
+  [PASS] Move While Borrowed correctly rejected (E0403)
+  [PASS] Assign While Borrowed correctly rejected (E0404)
+  [PASS] Concurrent Mutable Borrows correctly rejected (E0405)
+  [PASS] Dangling Stack Reference correctly rejected (E0407)
+=== All NLL Verification Tests Passed! ===

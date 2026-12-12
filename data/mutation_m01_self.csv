@@ -1,0 +1,3 @@
+detector,build_exit,run_exit,mutant_detected,ver,commit,variant,compiler_sha256,raw_build,raw_run
+self-compilation,0,NOT-APPLICABLE,false,Nizam Self-Hosting Compiler v0.2.0,91a43d2,M01,48e16ec424acd0cc69a7c771ad572fe7f30b18df25b6bebb6fb14ee2a8a694f6,data/raw/detectors/self/self_compiler.build.txt,
+self-built compiler on src/tests/test_borrowck.nz,0,0,false,Mantiq Self-Hosting Compiler v0.2.0,91a43d2,M01,c2c24092f8b7aa4d7637e15e2fb28d05e367461c83c64a7b6140a244be2edc1f,data/raw/detectors/self/self_test_borrowck.build.txt,data/raw/detectors/self/self_test_borrowck.run.txt

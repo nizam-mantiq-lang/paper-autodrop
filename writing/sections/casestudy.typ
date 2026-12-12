@@ -1,54 +1,66 @@
-= Case Study: The Compiler as Evidence Source
+= Case Study: The Compiler as Evidence Source <case-study>
 
-The corpus comes from one self-hosted compiler's engineering record.
-Three properties make that record usable as evidence — and one makes
-it dangerous to over-read.
+The historical corpus comes from one self-hosted compiler's
+engineering record @mantiq-runtime-notes. Its mechanism-level diagnoses
+are valuable, but its development setting limits generalization.
 
-#heading(level: 2)[Why the record is good evidence]
+#heading(level: 2)[Why the record is useful evidence]
 
-*Real, diagnosed, fixed in-tree.* Each instance was a crash or
-corruption during development of the compiler itself, diagnosed with
-gdb (faulting PC inside hash-string loops, dereferencing freed
-buffers) or instrumented builds (printf instrumentation of node
-pointers and buffer addresses), fixed with a commit, and documented
-in a running engineering log with mechanism-level explanations.
+*Real, diagnosed incidents.* Each instance was a crash or corruption
+during development, diagnosed with gdb, such as a faulting PC inside
+hash-string loops, or with instrumentation of node pointers and buffer
+addresses. Five incidents had in-tree fixes at the historical pin.
+Instance #5 had a mechanism-level diagnosis and a pending repair. The
+record therefore does not support the claim that every incident was
+already fixed.
 
-*Multi-binary amplification.* The compiler compiles test binaries;
-one aliasing bug in a helper used by every binary turned a single
-defect into a 50/50 suite failure (`free(): double free detected in
-tcache 2` on every test). Frequency claims therefore have a floor:
-these are not one-in-a-million paths.
+*Multi-binary amplification.* The compiler compiles test binaries. One
+aliasing bug in a helper used by every binary turned a single defect
+into a 50-test suite failure with `free(): double free detected in
+tcache 2`. This shows systematic reachability in that suite. It is not
+a sampled failure rate for other programs.
 
 *Self-hosting as a stressor.* The compiler compiles itself, and its
-own source is a large, idiomatic Nizam program — full of aggregate
-manipulation. Self-compilation repeatedly exercised the family on
-code the authors could not restructure away.
+source is a large, idiomatic Nizam program full of aggregate
+manipulation. Self-compilation repeatedly exercised these paths on
+code the authors could not simply restructure away.
 
-#heading(level: 2)[Why the record must be over-read with care]
+#heading(level: 2)[Why the record needs careful interpretation]
 
 *The frozen-builder era.* For a period the compiler was compiled by a
 frozen bootstrap binary whose baked-in analysis could not change.
-Some fixes from that era are *source-level workarounds* (deep-copying
-strings by hand) rather than compiler repairs, and some defects were
-masked (unknown struct fields compiled to index 0). The corpus
-records the fix class of every instance for exactly this reason.
+Some fixes from that era are *source-level workarounds*, such as
+manually deep-copying strings, rather than compiler repairs. Some
+defects were masked, including unknown struct fields compiling to
+index 0. The corpus records the fix class of every instance for this
+reason.
 
-*Populations.* Some instances are compiler-internal values (its own
-`String`/`List` bookkeeping); others are user-program patterns the
-compiler miscompiled. We keep the two populations distinct and draw
-frequency conclusions only from the union with per-instance
-classification.
+*Incident and probe populations.* The six historical incidents all
+occurred in compiler development or generated test artifacts. The five
+paper probes are newly authored user-level mechanism reproducers.
+They are not a random sample of user programs and are not literal
+replays of the original internal sites. We keep historical incident
+counts, clean-compiler probe outcomes, and mutant-detection outcomes
+as three separate populations.
 
 *The excluded environmental failure.* One recorded double-free was
-caused by a stale compiler cache (objects compiled by an older
-compiler version), not by the aliasing family. It is excluded from
-every count in this paper.
+caused by a stale compiler cache containing objects from an older
+compiler version, not by the aliasing family. It is excluded from every
+count in this paper.
 
-#heading(level: 2)[The pinned subject]
+#heading(level: 2)[Pinned subjects and provenance]
 
-All measurements in this paper pin the compiler at commit `91a43d2`
-(v0.2.0): the released self-hosted build, with the borrow checker
-landed and the leak-mode allocator shipped. The corpus probes build
-against it with a TU-level allocator override that restores real
-freeing (§7.1); every recorded number carries the compiler's version
-output and commit hash in the same CSV row.
+The baseline corpus experiments pin the compiler source at commit
+`91a43d2` (v0.2.0), after the borrow checker landed and with leak mode
+shipped. The two follow-up repairs and the benchmark use `07ef273`.
+The intermediate `bcc4b6b` development stage is not used for the final
+repair results in this revision.
+
+The probes build with explicit compiler, library, cache, linker, and
+sanitizer settings. Each CSV has a timestamp and environment record;
+each row records the source revision, compiler version string,
+compiler-binary SHA-256 digest, and raw output path. Environment files
+record the CPU, memory, operating system, and tool versions. The
+compiler's version string alone does not identify a binary, so the
+digest is part of the provenance rather than inferred from the source
+checkout. @evaluation gives the complete method and artifact layout.

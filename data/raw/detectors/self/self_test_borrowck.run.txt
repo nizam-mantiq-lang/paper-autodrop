@@ -1,0 +1,7 @@
+test_borrow1.nz:4:13: borrow error: use of moved variable
+Test 8 (Use-After-Move Detection): PASSED!
+Test 9 (No False Positives): PASSED!
+Test 10 (Move then Redeclare): PASSED!
+Test 11 (Copy Type No Move): PASSED!
+Test 13 (Auto-Drops Injection): PASSED!
+Test 14 (Context Manager Auto-Drop): PASSED!

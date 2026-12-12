@@ -1,8 +1,8 @@
-// Nizam/Mantiq research paper — Idea 1 (aliasing × auto-drop).
+// Nizam/Mantiq research paper: Idea 1, aliasing and auto-drop.
 //
 // Neutral single-column draft layout. When a venue is picked, swap the
-// preamble for the venue's Typst template (ACM OOPSLA / IEEE ISSTA) —
-// section files and numbering are venue-independent.
+// preamble for the venue's Typst template. Section files and labeled
+// cross-references remain venue-independent.
 
 #let title = "Who Owns This Buffer? A Failure Study of Shallow Aliases and Automatic Drop in a Self-Hosted Compiler"
 #let authors = [Its Red X]
@@ -24,7 +24,7 @@
   #text(size: 11pt)[#authors]
 
   #v(0.2em)
-  #text(size: 9pt, fill: luma(100))[Draft — #draft. Corpus pinned to mantiq `91a43d2`.\ Revision r1; structure per `notes/outline.md`.]
+  #text(size: 9pt, fill: luma(100))[Draft #draft. Baseline corpus: mantiq `91a43d2`.\ Repairs and portstress: `07ef273`. Revision r2; public artifact appendix included.]
 ]
 
 #v(1em)
@@ -50,5 +50,8 @@
 #include "sections/discussion.typ"
 
 #include "sections/conclusion.typ"
+
+#pagebreak()
+#include "sections/artifact.typ"
 
 #bibliography("refs.yml", title: "References")

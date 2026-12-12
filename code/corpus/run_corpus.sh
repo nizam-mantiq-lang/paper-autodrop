@@ -1,56 +1,100 @@
 #!/usr/bin/env bash
-# Corpus replay runner (RQ1 raw data + eval §1).
-#
-# Builds each corpus probe with the PINNED mantiq build and records
-# exit status + mode into data/corpus_<mode>.csv.
+# Reproduce one corpus configuration with durable logs and provenance.
 #
 # Usage:
-#   bash code/corpus/run_corpus.sh <mode>          # mode: base|asan
+#   NIZAM_BIN=/path/nizam MANTIQ=/path/source VARIANT=clean \
+#     bash code/corpus/run_corpus.sh MODE
 #
-# Modes:
-#   base — plain binaries (promoted toolchain behavior).
-#   asan — ASan-instrumented probe binaries (a zigshim that injects
-#          -fsanitize=address into the probe link; the compiler itself
-#          is not instrumented — the bug lives in the probe's drop
-#          glue). Requires a build with the fix under test REVERTED to
-#          show errors; with fixes active, ASan reports LEAKS (the
-#          suppressed drops).
-#
-# Conventions: every output records the compiler's `nizam version`, the
-# mantiq commit, and the toolchain binary used. No hand-copied numbers.
+# Modes: base, asan, mut_base, mut_asan, rf_base, rf_asan,
+#        rf_mut_base, rf_mut_asan, rf_fixed_base, rf_fixed_asan.
+# base/asan and mut_base/mut_asan use leak mode. rf_* uses the probes'
+# real-free override. The caller selects the clean, M01, or fixed compiler.
 
 set -u
 HERE="$(cd "$(dirname "$0")" && pwd)"
 REPO_ROOT="$(cd "$HERE/../.." && pwd)"
 MODE="${1:-base}"
-OUT="$REPO_ROOT/data/corpus_$MODE.csv"
-mkdir -p "$REPO_ROOT/data"
+case "$MODE" in
+    base|asan|mut_base|mut_asan|rf_base|rf_asan|rf_mut_base|rf_mut_asan|rf_fixed_base|rf_fixed_asan) ;;
+    *) echo "unknown mode: $MODE" >&2; exit 2 ;;
+esac
 
-# Pinned toolchain: promoted chain-green build by default.
+OUT="$REPO_ROOT/data/corpus_$MODE.csv"
+RAW="$REPO_ROOT/data/raw/corpus"
+mkdir -p "$REPO_ROOT/data" "$RAW"
+
 NIZAM_BIN="${NIZAM_BIN:-$HOME/.local/share/nizam-tools/nizam-new}"
 MANTIQ="${MANTIQ:-$REPO_ROOT/../mantiq}"
-# Import resolution: the distribution fallback probes NIZAM_STD_PATH
-# (sema.nz load_imported_module), then the compiler's baked-in lib dir.
+VARIANT="${VARIANT:-clean}"
+ZIG14="${ZIG14:-/home/red-x/zig14/zig-x86_64-linux-0.14.1/zig}"
 export NIZAM_STD_PATH="${NIZAM_STD_PATH:-$MANTIQ}"
-# The link step compiles tree_sitter_helper.c, which includes
-# tree_sitter/api.h from the lib dir's vendor tree (zig cc honors
-# CPATH).
 export CPATH="${MANTIQ}/vendor:${MANTIQ}:${CPATH:-}"
 
-echo "probe,exit,mode,ver,commit" > "$OUT"
+ALLOCATOR=real-free
+case "$MODE" in base|asan|mut_base|mut_asan) ALLOCATOR=leak ;; esac
+INSTRUMENTATION=plain
+case "$MODE" in
+    *asan)
+        INSTRUMENTATION=asan-lsan
+        export PATH="$HERE/../asan/zigshim:$HERE/../asan/clangshim:$PATH"
+        export ASAN_OPTIONS="${ASAN_OPTIONS:-detect_leaks=1:exitcode=1}"
+        export LSAN_OPTIONS="${LSAN_OPTIONS:-report_objects=1}"
+        ;;
+esac
+export ZIG14
+export LD_LIBRARY_PATH="${MANTIQ}:${LD_LIBRARY_PATH:-}"
+
 VER="$("$NIZAM_BIN" version 2>/dev/null | head -1)"
 COMMIT="$(git -C "$MANTIQ" rev-parse --short=7 HEAD 2>/dev/null || echo unknown)"
-echo "# mode=$MODE ver=$VER commit=$COMMIT bin=$NIZAM_BIN $(date -Iseconds)" >> "$OUT"
+COMPILER_SHA="$(sha256sum "$NIZAM_BIN" | awk '{print $1}')"
+ENV_JSON="$REPO_ROOT/data/environment_corpus_$MODE.json"
+python3 "$REPO_ROOT/code/record_environment.py" \
+    --output "$ENV_JSON" --experiment "corpus_$MODE" \
+    --compiler "$NIZAM_BIN" --source "$MANTIQ" --variant "$VARIANT"
+
+printf '%s\n' 'probe,exit,mode,allocator,instrumentation,ver,commit,variant,compiler_sha256,raw_output' > "$OUT"
+printf '# recorded=%s environment=%s compiler=%s\n' \
+    "$(date -Iseconds)" "data/$(basename "$ENV_JSON")" "$NIZAM_BIN" >> "$OUT"
 
 for p in "$HERE"/p*.nz; do
     name="$(basename "$p" .nz)"
     bin="/tmp/opencode/corpus_${name}_${MODE}"
+    src="/tmp/opencode/corpus_${name}_${MODE}.nz"
+    build_log="$RAW/${name}_${MODE}.build.txt"
+    run_log="$RAW/${name}_${MODE}.out.txt"
     rm -f "$bin"
-    if ! "$NIZAM_BIN" build "$p" -o "$bin" --no-cache --lib-dir "$MANTIQ" > "/tmp/opencode/corpus_${name}_${MODE}.log" 2>&1; then
-        echo "$name,BUILD-FAIL,$MODE,$VER,$COMMIT" >> "$OUT"
+
+    if [ "$ALLOCATOR" = leak ]; then
+        # The canonical probes contain a real-free override. For leak-mode
+        # runs, replace only its final free call with a return, retaining
+        # the null and arena checks. Fail if the expected line is absent.
+        if ! grep -q '^    free(ptr_val)$' "$p"; then
+            echo "missing allocator override in $p" >&2
+            exit 3
+        fi
+        sed 's/^    free(ptr_val)$/    return/' "$p" > "$src"
+    else
+        cp "$p" "$src"
+    fi
+
+    "$NIZAM_BIN" build "$src" -o "$bin" --no-cache --lib-dir "$MANTIQ" \
+        > "$build_log" 2>&1
+    build_rc=$?
+    if [ "$build_rc" != 0 ]; then
+        cp "$build_log" "$run_log"
+        rel="data/raw/corpus/$(basename "$run_log")"
+        printf '%s,BUILD-FAIL-%s,%s,%s,%s,%s,%s,%s,%s,%s\n' \
+            "$name" "$build_rc" "$MODE" "$ALLOCATOR" "$INSTRUMENTATION" \
+            "$VER" "$COMMIT" "$VARIANT" "$COMPILER_SHA" "$rel" >> "$OUT"
         continue
     fi
-    LD_LIBRARY_PATH="$MANTIQ" timeout 60 "$bin" > "/tmp/opencode/corpus_${name}_${MODE}.out" 2>&1
-    echo "$name,$?,$MODE,$VER,$COMMIT" >> "$OUT"
+
+    timeout 60 "$bin" > "$run_log" 2>&1
+    rc=$?
+    rel="data/raw/corpus/$(basename "$run_log")"
+    printf '%s,%s,%s,%s,%s,%s,%s,%s,%s,%s\n' \
+        "$name" "$rc" "$MODE" "$ALLOCATOR" "$INSTRUMENTATION" \
+        "$VER" "$COMMIT" "$VARIANT" "$COMPILER_SHA" "$rel" >> "$OUT"
 done
+
 cat "$OUT"

@@ -1,60 +1,248 @@
-# References — seed entries for the related-work section.
-# Fill in exact venues/pages when the related-work section is drafted.
+# Primary references for ownership, empirical methods, sanitizers, and Lean.
+# URL dates are access dates, not publication dates.
 
 jung-rustbelt:
-  type: Misc
+  type: Article
   title: "RustBelt: Securing the Foundations of the Rust Programming Language"
-  author:
-    - "Jung, Ralf"
-    - "Jourdan, Jacques-Henri"
-    - "Krebbers, Robbert"
-    - "Dreyer, Derek"
+  author: ["Jung, Ralf", "Jourdan, Jacques-Henri", "Krebbers, Robbert", "Dreyer, Derek"]
   date: 2018
-  url: "https://plv.mpi-sws.org/rustbelt/popl18/"
-  note: "POPL 2018 — semantic soundness of Rust's type system and borrow checker"
+  page-range: "66:1-66:34"
+  serial-number:
+    doi: "10.1145/3158154"
+  url: "https://dl.acm.org/doi/10.1145/3158154"
+  parent:
+    type: Periodical
+    title: "Proceedings of the ACM on Programming Languages"
+    volume: 2
+    issue: "POPL"
+    publisher: "Association for Computing Machinery"
 
-polonius:
-  type: Misc
-  title: "Polonius: A Dataflow-Based Borrow Checker"
-  author:
-    - "Vella, Niko"
-    - "Klabnik, Steve"
-    - "Vilhelm,"
-    - "others"
-  date: 2020
-  url: "https://rustc-dev-guide.rust-lang.org/borrow_check.html"
-  note: "OOPSLA 2020 'Lifecycle of a Loan' line of work; Datalog formulation of NLL"
+weiss-oxide:
+  type: Report
+  title: "Oxide: The Essence of Rust"
+  author: ["Weiss, Aaron", "Gierczak, Olek", "Patterson, Daniel", "Ahmed, Amal"]
+  date: 2021-10-19
+  organization: "arXiv, arXiv:1903.00982v4"
+  serial-number:
+    doi: "10.48550/arXiv.1903.00982"
+  url: "https://arxiv.org/abs/1903.00982v4"
 
-hylo-value-semantics:
-  type: Misc
-  title: "Mutable Value Semantics (Hylo, formerly Val)"
-  author:
-    - "Slaviero, Matthew"
-    - "others (Hylo language group)"
-  date: 2023
-  url: "https://www.hylo-lang.org/"
-  note: "Deep-copy copy constructors — the closest prior design to compare against"
+wu-polonius:
+  type: Report
+  title: "Verified Implementation of the Next-gen Borrow Checking Algorithm for Rust via Abstract Interpretation"
+  author: ["Wu, Jinhua", "Wang, Yuting", "Chen, Zhemin"]
+  date: 2026-11-04
+  organization: "arXiv, arXiv:2611.06319v1"
+  serial-number:
+    doi: "10.48550/arXiv.2611.06319"
+  url: "https://arxiv.org/abs/2611.06319v1"
 
-swift-moveonly:
-  type: Misc
-  title: "Swift move-only classes and ownership"
-  author: "Apple Swift team"
-  date: 2024
-  url: "https://github.com/swiftlang/swift-evolution"
-  note: "Move-only types; exclusion-based enforcement"
-
-thompson-trusting-trust:
-  type: Misc
-  title: "Reflections on Trusting Trust"
-  author: "Thompson, Ken"
-  date: 1984
-  url: "https://dl.acm.org/doi/10.1145/358198.358210"
-  note: "Bootstrap trust — only needed if the self-hosting angle enters the framing"
-
-nll-guide:
-  type: Misc
-  title: "The Rustc Dev Guide: Borrow Checking (NLL)"
+polonius-book:
+  type: Web
+  title: "What is Polonius?"
   author: "Rust compiler contributors"
+  url:
+    value: "https://rust-lang.github.io/polonius/what_is_polonius.html"
+    date: 2026-12-12
+
+nll-rfc:
+  type: Report
+  title: "RFC 2094: Non-lexical lifetimes"
+  author: "Matsakis, Nicholas D."
+  date: 2017
+  organization: "Rust RFC series"
+  url:
+    value: "https://rust-lang.github.io/rfcs/2094-nll.html"
+    date: 2026-12-12
+
+rust-copy:
+  type: Web
+  title: "Copy in std::marker"
+  author: "Rust Project Developers"
+  url:
+    value: "https://doc.rust-lang.org/std/marker/trait.Copy.html"
+    date: 2026-12-12
+
+rust-drop-check:
+  type: Web
+  title: "Drop Check"
+  author: "Rust Project Developers"
+  url:
+    value: "https://doc.rust-lang.org/nomicon/dropck.html"
+    date: 2026-12-12
+
+rust-destructors:
+  type: Web
+  title: "Destructors"
+  author: "Rust Project Developers"
+  url:
+    value: "https://doc.rust-lang.org/reference/destructors.html"
+    date: 2026-12-12
+
+stroustrup-cpp:
+  type: Book
+  title: "The Design and Evolution of C++"
+  author: "Stroustrup, Bjarne"
+  date: 1994
+  publisher: "Addison-Wesley"
+
+swift-se0390:
+  type: Report
+  title: "SE-0390: Noncopyable structs and enums"
+  author: ["Groff, Joe", "Gottesman, Michael", "Trick, Andrew", "Farvardin, Kavon"]
+  date: 2023
+  organization: "Swift Evolution; implemented in Swift 5.9"
+  url:
+    value: "https://github.com/swiftlang/swift-evolution/blob/main/proposals/0390-noncopyable-structs-and-enums.md"
+    date: 2026-12-12
+
+swift-se0437:
+  type: Report
+  title: "SE-0437: Noncopyable Standard Library Primitives"
+  author: "Lorentey, Karoy"
   date: 2024
-  url: "https://rustc-dev-guide.rust-lang.org/borrow_check.html"
-  note: "Reference for what 'NLL' conventionally means (CFG points, loan liveness)"
+  organization: "Swift Evolution; implemented in Swift 6.0"
+  url:
+    value: "https://github.com/swiftlang/swift-evolution/blob/main/proposals/0437-noncopyable-stdlib-primitives.md"
+    date: 2026-12-12
+
+val-object-model:
+  type: Report
+  title: "The Val Object Model"
+  author: ["Abrahams, Dave", "Parent, Sean", "Racordon, Dimi", "Sankel, David"]
+  date: 2022-10-13
+  organization: "C++ Evolution, document P2676R0"
+  url:
+    value: "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2022/p2676r0.pdf"
+    date: 2026-12-12
+
+racordon-mvs:
+  type: Article
+  title: "Implementation Strategies for Mutable Value Semantics"
+  author: ["Racordon, Dimi", "Shabalin, Denys", "Zheng, Daniel", "Abrahams, Dave", "Saeta, Brennan"]
+  date: 2022
+  page-range: "2:1-2:11"
+  serial-number:
+    doi: "10.5381/jot.2022.21.2.a2"
+  url: "https://www.jot.fm/contents/issue_2022_02/article2.html"
+  parent:
+    type: Periodical
+    title: "Journal of Object Technology"
+    volume: 21
+    issue: 2
+    publisher: "AITO"
+
+hylo-language:
+  type: Web
+  title: "Introduction to Hylo"
+  author: "Hylo language contributors"
+  url:
+    value: "https://hylo-lang.org/introduction/"
+    date: 2026-12-12
+
+xu-rust-cves:
+  type: Article
+  title: "Memory-Safety Challenge Considered Solved? An In-Depth Study with All Rust CVEs"
+  author: ["Xu, Hui", "Chen, Zhuangbin", "Sun, Mingshen", "Zhou, Yangfan", "Lyu, Michael R."]
+  date: 2022
+  page-range: "3:1-3:25"
+  serial-number:
+    doi: "10.1145/3466642"
+  url: "https://dl.acm.org/doi/10.1145/3466642"
+  parent:
+    type: Periodical
+    title: "ACM Transactions on Software Engineering and Methodology"
+    volume: 31
+    issue: 1
+    publisher: "Association for Computing Machinery"
+
+jia-harman-mutation:
+  type: Article
+  title: "An Analysis and Survey of the Development of Mutation Testing"
+  author: ["Jia, Yue", "Harman, Mark"]
+  date: 2011
+  page-range: 649-678
+  serial-number:
+    doi: "10.1109/TSE.2010.62"
+  url: "https://doi.org/10.1109/TSE.2010.62"
+  parent:
+    type: Periodical
+    title: "IEEE Transactions on Software Engineering"
+    volume: 37
+    issue: 5
+    publisher: "IEEE"
+
+serebryany-asan:
+  type: Article
+  title: "AddressSanitizer: A Fast Address Sanity Checker"
+  author: ["Serebryany, Konstantin", "Bruening, Derek", "Potapenko, Alexander", "Vyukov, Dmitry"]
+  date: 2012
+  page-range: 309-318
+  url: "https://www.usenix.org/conference/atc12/technical-sessions/presentation/serebryany"
+  parent:
+    type: Proceedings
+    title: "2012 USENIX Annual Technical Conference (USENIX ATC 12)"
+    publisher: "USENIX Association"
+
+clang-lsan:
+  type: Web
+  title: "LeakSanitizer"
+  author: "LLVM Project"
+  url:
+    value: "https://clang.llvm.org/docs/LeakSanitizer.html"
+    date: 2026-12-12
+
+lean4:
+  type: Article
+  title: "The Lean 4 Theorem Prover and Programming Language"
+  author: ["de Moura, Leonardo", "Ullrich, Sebastian"]
+  date: 2021
+  page-range: 625-635
+  serial-number:
+    doi: "10.1007/978-3-030-79876-5_37"
+  url: "https://doi.org/10.1007/978-3-030-79876-5_37"
+  parent:
+    type: Proceedings
+    title: "Automated Deduction: CADE 28"
+    volume: 12699
+    publisher: "Springer"
+
+mantiq-runtime-notes:
+  type: Web
+  title: "Runtime elimination notes at commit 91a43d2"
+  author: "Mantiq contributors"
+  url:
+    value: "https://github.com/nizam-mantiq-lang/mantiq/blob/91a43d21e944e32dce491619804a80db3e42fcea/docs/runtime-elimination-notes.md"
+    date: 2026-12-12
+
+mantiq-allocator:
+  type: Web
+  title: "Mantiq allocator implementation at commit 91a43d2"
+  author: "Mantiq contributors"
+  url:
+    value: "https://github.com/nizam-mantiq-lang/mantiq/blob/91a43d21e944e32dce491619804a80db3e42fcea/std/mem.nz"
+    date: 2026-12-12
+
+mantiq-borrowck:
+  type: Web
+  title: "Mantiq borrow checker at commit 91a43d2"
+  author: "Mantiq contributors"
+  url:
+    value: "https://github.com/nizam-mantiq-lang/mantiq/blob/91a43d21e944e32dce491619804a80db3e42fcea/src/borrowck.nz"
+    date: 2026-12-12
+
+mantiq-literal-fix:
+  type: Web
+  title: "Owned literal copy repair at commit bcc4b6b"
+  author: "Mantiq contributors"
+  url:
+    value: "https://github.com/nizam-mantiq-lang/mantiq/commit/bcc4b6bc80b23caf22d3fb31d5fc60f5a8a1403a"
+    date: 2026-12-12
+
+mantiq-alias-fix:
+  type: Web
+  title: "Narrow alias-return argument-move repair at commit 07ef273"
+  author: "Mantiq contributors"
+  url:
+    value: "https://github.com/nizam-mantiq-lang/mantiq/commit/07ef273046f3e49c52e12022b4a558f1b3cd190e"
+    date: 2026-12-12

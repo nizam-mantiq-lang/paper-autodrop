@@ -1,64 +1,77 @@
-# The failure corpus — aliasing × auto-drop instances
+# Failure corpus and probe mapping
 
-Extracted from `mantiq/docs/runtime-elimination-notes.md` (pinned commit
-`91a43d2`). Each entry: the alias-producing operation, the mechanism,
-the symptom, the fix class. The taxonomy axis (§4 of the outline) is
-the *alias-producing operation*, not the symptom.
+Historical source: `mantiq/docs/runtime-elimination-notes.md` at
+`91a43d21e944e32dce491619804a80db3e42fcea`. The manuscript links the
+public pinned file. New replay evidence lives in `data/corpus_*.csv` and
+`data/raw/corpus/`.
 
-| # | Operation that produced the alias | Where | Symptom | Fix class |
+## Six historical instances in five classes
+
+| # | Class | Historical operation and site | Historical status at baseline | Probe |
 |---|---|---|---|---|
-| 1 | Byval struct return of a helper stripping generics — returned the INPUT alias | `src/typecheck.nz` `strip_generic_base` | drop glue freed the input's buffers | codegen repair (return identity / fresh copy) |
-| 2 | `drop_type_base(type_name)` returned the INPUT alias | `src/codegen.nz:2731` | `memcpy` from freed memory (drop after double-free of type-name strings) | codegen repair |
-| 3 | Byval List read at init: `let lt_name as String = (deref sema).link_targets[lti]` — copy aliases the buffer the List still owns | `src/main.nz` Phase-7 link loop | next iteration `strcmp` reads freed memory; `double free detected in tcache 2` on EVERY suite test (the systematic 0/50 failure) | TWO fixes: source-level deep copy (`String.make(... to cstr)`) because the frozen builder's baked-in borrowck couldn't change; plus the `is_aliasing_init` heuristic in `src/borrowck.nz` (skip auto-drop for IndexExpr/deref UnaryExpr inits) for self-hosted output |
-| 4 | Auto-drop of an interned string literal (interned = shared, not owned by the local) | compiler-internal `String` handling | drop frees an interned string still referenced elsewhere | fix in drop classification |
-| 5 | Struct-ctor shallow copy on record reassignment: `(deref self).active_borrows = updated_list` where `updated_list` records were built from byval list reads | `src/borrowck.nz` `BorrowChecker_update_borrows_liveness` (src/borrowck.nz:343) | reassignment drops the old list → BorrowRecord drop glue frees the String buffers → new list's records dangle → next borrow-creation hashes a freed buffer → SEGV | pending (long-term: deep-copy Strings in the loop, or disable reassignment drop for active_borrows) |
-| 6 | Capture-list copy in closure lowering: `let existing as List[String] = (deref d).captured_vars` (shares the element buffer) + per-element String copies (share char buffers) | `src/symbols.nz` `add_captured_var` | locals killed per call → element array freed mid-call → later allocations reclaim → captured names read as garbage; codegen maps wrong allocas → `%factor` undefined. Single-capture worked by accident (dup loop never ran) | codegen repair in `add_captured_var` |
+| 1 | C5 | `strip_generic_base` returned its input alias in `src/typecheck.nz` | fresh-copy codegen repair | p5 |
+| 2 | C5 | `drop_type_base` returned its input alias at `src/codegen.nz:2731` | fresh-copy codegen repair | p5 |
+| 3 | C1 | by-value List read at initialization in the `src/main.nz` link loop | source deep copy plus `is_aliasing_init` suppression | p1 |
+| 4 | C4 | auto-drop of an interned string literal | owned-copy/drop-classification repair | p4 |
+| 5 | C2 | shallow BorrowRecord copies followed by `active_borrows` reassignment at `src/borrowck.nz:343` | diagnosed; long-term repair pending | p2 |
+| 6 | C3 | capture-list and element copies in `src/symbols.nz::add_captured_var` | copy-free codegen repair | p3 |
 
-## Excluded from the corpus (scope discipline)
+Thus there are five probes, not six. p5 represents #1 and #2 together.
+The probes are newly authored user-level mechanism reproducers, not
+literal replays of the original compiler-internal sites.
 
-- **Stale-cache double-free** (suite crash trigger): an environmental
-  cache-versioning issue (`.mantiq_cache` entries from an older
-  compiler version), NOT an ownership/aliasing defect. Explicitly
-  excluded from all counts and claims.
-- The frozen-builder-era *masking* bugs (unknown struct fields → index
-  0) are evidence about toolchain fragility, not about the aliasing
-  hole itself — they appear in the case-study section, not the corpus.
+## Population rule
 
-## Populations (kept distinct in the analysis)
+All six historical entries are compiler-development artifacts. Some
+manifested in compiler processes and others in generated test binaries,
+but none is treated as a sampled third-party user-program incident.
+The five new probes are a separate user-level synthetic population.
+No cross-population frequency estimate is made.
 
-- **Compiler-internal**: #1, #2, #4, #6 (the compiler's own `String`/
-  `List` values, diagnosed via instrumented compiler + gdb).
-- **User-program**: #3 (suite binaries), #5 (compile-time segfault of
-  the checker itself — a user of the borrow checker, but still
-  compiler-internal data structures; classify carefully).
-  NOTE: #5 sits on the boundary — the checker is compiler code; its
-  *inputs* are user programs. Decide the population rule before any
-  frequency claim.
+The earlier stale-cache double-free is excluded because it came from
+mixed-version cache objects, not this ownership mechanism. Frozen
+builder field-index masking is also outside the six-instance count.
 
-## Incidental findings from probe authoring (2026-12-06, commit 91a43d2)
+## Fresh replay on 2026-12-12
 
-- `(ref l).append("beta" to cstr)` — a `to cstr` conversion in a
-  List-append element position emits the raw cstr pointer where the
-  element struct `{ptr,i64,i64}` is expected → IR verifier error
-  (`'%t.N' defined with type 'ptr' but expected '{ ptr, i64, i64 }'`).
-  Same construct through `String.make(...)` is fine. Candidate corpus
-  entry (implicit-coercion-in-generic-element-position class) — NOT
-  part of the aliasing family; do not count it in the six.
-- Base-mode replay (fixes active): ALL five probes exit 0 — the
-  shipped fixes hold; expected leaks are visible only under ASan
-  (mode=asan, pending).
+Compiler identities:
 
-## What the corpus supports
+- Clean: `91a43d2`, committed release-seed SHA-256
+  `5aaa80628b2ede2dbbc666b977c938c8c36f3e6b8272fae3703a3a8328f2fe35`.
+- M01: `91a43d2` plus the two-site heuristic mutation, compiler SHA-256
+  `48e16ec424acd0cc69a7c771ad572fe7f30b18df25b6bebb6fb14ee2a8a694f6`.
+- Fixed: `07ef273`, two-generation build SHA-256
+  `d0121df41cfb968e6c7275a7481a4333f61e5f0fbcc7b05d584bb146da626a20`.
 
-- Six instances across four distinct alias-producing operations
-  (byval aggregate reads at init, struct-ctor copies on assignment,
-  capture-list lowering copies, interned-literal drops) — the hole is
-  systematic, not one-off.
-- Every instance is in the COMPILER ITSELF — the authors of the
-  system, working daily with the ownership model, repeatedly hit it.
-  This is the paper's strongest empirical point: the type-level
-  Copy/Move + syntactic move tracking abstraction does not survive
-  contact with real aggregate manipulation even for its designers.
-- Fix classes are all reactive (heuristic / deep-copy workaround /
-  codegen repair) — no repair was principled at the time; the formal
-  model §5 is what makes the repair comparison principled.
+Main clean real-free results:
+
+- p1 is clean in plain and ASan/LSan runs. Under M01 it exits 134 in
+  plain mode and reports an ASan double free, with both frees in
+  `main`.
+- p2 and p3 have LSan reports but no clean real-free invalid-free
+  failure. Leak totals are parsed per configuration and are not used
+  as proof of a unique causal drop path.
+- p4 exits 134 with `free(): invalid pointer` in plain mode and has an
+  ASan deallocation SEGV. The probe arena-guard stub is a necessary
+  qualification for this outcome.
+- p5 exits 134 with a double free in plain mode and has an ASan double
+  free. It is a residual clean-compiler failure, not an M01-specific
+  detection.
+- At `07ef273`, all plain probes and p1/p4/p5 ASan runs are clean;
+  p2/p3 LSan reports remain.
+
+All plain leak-mode runs exit 0. With LSan explicitly enabled, p1, p2,
+and p5 produce leak reports in clean and M01 leak-mode runs. This
+supersedes the earlier summary that reported sanitizer zeros without
+preserved LSan logs.
+
+`code/generate_results.py` produces the exact per-cell table from the
+CSVs and raw reports. Consult that table rather than copying leak sizes
+from older notes.
+
+## Incidental probe-authoring issue
+
+A `to cstr` conversion in a List-append element position emitted a raw
+pointer where the String struct was expected. This is an implicit
+coercion issue outside the aliasing-drop family and is not counted in
+the six historical instances or five probes.

@@ -1,7 +1,7 @@
-probe,exit,mode,ver,commit
-# mode=rf_fixed_base ver=Nizam Self-Hosting Compiler v0.2.0 commit=bcc4b6b bin=/home/red-x/.local/share/nizam-tools/nizam-new 2026-12-06T15:53:46+01:00
-p1_byval_read_init,0,rf_fixed_base,Nizam Self-Hosting Compiler v0.2.0,bcc4b6b
-p2_struct_reassign,0,rf_fixed_base,Nizam Self-Hosting Compiler v0.2.0,bcc4b6b
-p3_capture_list,0,rf_fixed_base,Nizam Self-Hosting Compiler v0.2.0,bcc4b6b
-p4_interned_literal,0,rf_fixed_base,Nizam Self-Hosting Compiler v0.2.0,bcc4b6b
-p5_alias_return,0,rf_fixed_base,Nizam Self-Hosting Compiler v0.2.0,bcc4b6b
+probe,exit,mode,allocator,instrumentation,ver,commit,variant,compiler_sha256,raw_output
+# recorded=2026-12-12T07:03:47+01:00 environment=data/environment_corpus_rf_fixed_base.json compiler=/tmp/opencode/autodrop-07ef273/nizam-pin
+p1_byval_read_init,0,rf_fixed_base,real-free,plain,Nizam Self-Hosting Compiler v0.2.0,07ef273,p4-p5-fixes,d0121df41cfb968e6c7275a7481a4333f61e5f0fbcc7b05d584bb146da626a20,data/raw/corpus/p1_byval_read_init_rf_fixed_base.out.txt
+p2_struct_reassign,0,rf_fixed_base,real-free,plain,Nizam Self-Hosting Compiler v0.2.0,07ef273,p4-p5-fixes,d0121df41cfb968e6c7275a7481a4333f61e5f0fbcc7b05d584bb146da626a20,data/raw/corpus/p2_struct_reassign_rf_fixed_base.out.txt
+p3_capture_list,0,rf_fixed_base,real-free,plain,Nizam Self-Hosting Compiler v0.2.0,07ef273,p4-p5-fixes,d0121df41cfb968e6c7275a7481a4333f61e5f0fbcc7b05d584bb146da626a20,data/raw/corpus/p3_capture_list_rf_fixed_base.out.txt
+p4_interned_literal,0,rf_fixed_base,real-free,plain,Nizam Self-Hosting Compiler v0.2.0,07ef273,p4-p5-fixes,d0121df41cfb968e6c7275a7481a4333f61e5f0fbcc7b05d584bb146da626a20,data/raw/corpus/p4_interned_literal_rf_fixed_base.out.txt
+p5_alias_return,0,rf_fixed_base,real-free,plain,Nizam Self-Hosting Compiler v0.2.0,07ef273,p4-p5-fixes,d0121df41cfb968e6c7275a7481a4333f61e5f0fbcc7b05d584bb146da626a20,data/raw/corpus/p5_alias_return_rf_fixed_base.out.txt

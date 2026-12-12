@@ -1,0 +1,16 @@
+AddressSanitizer:DEADLYSIGNAL
+=================================================================
+==34902==ERROR: AddressSanitizer: SEGV on unknown address 0x55a73de224d0 (pc 0x55a73dd02d88 bp 0x000000000000 sp 0x7ffc3d3b75d0 T0)
+==34902==The signal is caused by a WRITE memory access.
+    #0 0x55a73dd02d88 in __asan::Allocator::Deallocate(void*, unsigned long, unsigned long, __sanitizer::BufferedStackTrace*, __asan::AllocType) (/tmp/opencode/corpus_p4_interned_literal_rf_asan+0x30d88) (BuildId: 06bd5afaeb65ec8b20c60bb965c8a9d2dd8cbcaf)
+    #1 0x55a73ddb301c in free (/tmp/opencode/corpus_p4_interned_literal_rf_asan+0xe101c) (BuildId: 06bd5afaeb65ec8b20c60bb965c8a9d2dd8cbcaf)
+    #2 0x55a73de060ff in main (/tmp/opencode/corpus_p4_interned_literal_rf_asan+0x1340ff) (BuildId: 06bd5afaeb65ec8b20c60bb965c8a9d2dd8cbcaf)
+
+==34902==Register values:
+rax = 0x0000000000000002  rbx = 0x00007ffc3d3b7618  rcx = 0x0000000000000003  rdx = 0x0000000000000000  
+rdi = 0x000055a73de224e0  rsi = 0x000055a73de224e0  rbp = 0x0000000000000000  rsp = 0x00007ffc3d3b75d0  
+ r8 = 0x00007ffc3d3b7618   r9 = 0x0000000000000001  r10 = 0x0000000000000000  r11 = 0x0000000000000003  
+r12 = 0x0000000000000000  r13 = 0x0000000000000001  r14 = 0x000055a73de224e0  r15 = 0x000055a73de224d0  
+AddressSanitizer can not provide additional info.
+SUMMARY: AddressSanitizer: SEGV (/tmp/opencode/corpus_p4_interned_literal_rf_asan+0x30d88) (BuildId: 06bd5afaeb65ec8b20c60bb965c8a9d2dd8cbcaf) in __asan::Allocator::Deallocate(void*, unsigned long, unsigned long, __sanitizer::BufferedStackTrace*, __asan::AllocType)
+==34902==ABORTING

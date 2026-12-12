@@ -1,137 +1,181 @@
-= Evaluation
+= Evaluation <evaluation>
 
-All numbers below trace to scripts in `code/` and outputs in `data/`;
-every CSV row carries the compiler's version output, commit, and
-binary. Subject pinned at mantiq `91a43d2` (v0.2.0).
+The baseline replay uses `91a43d2`, M01 uses that revision with the two
+heuristic return sites changed, and the p4/p5 repairs and portstress
+benchmark use `07ef273`. These are separate experimental subjects, not
+one claimed universal pin. Every result row records a revision and a
+compiler-binary SHA-256 digest. #link(<artifact>)[Appendix A] lists the raw logs, complete
+commands, and machine-readable summaries.
 
-#heading(level: 2)[Setup: allocator regimes]
+#heading(level: 2)[Setup and reproducibility] <experimental-setup>
 
-Default probe builds run *leak-mode*: `mantiq_free` is a no-op (NULL
-check, arena test, return). The probes therefore carry a TU-level
-override restoring real freeing (NULL-safe, arena-aware libc free) —
-the regime the documented instances crashed under. We report both
-regimes; the leak-mode columns are what a default build shows.
+The host is an x86-64 Arch Linux system with kernel 7.3.5-arch1-1, an
+Intel Core i3 M380 CPU at 2.53 GHz with two physical cores and four
+logical CPUs, and 1,910,546,432 bytes of RAM. The compiler reports
+`Nizam Self-Hosting Compiler v0.2.0`. Compilers were rebuilt with the
+repository's two-generation bootstrap and Zig 0.14.1. Probe builds use
+`--no-cache --lib-dir SOURCE`, without `--debug`; the pinned native
+compiler's default release link flags are `-O2 -fno-strict-aliasing`.
+The exact flags, paths, source status, binary hashes, and tool versions
+are in `data/environment_*.json`.
 
-#heading(level: 2)[RQ1: Is the family live at the pin?]
+Plain probe links use the system Zig 0.17.1; this is distinct from the
+Zig 0.14.1 bootstrap toolchain. AddressSanitizer (ASan) instruments
+each generated probe binary, not the compiler process itself
+@serebryany-asan. Clang 23.1.5 supplies the sanitizer instrumentation
+and LeakSanitizer (LSan) run time @clang-lsan. The checked-in shims
+disable the incompatible Zig ASan link path and add
+`-fsanitize=address -g` through Clang. Sanitizer runs use
+`ASAN_OPTIONS=detect_leaks=1:exitcode=1` and
+`LSAN_OPTIONS=report_objects=1`. Raw build and run logs are preserved
+under `data/raw/`; leak sizes in the generated table are parsed from
+those logs rather than copied from notes.
 
-#figure(
-  table(
-    columns: 7,
-    align: left,
-    [*Probe*], [*leak clean*], [*leak M01*], [*rf clean*], [*rf ASan*], [*rf M01*], [*rf fixed*],
-    [p1 byval read at init], [0], [0], [0], [0], [ASan double-free], [0],
-    [p2 struct reassign], [0], [0], [0], [leak 414 B], [leak 414 B], [leak 414 B],
-    [p3 capture list], [0], [0 (glibc assert)], [0], [leak 24 B], [leak 24 B], [leak 24 B],
-    [p4 interned literal], [0], [0], [134 `invalid ptr`], [ASan SEGV], [ASan SEGV], [0],
-    [p5 alias return], [0], [0], [134 `double free`], [ASan double-free], [ASan double-free], [0],
-  ),
-  caption: [Corpus replay (`data/corpus_*.csv`). "0" = clean exit; 134 = SIGABRT. "rf" = real-free mode; "M01" = suppression heuristic disabled; "fixed" = the two repairs of §7.3 applied.],
-) <matrix>
+Default probe builds use *leak mode*: `mantiq_free` performs its checks
+but does not free. The canonical probes contain a translation-unit
+override that restores real freeing. For leak-mode replay, the runner
+mechanically replaces only the override's final `free(ptr_val)` with
+`return`, retaining the checks. Thus each allocator regime is explicit
+in the CSV schema, and the same checked-in probe can reproduce both.
 
-Three findings:
+The workloads are deterministic and use no random inputs or random
+seed. Corpus runs are single diagnostic replays, not timing samples.
+The portstress protocol is described separately in @rq4.
 
-- *Two of six families are live at the pin* (p4, p5): the clean,
-  shipped compiler double-frees (`p5`) and frees static storage
-  (`p4`) in real-free mode. They appear fixed only because leak-mode
-  neuters the allocator.
-- *The heuristic's protection is proven at the exact drop site*: with
-  mutation M01 (suppression disabled), p1 flips clean → ASan
-  double-free, with both frees in `main` — the binding's drop and the
-  alias's drop.
-- *The leak side is measurable*: p2/p3 exit 1 under LeakSanitizer
-  with 414 B and 24 B leaks — the suppressed drops of the clean
-  compiler, invisible in leak-mode builds.
+#heading(level: 2)[RQ1: Which probe failures remain at the baseline revision?] <rq1>
 
-#heading(level: 2)[RQ2: Does the suite catch the mutation?]
+#include "../generated/corpus.typ"
 
-Mutation M01 disables `is_aliasing_init` (both `return True` sites →
-`False`). Detection:
+Three findings follow from @matrix:
 
-- `test_borrowck.nz` (14 tests), `test_nll_borrowck.nz`,
-  `test_cfg_loops_nll.nz`, `test_cfg_branch_disjoint.nz`: all pass
-  under the mutant.
-- *Self-compilation*: the mutant-built compiler also passes
-  `test_borrowck.nz` — instance #3's fix was two-part (source-level
-  deep copy + heuristic) and the deep-copy half still guards the
-  compiler's own site.
-- The corpus: p1 crashes with a textbook ASan double-free.
+- *Two of five clean probes expose residual free-related failures.*
+  In real-free plain runs at `91a43d2`, p4 exits 134 with an invalid
+  pointer report and p5 exits 134 with a double free. Under ASan, p4
+  is a SEGV in deallocation and p5 is a double free. The p4 outcome is
+  conditional on the probe's arena-guard stub, which cannot classify
+  the static address correctly; it is not equally environment-
+  independent as p5.
+- *Leak mode masks invalid frees but does not eliminate leak reports.*
+  All plain leak-mode runs exit 0, including p4 and p5. With LSan
+  enabled, p1, p2, and p5 still exit 1 with leak reports in both clean
+  and M01 leak-mode runs. This is why a plain zero exit must not be
+  reported as sanitizer cleanliness.
+- *Residual leaks are configuration-specific observations.* Real-free
+  p2 and p3 have LSan reports in clean, M01, and fixed runs. The totals
+  are shown per cell, including direct and indirect components. Their
+  presence alone does not identify a unique drop path or prove that
+  `is_aliasing_init` caused them. In contrast, clean real-free p1 has
+  no LSan report, so suppression of its alias drop does not leak in
+  that probe: the surviving list owner reclaims the buffer.
 
-Detection recall: *suite 0/1, corpus 1/1* for this mutation. The suite
-tests the checker's decisions on inputs; the corpus tests the
-compiler's emitted code. The family lives in emitted code.
+#heading(level: 2)[RQ2: Does the tested suite detect M01?] <rq2>
 
-#heading(level: 2)[RQ3: What do the repairs cost?]
+M01 disables both `return True` sites in `is_aliasing_init`. Following
+standard mutation-testing terminology, a detector kills the mutant if
+it fails under M01 while the corresponding clean check passes
+@jia-harman-mutation. I report this one killed/not-killed observation,
+not a statistical mutation score.
 
-#heading(level: 2)[RQ3: Can the family be fixed in place?]
+The targeted detector harness builds and runs
+`test_borrowck.nz`, `test_nll_borrowck.nz`,
+`test_cfg_loops_nll.nz`, and `test_cfg_branch_disjoint.nz` under M01.
+It then builds the compiler with M01 and uses that self-built compiler
+on `test_borrowck.nz`. Per-file build logs, run logs, exit codes, and
+binary hashes are in `data/mutation_m01_*.csv` and
+`data/raw/detectors/`. The selected general detectors do not kill M01.
 
-Two repairs were implemented in the compiler at the pin:
+The real-free differential probe does kill it: p1 is clean in the
+clean plain and ASan runs, but exits 134 in the M01 plain run and
+reports an ASan double free in the M01 sanitizer run. The preserved p1
+report places both frees in `main`. This is one differential probe out
+of five in the current real-free replay. p4 and p5 fail under both
+clean and M01 compilers, so they are *pre-existing residual failures*,
+not differential M01 detections. The current leak-mode replay provides
+no additional clean-versus-M01 detection; an earlier p3 glibc abort
+was not reproduced and is not counted.
 
-- *p4 (owned literal copies)*: a literal reaching a String-typed
-  initializer through a `cstr` cast bypassed the owned-copy path —
-  the wrap emitted the rodata pointer directly and the binding's drop
-  freed static storage. The fix unwraps the cast so the existing
-  clone path owns the copy. Ten lines of codegen; the exact fix class
-  of the original instance #4 (drop classification), applied at the
-  construction boundary.
+Accordingly, the tested general-detector outcome is 0/1 mutants killed
+and the targeted real-free corpus outcome is 1/1 mutants killed. At
+probe granularity, the differential real-free detection is 1/5. These
+units answer different questions and are not interchangeable. This
+existence case suggests a coverage gap in the tested detectors; it does
+not establish general inadequacy of the full project suite.
 
-- *p5 (alias-return argument moves)*: the narrow alias-return rule —
-  when the callee is a resolvable function whose return annotation
-  names the same non-base type as the argument's declared
-  annotation, the argument is marked moved (its scope drop
-  suppressed; later uses are use-after-move errors). This is repair
-  (a) scoped to the one interprocedural shape that is provably
-  aliasing: returning a parameter.
+#heading(level: 2)[RQ3: Can the two residual probe failures be repaired?] <rq3>
 
-The broad version of the p5 fix — mark *every* non-Copy argument
-moved, the honest loads-produce-loans semantics — was implemented
-first and *rejected by the suite*: 26 of 53 test files failed to
-compile, because the suite's idioms rely on passing non-Copy values
-without transfer. The language's existing contract is
-share-on-pass; a sound move-on-pass change is a language revision,
-not a bug fix. The narrow rule passes 53/53 and fixes the probe.
+Two compiler changes at `07ef273` target the clean-compiler p4 and p5
+failures:
 
-After both fixes: all five probes exit 0 in real-free mode (the
-"fixed" column of Table 3); p2/p3's suppressed drops remain as
-LeakSanitizer leaks — the residual leak side of the shipped
-heuristic, exactly as Theorem 2's complement predicts.
+- *p4, owned literal copies.* A literal reaching a String-typed
+  initializer through a `cstr` cast bypassed the owned-copy path. The
+  repair unwraps the cast so the existing clone path owns a fresh copy
+  @mantiq-literal-fix. This is a construction-boundary instance of
+  repair (b).
+- *p5, narrow alias-return argument moves.* When a resolvable callee's
+  return annotation and an argument's declared annotation name the same
+  non-base type, the argument is marked moved. Its scope drop is
+  suppressed and later use is a use-after-move error. This is a narrow
+  ownership-transfer rule related to repair (a), not a compiler-wide
+  implementation of deep constructors @mantiq-alias-fix.
 
-#heading(level: 2)[Remaining cost columns]
+A broad move-on-pass attempt was rejected during development because it
+changed the language's existing share-on-pass contract. The final rule
+is intentionally narrower; this paper does not convert that design
+rejection into a general performance or suite-coverage claim.
 
-The runtime/code-size deltas are measured on a portstress workload
-(`code/portstress/`: 2,048-element `List[String]` build, then 400
-rounds of byval element reads — the p1 shape — with a strlen
-checksum; best of 7 runs; ver `Nizam Self-Hosting Compiler v0.2.0`,
-commit `07ef273`, promoted toolchain):
+At `07ef273`, all five real-free plain probes exit 0. Under ASan/LSan,
+p1, p4, and p5 also exit 0, while p2 and p3 retain the leak reports in
+@matrix. The fixes were evaluated together, so this matrix is not a
+full ablation that isolates every interaction between them. It shows
+that the targeted invalid-free outcomes disappeared in this harness,
+not that the compiler is fully bug-free or leak-free.
 
-#figure(
-  table(
-    columns: 5,
-    align: left,
-    [*Config*], [*Runtime*], [*Δ runtime*], [*Binary*], [*Δ .text*],
-    [leak-mode (shipped)], [8.58 ms], [—], [130,168 B], [—],
-    [real-free (fixes active)], [8.72 ms], [+1.6%], [130,904 B], [+656 B],
-    [leak-mode + repair (b)], [62.08 ms], [*7.2×*], [130,360 B], [+112 B],
-    [real-free + repair (b)], [30.37 ms], [*3.5×*], [131,112 B], [+128 B],
-  ),
-  caption: [Portstress cost (best of 7). Repair (b)'s per-site deep copy is the dominant term: 3.5× runtime in the honest allocator — and 7.2× in leak-mode, where the unreclaimed clones compound (819,200 leaked String buffers drive allocator pressure). Code size is noise: the cost of (b) is runtime, not code.],
-) <portstress-table>
+#heading(level: 2)[RQ4: What does the deep-copy proxy cost?] <rq4>
 
-The leak-mode amplification is Theorem 2's price measured: the
-degenerate regime that masks the family also amplifies repair (b)'s
-allocation cost by unbounded leak growth — soundness-by-leak is not
-even free at runtime. Repairs (a) and (c) are not measurable at this
-pin: (a) was implemented broadly and rejected by the suite (26 of 53
-tests fail to compile — a language revision, not a fix); (c) needs
-fat slots (a runtime ABI change). Their columns remain open in
-Table 2; (d)'s cost is measured by the matrix above (suppressed
-drops leak) and (b)'s compiler-level form is the p4 fix — one
-allocation per literal, which its probe now pays.
+The portstress workload builds a 2,048-element `List[String]`, then
+performs 400 rounds of by-value element reads and `strlen` checksums,
+for 819,200 reads. The clone configurations insert an explicit
+`String.make` copy after each read. They are *source-level proxies* for
+repair (b), not measurements of automatically implemented deep-copy
+semantics. All configurations must produce the same checksum,
+`total=11468800`; the measurement script rejects any other output.
 
-#heading(level: 2)[Threats to validity of the numbers]
+Each configuration has 3 warm-ups and 21 measured wall-clock trials.
+Configuration order rotates at each trial index to reduce fixed-order
+drift. `time.perf_counter_ns` measures process startup, the workload,
+and the final stdout write. No CPU affinity, frequency governor, or
+background-load isolation is claimed. The script retains warm-up and
+measured samples in `data/portstress_runs.csv` and computes the median,
+mean, sample standard deviation, minimum, and maximum in
+`data/portstress.csv`.
 
-Five probes is a small corpus; the p3 leak-mode glibc-assert detection
-(a glibc abort rather than an ASan report) is allocator-dependent and
-reported separately; the
-ASan SEGV for p4 depends on the arena-guard stub in probe builds (the
-C runtime's interning tables would classify .rodata correctly). All
-raw reports are preserved alongside the CSVs.
+#include "../generated/portstress.typ"
+
+@portstress-table reports both central tendency and variability, with
+paired baselines for every ratio and `.text` delta. The clone proxy's
+cost is substantially larger than the allocator-only comparison in
+this workload. The leak-plus-clone configuration performs 819,200
+explicit clones without reclaiming them during execution, but no heap
+profile or allocation-latency trace was collected. I therefore do not
+claim that allocator pressure caused the observed ratio. Binary and
+`.text` sizes are measurements of one linked artifact per configuration,
+not a rebuild distribution, so we do not call their differences noise.
+
+Repair (a)'s broad form is a language-semantics change and repair (c)
+requires a runtime ABI design; neither has a defensible runtime number
+at this pin. Repair (d)'s evidence is diagnostic, not a constant leak
+cost: p1 shows that a surviving owner can reclaim a suppressed alias's
+buffer. The p4 compiler fix is one literal clone, whereas portstress
+measures a clone at every loop read. Those costs must not be conflated.
+
+#heading(level: 2)[Evaluation-specific limitations] <eval-limits>
+
+This is one synthetic, p1-heavy workload on one host and toolchain.
+The short running times make process startup and system activity
+relevant, even with interleaving and warm-ups. Repeated trials describe
+this run's variability; they are not a confidence interval for other
+machines or workloads. Corpus diagnostics are single replays, and the
+non-reproduced historical p3 abort shows that allocator-dependent
+outcomes can vary. @threats consolidates the remaining construct,
+formal, and external-validity limitations without duplicating the
+method details here.

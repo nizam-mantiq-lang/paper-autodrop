@@ -1,0 +1,5 @@
+detector,build_exit,run_exit,mutant_detected,ver,commit,variant,compiler_sha256,raw_build,raw_run
+src/tests/test_borrowck.nz,0,0,false,Nizam Self-Hosting Compiler v0.2.0,91a43d2,M01,48e16ec424acd0cc69a7c771ad572fe7f30b18df25b6bebb6fb14ee2a8a694f6,data/raw/detectors/targeted/test_borrowck.build.txt,data/raw/detectors/targeted/test_borrowck.run.txt
+src/tests/test_nll_borrowck.nz,0,0,false,Nizam Self-Hosting Compiler v0.2.0,91a43d2,M01,48e16ec424acd0cc69a7c771ad572fe7f30b18df25b6bebb6fb14ee2a8a694f6,data/raw/detectors/targeted/test_nll_borrowck.build.txt,data/raw/detectors/targeted/test_nll_borrowck.run.txt
+src/tests/test_cfg_loops_nll.nz,0,0,false,Nizam Self-Hosting Compiler v0.2.0,91a43d2,M01,48e16ec424acd0cc69a7c771ad572fe7f30b18df25b6bebb6fb14ee2a8a694f6,data/raw/detectors/targeted/test_cfg_loops_nll.build.txt,data/raw/detectors/targeted/test_cfg_loops_nll.run.txt
+src/tests/test_cfg_branch_disjoint.nz,0,0,false,Nizam Self-Hosting Compiler v0.2.0,91a43d2,M01,48e16ec424acd0cc69a7c771ad572fe7f30b18df25b6bebb6fb14ee2a8a694f6,data/raw/detectors/targeted/test_cfg_branch_disjoint.build.txt,data/raw/detectors/targeted/test_cfg_branch_disjoint.run.txt

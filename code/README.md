@@ -1,20 +1,69 @@
-# code/ — experiments
+# Experiment and artifact guide
 
-Every number in the copy must trace to a script here and an output in
-`../data/`. Planned (per `../notes/outline.md`):
+Every empirical number in the paper traces to scripts here and outputs
+in `../data/`. The displayed corpus and portstress tables are generated,
+not hand-maintained.
 
-- `corpus/` — the corpus probe files: minimal .nz reproducers for the
-  six documented instances (notes/corpus.md), runnable against a
-  pinned mantiq build.
-- `asan/` — the before/after ASan harness (build → run → parse report
-  → CSV in ../data/).
-- `mutation/` — revert-each-fix harness: does the suite catch it?
-- `formal/` — the Lean 4 mechanization of §5 (plain core, no
-  Mathlib; compiles clean, axiom-free — see `formal/README.md`).
-- `portstress/` — the cost workload and runner for Table 2's
-  runtime/code-size columns (four configurations; repairs (a)/(c)
-  stay open — see the script header).
+## One-command reproduction
 
-The mantiq binary used for any measurement is pinned: record its
-`nizam version` output and the mantiq commit hash alongside every
-output file (the JIT sibling project's convention).
+Prepare the three pinned source trees and compilers:
+
+```sh
+WORK_ROOT=/tmp/opencode/autodrop-repro bash code/bootstrap_pinned.sh
+```
+
+Run all corpus, detector, benchmark, proof, table, PDF, and manifest
+steps:
+
+```sh
+CLEAN_DIR=/tmp/opencode/autodrop-repro/clean \
+M01_DIR=/tmp/opencode/autodrop-repro/m01 \
+FIXED_DIR=/tmp/opencode/autodrop-repro/fixed \
+RUNS=21 WARMUPS=3 bash code/reproduce.sh
+```
+
+Set `RUN_OFFICIAL_SUITE=1` for the optional fixed-compiler official
+suite. That run is not used for the paper's M01 claim.
+
+## Components
+
+- `bootstrap_pinned.sh`: creates `91a43d2` clean/M01 and `07ef273`
+  fixed worktrees, applies the mutation, runs two-generation builds,
+  checks the canary, and records binary identities.
+- `record_environment.py`: records host, tool, flag, source, and binary
+  provenance in `data/environment_*.json`.
+- `corpus/`: five user-level probes and `run_corpus.sh`. Ten modes cover
+  leak/real-free, plain/ASan+LSan, and clean/M01/fixed compilers. Raw
+  logs go to `data/raw/corpus/`.
+- `mutation/`: M01 patch and `run_detectors.py`. Targeted and
+  self-compilation results are in `data/mutation_m01_*.csv`; optional
+  official-suite support uses the exact list in `run_tests.sh`.
+- `portstress/`: synthetic repair-(b) cost proxy. `measure.py` retains
+  every warm-up and measured trial and computes median, mean, sample
+  standard deviation, and range.
+- `formal/`: Lean 4 calculus and `check.sh`, which compiles the proofs,
+  checks placeholders, and records axiom dependencies.
+- `generate_results.py`: parses raw reports and CSVs, then writes
+  `writing/generated/{corpus,portstress}.typ` and
+  `data/result_summary.json`.
+- `validate_artifacts.py`: checks corpus differentials, detector counts,
+  all 96 timing rows, recomputed statistics, raw logs, proof axioms,
+  RQ labels, and forbidden characters.
+- `generate_manifest.py`: writes full source revisions and SHA-256
+  artifact checksums to `data/artifact_manifest.json`.
+
+## Data interpretation
+
+A plain exit of 0 is not sanitizer cleanliness. Corpus table cells pair
+plain and ASan+LSan outcomes. Leak sizes come from LSan summaries and
+include direct and indirect allocations. The p4 invalid-free outcome
+depends on the probe arena-guard stub. Leak presence does not establish
+which drop caused it.
+
+Portstress measures an explicit `String.make` clone, not a completed
+compiler-wide deep-copy implementation. It uses deterministic input and
+no random seed. CPU affinity and frequency isolation are not claimed.
+
+The formal artifact proves results about its restricted calculus only.
+Theorem 3 covers all `tcheck2`-accepted statements under `CtxInv` for
+repair (b); repairs (a), (c), and (d) remain witness-level.

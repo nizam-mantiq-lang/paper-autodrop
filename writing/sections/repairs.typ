@@ -1,105 +1,115 @@
-= Repairs
+= Repairs <repairs>
 
-The family can be closed by strengthening exactly one axiom of §5.2
-per strategy. We position four, plus the shipped degenerate form.
-
-#heading(level: 2)[The repair spectrum]
+The strategies alter different parts of the model. Their evidence is
+not interchangeable: leak mode and repair (b) have all-statements
+theorems in the core fragment, while the other strategies have only
+the witness results shown below.
 
 #figure(
   table(
-    columns: 5,
+    columns: 4,
     align: left,
-    [*Strategy*], [*Axiom changed*], [*Double-free?*], [*Leak?*], [*Cost*],
-    [leak-mode (shipped)], [A3′: free skipped], [no], [everything], [all drop-site traffic wasted; unbounded leak growth],
-    [(d) drop suppression (`is_aliasing_init`)], [A3 skips non-fresh reads], [no], [yes — suppressed drops leak], [syntactic heuristic; no soundness claim],
-    [(a) loads produce loans (NLL)], [A2 records a loan on the source], [no], [no], [borrowck complexity; per-read loan tracking],
-    [(b) deep copy constructors], [A2 allocates fresh buffers], [no], [no], [runtime copies of every byval aggregate read],
-    [(c) field refcounts / fat slots], [A3 conditional on the owner set], [no], [no], [per-field refcount traffic; value semantics change],
+    [*Strategy*], [*Rule changed*], [*Mechanized evidence*], [*Residual cost or limitation*],
+    [leak mode], [A3': free skipped], [Theorem 2: every statement from a clean freed set succeeds with memory unchanged], [drops reclaim nothing; memory growth and allocation failure are outside the safety claim],
+    [(d) drop suppression], [A3 skips selected non-fresh reads], [p1 closed; p4 and p5 remain open; control passes], [syntactic coverage is incomplete; suppressed drops can leak],
+    [(a) loads produce loans], [A2 records a loan], [p1 and p5 closed; p4 remains open; control passes], [no all-statements proof; analysis complexity and p4 need separate treatment],
+    [(b) deep constructors], [A2 allocates a fresh heap buffer], [all three witnesses and control pass; Theorem 3 covers every `tcheck2`-accepted statement under `CtxInv`], [runtime copies; full-language and leak-freedom results are not proved],
+    [(c) field refcounts], [construction acquires a reference; drop releases it], [all three witnesses and control pass], [no all-statements proof; count traffic and ABI changes are unevaluated],
   ),
-  caption: [Repair strategies. Leak-mode is the degenerate endpoint: soundness recovered by making every drop a leak.],
+  caption: [Repair evidence and limitations. A closed witness is not a general safety theorem. Leak freedom is not proved for any repair variant.],
 ) <repair-table>
 
 #heading(level: 2)[(d) The shipped drop-suppression heuristic]
 
 `BorrowChecker.is_aliasing_init` suppresses the auto-drop when a
-VarDecl's initializer is an `IndexExpr` or a `deref` UnaryExpr — the
-two syntactic shapes that produce shallow reads. §7 measures its
-protection precisely: with the heuristic disabled (mutation M01), the
-p1 witness crashes with an address-sanitizer double-free; with it
-enabled, the suppressed drop becomes a leak invisible in leak-mode
-builds. The heuristic is syntactic: it cannot see whether the read is
-the *last* use of the source, so it must suppress conservatively —
-and every false positive is a leak.
+VarDecl initializer is an `IndexExpr` or a `deref` UnaryExpr, the two
+syntactic shapes for which it was written @mantiq-borrowck. With the heuristic disabled
+in M01, p1 produces a real-free AddressSanitizer double free. With it
+enabled, that particular drop is suppressed. The heuristic does not
+cover the call-shaped p5 initializer or p4's variable move of static
+storage.
+
+The heuristic is syntactic and does not establish whether a source is
+dead. Suppressing a drop can therefore leak when no surviving owner
+reclaims the storage. The p2 and p3 LeakSanitizer reports measure
+residual leaks in the probes, but do not quantify all false positives
+in other programs.
 
 #heading(level: 2)[(a) Loads produce loans]
 
-The NLL machinery already landed (§2.4): CFG-point liveness, loans,
-field-projection borrows. Extending it so that a byval aggregate read
-creates a *loan* on the source — drop of the source is suppressed
-while the loan lives, and the loan dies at the last use of the
-destination — closes A2's gap with machinery that exists. The cost is
-borrow-checker complexity at every aggregate read, and a semantic
-change: `list[i]` twice now borrows the list twice. Expressiveness
-gain: no heuristic, no leak side, a soundness claim.
+The subject's NLL machinery already has CFG-point liveness, loans, and
+field-projection borrows. A proposed repair could make a by-value
+aggregate read create a *loan* on its source rather than a fresh owner.
+The source's drop would need to be constrained while that loan is
+live. Polonius's origin-as-loan-set formulation and its recent Core MIR
+soundness proof are relevant prior art, but they do not prove this
+extension of the subject language correct @polonius-book @wu-polonius.
+
+In the core model, this rule closes p1 and p5 and leaves p4 open,
+because p4 is a variable move of static storage rather than an
+aggregate or alias read. The implementation cost includes analysis
+complexity and a semantic change for repeated `list[i]` reads. No
+all-statements safety or leak-freedom theorem is claimed for this
+variant.
 
 #heading(level: 2)[(b) Deep-by-construction copy constructors]
 
-The Hylo/Val position: by-value reads of aggregates *allocate* — the
-constructor deep-copies pointer-bearing fields, so A2's sharing never
-happens. Sound by construction, but every `list[i]` read of a String
-now copies `len` bytes of buffer. The compiler's own corpus shows
-what this costs in practice: the instance-#3 fix was a source-level
-hand-written deep copy, and it is the guard that still holds under
-mutation M01 (§7). Measure: §7's probes run unmodified in this mode.
+The mutable-value-semantics position avoids mutable sharing between
+independent values; implementation work also describes copy-on-write
+as a way to reduce copying costs @val-object-model @racordon-mvs. Our
+modeled repair is simpler and potentially more expensive: each
+non-variable construction allocates a fresh buffer. The sharing in
+A2 therefore does not arise for those constructions.
 
-#heading(level: 2)[(c) Field-level refcounting]
+This rule closes all three formal witnesses. Theorem 3 additionally
+proves preservation for every `tcheck2`-accepted statement in the
+restricted fragment, subject to `CtxInv`. That theorem does not show
+that the complete compiler implements the rule correctly. The
+portstress source-level clone is a cost proxy for this strategy, not a
+measurement of an automatically inserted compiler-wide repair.
 
-Fat slots: every pointer-bearing field carries a refcount;
-construction increments, drop decrements, zero frees. Closes the
-family unconditionally, at the cost of refcount traffic on every
-field copy and a change to the value semantics (copies are no longer
-free). The dict note's suggestion; the closest to what the C++
-ecosystem does.
+#heading(level: 2)[(c) Field-level reference counting]
 
-#heading(level: 2)[Positioning]
+A reference-counted design associates counts with pointer-bearing
+storage: construction acquires a reference, drop releases one, and the
+last release frees. The model gives static storage a permanent
+interning-table reference so its count cannot reach zero. C++'s
+resource acquisition is initialization (RAII) and shared-ownership
+idioms are relevant design background, although
+C++ does not generally enforce safe ownership statically
+@stroustrup-cpp @jung-rustbelt.
 
-Leak-mode and (d) are the shipped answers: the allocator makes the
-family unobservable, and the heuristic suppresses the most common
-drop site. Both leak. (a) reuses existing machinery for a soundness
-claim at borrowck cost; (b) and (c) move the cost to runtime, where
-it is measurable by the §7 probes. The formal obligations are in
-§5.4: each strategy strengthens one axiom and must close the
-p1/p4/p5 witnesses without opening a new violation.
+All three witnesses and the control pass in this model, and separate
+lemmas check that an aggregate read retains the shared address and
+acquires one reference. No general preservation theorem is proved.
+The real design would also require count traffic on field copies and
+runtime ABI changes, neither of which is measured at the pinned
+compiler.
 
-#heading(level: 2)[The mechanized obligation]
+#heading(level: 2)[The mechanized witness matrix] <repair-matrix>
 
-Each repair is mechanized as a one-rule variant of the semantics
-(`code/formal/Calculus.lean`) and the witnesses are decided under
-it — every cell below is a computation, not a proof sketch:
+Each repair is a variant of the semantics and every cell below is a
+decided computation. "Open" means that the specified witness still
+reaches its violation; it does not mean every program is unsafe.
 
 #figure(
   table(
     columns: 5,
     align: left,
-    [*Strategy*], [*p1 (byval read)*], [*p4 (interned)*], [*p5 (alias ret.)*], [*A1 control*],
-    [(d) suppression], [closed], [*open* — call-shaped init], [*open* — var-move init], [no regression],
-    [(a) loans], [closed], [*open* — moves unaffected], [closed — alias reads borrow], [no regression],
-    [(b) deep constructors], [closed], [closed — literals clone], [closed — byval clones], [no regression],
-    [(c) refcounting], [closed], [closed — count floors at 1], [closed], [no regression],
+    [*Strategy*], [*p1, by-value read*], [*p4, interned move*], [*p5, alias return*], [*A1 control*],
+    [(d) suppression], [closed], [*open*, variable move is not suppressed], [*open*, call-shaped init is not suppressed], [no regression],
+    [(a) loans], [closed], [*open*, variable moves are unchanged], [closed], [no regression],
+    [(b) deep constructors], [closed], [closed], [closed], [no regression],
+    [(c) refcounts], [closed], [closed], [closed], [no regression],
   ),
-  caption: [Mechanized witness matrix (decided, axiom-free). "Open" means the witness still reaches its violation under the repair: (d)'s syntactic rule only sees IndexExpr initializers, and (a) leaves variable moves — including p4's move of an interned buffer — untouched.],
+  caption: [Mechanized witness matrix. Repair (b) additionally has Theorem 3 for its restricted fragment. Repairs (a), (c), and (d) do not.],
 ) <mechanized-matrix>
 
-The matrix is the paper's argument in miniature: (d) — the shipped
-heuristic — closes only the shape it was written for, which is
-exactly the corpus history (p4 and p5 each needed a dedicated fix:
-the codegen clone and the narrow alias-return rule). (a) closes the
-alias return too — an alias return is a byval read — but leaves
-p4's move-of-interned open. Only (b) and (c) close all three, and
-(b) is the repair the shipped fixes actually implement. The (c)
-model encodes interned storage as a permanent interning-table
-reference (count floors at 1, never freed) — the guard the probe
-builds' arena stub lacked. In this scope-disciplined fragment,
-(a)'s loan-liveness and (c)'s refcount accounting coincide: the
-loan's scope always exits first, so the source's drop still fires
-exactly once.
+The matrix explains why one heuristic did not cover the corpus history:
+p4 and p5 required different construction or ownership rules. Repair
+(b) is the only candidate with a general proof in the modeled fragment.
+Repair (c)'s current evidence is only the matrix. Repair (a)'s modeled
+loan lifetime is scope-disciplined and does not establish a full NLL
+correctness argument. The shipped p4 fix is one clone at literal
+construction, and the shipped p5 fix is a narrow alias-return argument
+move; neither implements an entire column of this table.

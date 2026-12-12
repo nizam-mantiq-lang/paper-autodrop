@@ -1,7 +1,7 @@
-probe,exit,mode,ver,commit
-# mode=base ver=Nizam Self-Hosting Compiler v0.2.0 commit=91a43d2 bin=/home/red-x/.local/share/nizam-tools/nizam-new 2026-12-06T12:31:13+01:00
-p1_byval_read_init,0,base,Nizam Self-Hosting Compiler v0.2.0,91a43d2
-p2_struct_reassign,0,base,Nizam Self-Hosting Compiler v0.2.0,91a43d2
-p3_capture_list,0,base,Nizam Self-Hosting Compiler v0.2.0,91a43d2
-p4_interned_literal,0,base,Nizam Self-Hosting Compiler v0.2.0,91a43d2
-p5_alias_return,0,base,Nizam Self-Hosting Compiler v0.2.0,91a43d2
+probe,exit,mode,allocator,instrumentation,ver,commit,variant,compiler_sha256,raw_output
+# recorded=2026-12-12T06:57:41+01:00 environment=data/environment_corpus_base.json compiler=/tmp/opencode/autodrop-91a43d2/bootstrap/nizam-linux-x86_64
+p1_byval_read_init,0,base,leak,plain,Nizam Self-Hosting Compiler v0.2.0,91a43d2,clean,5aaa80628b2ede2dbbc666b977c938c8c36f3e6b8272fae3703a3a8328f2fe35,data/raw/corpus/p1_byval_read_init_base.out.txt
+p2_struct_reassign,0,base,leak,plain,Nizam Self-Hosting Compiler v0.2.0,91a43d2,clean,5aaa80628b2ede2dbbc666b977c938c8c36f3e6b8272fae3703a3a8328f2fe35,data/raw/corpus/p2_struct_reassign_base.out.txt
+p3_capture_list,0,base,leak,plain,Nizam Self-Hosting Compiler v0.2.0,91a43d2,clean,5aaa80628b2ede2dbbc666b977c938c8c36f3e6b8272fae3703a3a8328f2fe35,data/raw/corpus/p3_capture_list_base.out.txt
+p4_interned_literal,0,base,leak,plain,Nizam Self-Hosting Compiler v0.2.0,91a43d2,clean,5aaa80628b2ede2dbbc666b977c938c8c36f3e6b8272fae3703a3a8328f2fe35,data/raw/corpus/p4_interned_literal_base.out.txt
+p5_alias_return,0,base,leak,plain,Nizam Self-Hosting Compiler v0.2.0,91a43d2,clean,5aaa80628b2ede2dbbc666b977c938c8c36f3e6b8272fae3703a3a8328f2fe35,data/raw/corpus/p5_alias_return_base.out.txt

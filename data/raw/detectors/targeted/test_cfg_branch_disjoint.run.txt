@@ -1,0 +1,6 @@
+=== Starting CFG Branch Disjoint NLL Test Suite (Phase 1) ===
+  [PASS] If-Else Disjoint Loans (independent borrow scopes per branch)
+  [PASS] Post-Branch Join Mutation (all branch loans dead at join)
+  [PASS] Nested Branch Disjoint Scopes (hierarchical CFG regions)
+  [PASS] Disjoint Branch Rebinding (mutate & re-borrow in alternate branch)
+=== All CFG Branch Disjoint Tests Passed! ===

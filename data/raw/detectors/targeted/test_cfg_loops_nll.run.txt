@@ -1,0 +1,6 @@
+=== Starting CFG Loops NLL Test Suite (Phase 1) ===
+  [PASS] Loop Early Release (mutate x after loan end in while body)
+  [PASS] Loop Multiple Iterations (independent loans across iterations)
+  [PASS] Loop With Break (CFG exit edge liveness)
+  [PASS] Loop With Continue (CFG continue edge liveness)
+=== All CFG Loops NLL Tests Passed! ===
