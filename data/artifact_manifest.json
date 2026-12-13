@@ -2406,9 +2406,9 @@
       "sha256": "8ca3badfc9f91e99a579f1256b9baabeaa1bb5b2ed1d15066a9d83112d3ee8a6"
     },
     {
-      "bytes": 386689,
+      "bytes": 386676,
       "path": "writing/main.pdf",
-      "sha256": "5cf5e65ca9ca453b219238c39349897d913de6632b43f531b0052379ed10abbb"
+      "sha256": "bdd236bfdfb4a22e543e2491884ff3313063e3fc178493788a3151180b1d4029"
     },
     {
       "bytes": 1431,
@@ -2421,14 +2421,14 @@
       "sha256": "8575d5f4e2895268b503f062b550f2c218d38cbdb472e5ea3d407c39fdb20e31"
     },
     {
-      "bytes": 2080,
+      "bytes": 2110,
       "path": "writing/sections/abstract.typ",
-      "sha256": "60bc9c55d39862402077e4d2bb1b229782d6983a872a46e581f91f44beb980a0"
+      "sha256": "d28b0e09a4e3c45e72e12aa9733908f1374a6a83d33acf79374dd8adc2db1aea"
     },
     {
-      "bytes": 13780,
+      "bytes": 13791,
       "path": "writing/sections/artifact.typ",
-      "sha256": "1dca3fed5a2e00c98f6c05d65f333c83a08662efeef79b661ac206dd622bc1b4"
+      "sha256": "1698091f27cd1841b23af7bf892c865f0062558574895e61f466fabedd711ba3"
     },
     {
       "bytes": 4033,
@@ -2441,9 +2441,9 @@
       "sha256": "abc5cf6061ab3ded11fd6340e7da37312bc81bc6e1ac6418b8cffd13fd88fcc2"
     },
     {
-      "bytes": 2453,
+      "bytes": 2697,
       "path": "writing/sections/conclusion.typ",
-      "sha256": "fef0197dd952bb9f7a669154c887b912d895c1cbdc54ba781ffe886d5c2423b5"
+      "sha256": "fd31ba86795deca4bf054f32fc5d82b6b4e63bb4695c1540dc8688f33117adf2"
     },
     {
       "bytes": 6583,
@@ -2461,9 +2461,9 @@
       "sha256": "5639c0bf685319316c2a9c72c4bf46de104f622dbc5a6430e67c92125c767997"
     },
     {
-      "bytes": 4989,
+      "bytes": 5005,
       "path": "writing/sections/intro.typ",
-      "sha256": "8ecd1b9a1f2bf7f9426044e8d9d9c376f31e70ea615a5adb76e457f700556671"
+      "sha256": "a3fbb1d52bbbba09ffc3739150f81c2fa3604351c5d5b86d0fb7b5f82339ca4c"
     },
     {
       "bytes": 6068,
@@ -2554,6 +2554,6 @@
       "version": "Nizam Self-Hosting Compiler v0.2.0"
     }
   ],
-  "generated_at": "2026-12-12T21:09:29.946195+01:00",
+  "generated_at": "2026-12-12T23:48:37.397879+01:00",
   "schema_version": 1
 }

@@ -25,9 +25,9 @@ four selected borrow-checker test files and a two-stage self-compilation
 path do not detect the change, while a real-free sanitizer probe does.
 This single-mutant result suggests a coverage gap, not a general
 assessment of the test suite. We formalize the mismatch in a small Lean
-calculus. Concrete witnesses establish the original violations, a
-general theorem establishes violation freedom for every statement in
-the modeled leak regime, and a preservation theorem covers all
+calculus. Concrete witnesses establish the modeled violations, a
+general theorem establishes violation freedom for every statement from
+a clean initial freed set in the modeled leak regime, and a preservation theorem covers all
 `tcheck2`-accepted statements under its context invariant in the
 restricted deep-copy fragment.
 Other repairs are compared at witness level. We report corpus data,

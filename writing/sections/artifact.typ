@@ -201,7 +201,7 @@ using the compiler worktrees whose bootstrap had already been
 verified. That run completed all ten corpus configurations and again
 matched all 50 corpus classifications across plain and sanitizer
 configurations and all six detector outcomes just defined. It regenerated
-the table from all 96 trials, printed the exact Theorem 2 and Theorem 3
+the portstress table from all 96 trials, printed the exact Theorem 2 and Theorem 3
 statements with `#check`, compiled the manuscript PDF, and passed the
 complete artifact validator. Its
 #link("https://github.com/nizam-mantiq-lang/paper-autodrop/blob/master/data/reproduction_r3_selfcheck.json")[verification record]

@@ -65,7 +65,7 @@ our later probes.
   the model's context invariant. These are results about the core
   calculus, not a proof of the full compiler.
 
-+ *A repair comparison with measured costs* (@repairs and @rq4):
++ *A repair comparison with measured deep-copy proxy costs* (@repairs and @rq4):
   loads producing loans, deep copies, field-level reference counts,
   and drop suppression are distinguished by their proof scope,
   residual leak behavior, expressiveness, and runtime cost. Only

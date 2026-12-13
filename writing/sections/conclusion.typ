@@ -21,7 +21,7 @@ p5 is a narrow alias-return argument-move rule, and repair (b) is the
 broader modeled deep-copy strategy.
 
 One hand-crafted mutation is not detected by the four selected general
-test files or the tested self-compilation path, but is detected by the
+test files or the two-stage self-compilation path, but is detected by the
 real-free p1 probe. This suggests a specific coverage gap without
 establishing general test-suite inadequacy. New raw logs, binary
 hashes, environment records, and 21-trial benchmark summaries make the
@@ -35,7 +35,12 @@ and big-step preservation for every `tcheck2`-accepted statement under
 `CtxInv` with deep-copy repair (b). It does not prove full-compiler
 safety, general safety for the other repairs, or leak freedom.
 
-The repeatable moral is narrower than a universal recipe: destruction
+Independent third-party replication, broader mutation and workload
+studies, a compiler-to-calculus correspondence theorem, and
+all-statements proofs for the remaining repair variants are the next
+steps needed to test and extend these results.
+
+The design lesson is narrower than a universal recipe: destruction
 scheduled by scope requires ownership evidence for the value being
 destroyed, not only a type-level drop classification. The four
 strategies compared here track a loan, pay for a copy, count owners,
